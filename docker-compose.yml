@@ -6,6 +6,8 @@ services:
     container_name: ledstrip_site_web
     depends_on:
       - mariadb
+    env_file:
+      - .env
     ports:
       - 80:80 # 0 - 65535 from 0 to 1024 are reserved 1025 and above 655535
     volumes:
