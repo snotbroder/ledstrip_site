@@ -10,7 +10,7 @@
     <link rel="shortcut icon" href="/static/assets/favicon.png" type="image/x-icon" />
 
 
-    <!-- <script src="/static/js/mixhtml.js" defer></script> -->
+    <script src="/static/js/mixhtml.js" defer></script>
 
 
     <?php require_once ROOT . "/config/_.php"; ?>
@@ -25,8 +25,9 @@
                     <img class="w-90" src="/static/assets/ledstrip-logo.svg" alt="Ledstrip Logo">
                 </a>
 
-                <div>
+                <div class="flex gap-6 items-center">
                     <p>Utility Menu</p>
+                    <a href="/opret-bruger">Opret bruger</a>
                 </div>
             </section>
             <section class="py-2">

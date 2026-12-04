@@ -239,3 +239,74 @@ function _validate_product_input()
         "img_extension"          => _validate_product_image(),
     ];
 }
+
+// ##############################
+// Required field with only digits, between $min and $max digits long
+function _validate_digits($field, $label, $min, $max)
+{
+    $value = _validate_required_text($field, $label);
+    if (!ctype_digit($value) || strlen($value) < $min || strlen($value) > $max) {
+        if ($min === $max) {
+            throw new Exception("$label skal være $min cifre", 400);
+        }
+        throw new Exception("$label skal være mellem $min og $max cifre", 400);
+    }
+    return $value;
+}
+
+// ##############################
+// The company fields from step 1 of the create account form
+function _validate_company_input()
+{
+    return [
+        "company_name"                => _validate_required_text("company_name", "Virksomhedsnavn"),
+        "company_cvr"                 => _validate_digits("company_cvr", "CVR nr.", 8, 8),
+        "company_person_name"         => _validate_required_text("company_person_name", "Kontaktperson"),
+        "company_phone_person_prefix" => _validate_digits("company_phone_person_prefix", "Landekode", 1, 4),
+        "company_person_phone"        => _validate_digits("company_person_phone", "Telefonnummer", 4, 15),
+        "company_address"             => _validate_required_text("company_address", "Virksomhedsadresse"),
+        "company_city"                => _validate_required_text("company_city", "By"),
+        "company_postal"              => _validate_digits("company_postal", "Postnummer", 4, 4),
+    ];
+}
+
+// ##############################
+define("user_email_max", 50); // same as the user_email column
+
+function _validate_email()
+{
+    $email = strtolower(_validate_required_text("user_email", "E-mail"));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        throw new Exception("Indtast en gyldig e-mail", 400);
+    }
+    if (strlen($email) > user_email_max) {
+        throw new Exception("E-mail må højst være " . user_email_max . " tegn", 400);
+    }
+    return $email;
+}
+
+// ##############################
+// Rules: at least 8 characters, 2 digits, 1 uppercase letter and 1 special character
+// The password is not trimmed, spaces count as characters
+function _validate_password()
+{
+    $password = $_POST["user_password"] ?? "";
+    $repeat_password = $_POST["user_repeat_password"] ?? "";
+
+    if (mb_strlen($password) < 8) {
+        throw new Exception("Kodeordet skal være mindst 8 tegn", 400);
+    }
+    if (preg_match_all("/[0-9]/", $password) < 2) {
+        throw new Exception("Kodeordet skal indeholde mindst 2 tal", 400);
+    }
+    if (!preg_match("/\p{Lu}/u", $password)) {
+        throw new Exception("Kodeordet skal indeholde mindst 1 stort bogstav", 400);
+    }
+    if (!preg_match("/[^\p{L}\p{N}]/u", $password)) {
+        throw new Exception("Kodeordet skal indeholde mindst 1 specialtegn", 400);
+    }
+    if ($password !== $repeat_password) {
+        throw new Exception("De to kodeord er ikke ens", 400);
+    }
+    return $password;
+}

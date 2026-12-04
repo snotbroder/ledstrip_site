@@ -176,9 +176,16 @@ main {
   }
 }
 
-/* Modal (<dialog> opened with showModal()) */
+.hyperlink {
+  color: var(--pure-sea);
+  font-weight: 600;
+  text-decoration: underline;
+  font-size: var(--font-p);
+}
+
+/* Modal */
 .modal {
-  margin: auto; /* centers it: Tailwind's reset sets margin: 0 on everything */
+  margin: auto;
   width: min(90vw, 28rem);
   padding: 1.5rem;
   border: solid 1.5px var(--darkened-eggshell);
@@ -196,7 +203,7 @@ main {
 }
 
 /* Forms */
-.form-dashboard {
+form {
   font-family: "Sora", sans-serif;
   & input,
   textarea,
@@ -260,6 +267,11 @@ main {
       background-color: var(--light-eggshell);
     }
   }
+  #company_phone_person_prefix::-webkit-outer-spin-button,
+  #company_phone_person_prefix::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
   & div.formgroup {
     label {
       font-weight: 500;
@@ -287,5 +299,10 @@ main {
     flex-direction: column;
     gap: 1rem;
     margin-bottom: 1rem;
+  }
+  &.form-ledstrip {
+    .formparent {
+      background-color: var(--pure-eggshell);
+    }
   }
 }

@@ -1,0 +1,114 @@
+<?php
+require_once ROOT . "/config/db.php";
+require_once ROOT . "/config/_.php";
+require_once ROOT . "/config/mail.php";
+
+try {
+    // The company data from step 1 is gone if the session expired or step 1 was skipped
+    if (!isset($_SESSION["signup"])) {
+        throw new Exception("Virksomhedsoplysningerne mangler, start venligst forfra", 400);
+    }
+    $company = $_SESSION["signup"];
+
+    $user_email = _validate_email();
+    $user_password = _validate_password();
+
+    $stmt = $_db->prepare("SELECT user_pk FROM users WHERE user_email = :user_email");
+    $stmt->execute([":user_email" => $user_email]);
+    if ($stmt->fetch()) {
+        throw new Exception("Der findes allerede en bruger med denne e-mail", 400);
+    }
+} catch (Exception $e) {
+    http_response_code(400);
+    $message = $e->getMessage();
+?>
+    <browser mix-update="#toast">
+        <?php require_once ROOT . "/views/components/__toast_error.php" ?>
+    </browser>
+<?php
+    exit;
+}
+
+$company_pk = uuidv4_nodash();
+$user_pk = uuidv4_nodash();
+$created_at = time();
+
+// 6 digits, leading zeros kept, e.g. "048213"
+$user_verify_code = str_pad((string) random_int(0, 999999), 6, "0", STR_PAD_LEFT);
+
+// The company and the user are only saved if the verification mail could be sent
+try {
+    $_db->beginTransaction();
+
+    $sql = "INSERT INTO companies (
+        company_pk, company_name, company_cvr, company_person_name, company_person_phone_prefix,
+        company_person_phone, company_address, company_city, company_postal, company_created_at, company_deleted_at
+    ) VALUES (
+        :company_pk, :company_name, :company_cvr, :company_person_name, :company_person_phone_prefix,
+        :company_person_phone, :company_address, :company_city, :company_postal, :company_created_at, 0
+    )";
+    $stmt = $_db->prepare($sql);
+    $stmt->execute([
+        ":company_pk"                  => $company_pk,
+        ":company_name"                => $company["company_name"],
+        ":company_cvr"                 => $company["company_cvr"],
+        ":company_person_name"         => $company["company_person_name"],
+        ":company_person_phone_prefix" => $company["company_phone_person_prefix"],
+        ":company_person_phone"        => $company["company_person_phone"],
+        ":company_address"             => $company["company_address"],
+        ":company_city"                => $company["company_city"],
+        ":company_postal"              => $company["company_postal"],
+        ":company_created_at"          => $created_at,
+    ]);
+
+    // user_verified_at stays 0 until the user clicks the link in the verification mail
+    $sql = "INSERT INTO users (
+        user_pk, user_email, user_password, user_avatar_path, company_fk, user_authority,
+        user_verify_code, user_verified_at, user_created_at, user_deleted_at
+    ) VALUES (
+        :user_pk, :user_email, :user_password, '', :company_fk, 0,
+        :user_verify_code, 0, :user_created_at, 0
+    )";
+    $stmt = $_db->prepare($sql);
+    $stmt->execute([
+        ":user_pk"          => $user_pk,
+        ":user_email"       => $user_email,
+        ":user_password"    => password_hash($user_password, PASSWORD_DEFAULT),
+        ":company_fk"       => $company_pk,
+        ":user_verify_code" => $user_verify_code,
+        ":user_created_at"  => $created_at,
+    ]);
+
+    ob_start();
+    require ROOT . "/views/emails/email-verify-code.php";
+    $html_body = ob_get_clean();
+    _send_mail($user_email, "Din bekræftelseskode", $html_body);
+
+    $_db->commit();
+} catch (Exception $e) {
+    if ($_db->inTransaction()) {
+        $_db->rollBack();
+    }
+    error_log("api-create-account-step-2: " . $e->getMessage());
+    http_response_code(500);
+    $message = "Brugeren kunne ikke oprettes, prøv igen";
+?>
+    <browser mix-update="#toast">
+        <?php require_once ROOT . "/views/components/__toast_error.php" ?>
+    </browser>
+<?php
+    exit;
+}
+
+unset($_SESSION["signup"]);
+
+// Step 3 needs to know which user is entering the code
+$_SESSION["verify_user_pk"] = $user_pk;
+$_SESSION["verify_user_email"] = $user_email;
+$_SESSION["verify_attempts"] = 0;
+
+http_response_code(200);
+?>
+<browser mix-update="#create-account">
+    <?php require_once ROOT . "/views/components/_create-account-step-3.php" ?>
+</browser>
