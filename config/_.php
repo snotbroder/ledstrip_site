@@ -272,6 +272,7 @@ function _validate_company_input()
 
 // ##############################
 define("user_email_max", 50); // same as the user_email column
+define("user_avatar_default", "/static/assets/images/avatars/user-avatar-light-sea.png");
 
 function _validate_email()
 {

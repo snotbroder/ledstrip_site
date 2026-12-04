@@ -1,23 +1,26 @@
-<ul class="flex gap-16 mx-24 mt-8 mb-2">
+<ul class="grid gap-2 mx-2 md:grid-cols-2 md:mx-8 lg:flex lg:items-center lg:gap-4 lg:mx-24 mt-8 mb-2">
     <li class="flex gap-2 items-center">
         <p class="bg-(--light-blackbean) px-4 py-2 text-(--pure-eggshell) rounded-full font-bold">1</p>
         <p class="text-(--light-blackbean)">Virksomhedsoplysninger</p>
     </li>
+    <li class="hidden lg:block flex-1 h-px bg-(--light-blackbean)" aria-hidden="true"></li>
     <li class="flex gap-2 items-center">
         <p class="bg-(--pure-sea) px-3.75 py-2 text-(--pure-eggshell) rounded-full font-bold">2</p>
         <p class="font-medium">Kontoplysninger</p>
     </li>
+    <li class="hidden lg:block flex-1 h-px bg-(--light-blackbean)" aria-hidden="true"></li>
     <li class="flex gap-2 items-center">
         <p class="bg-(--light-blackbean) px-3.75 py-2 text-(--pure-eggshell) rounded-full font-bold">3</p>
         <p class="text-(--light-blackbean)">Bekræft email</p>
     </li>
+    <li class="hidden lg:block flex-1 h-px bg-(--light-blackbean)" aria-hidden="true"></li>
     <li class="flex gap-2 items-center">
         <p class="bg-(--light-blackbean) px-3.75 py-2 text-(--pure-eggshell) rounded-full font-bold">4</p>
         <p class="text-(--light-blackbean)">Ansøgning sendt</p>
     </li>
 </ul>
 <form id="form" class="form-ledstrip" mix-post="/api/create-account-step-2">
-    <section class="py-6 px-24">
+    <section class="py-6 px-2 md:px-8 lg:px-24">
         <div id="toast"></div>
         <div class="formparent max-w-lg m-auto">
             <div class="formgroup">
@@ -50,9 +53,9 @@
                 </ul>
             </div>
         </div>
-        <div class="grid grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 gap-8">
             <div class="flex flex-col gap-4">
-                <button type=" button" class="cta-secondary w-full">Tilbage</button>
+                <button type="button" class="cta-secondary w-full">Tilbage</button>
                 <a class="hyperlink " href="/log-ind">Eller log ind på eksisterende bruger</a>
             </div>
             <div>

@@ -33,7 +33,7 @@ $company_pk = uuidv4_nodash();
 $user_pk = uuidv4_nodash();
 $created_at = time();
 
-// 6 digits, leading zeros kept, e.g. "048213"
+// Create a 6 digit verify code, leading zeros kept
 $user_verify_code = str_pad((string) random_int(0, 999999), 6, "0", STR_PAD_LEFT);
 
 // The company and the user are only saved if the verification mail could be sent
@@ -49,24 +49,24 @@ try {
     )";
     $stmt = $_db->prepare($sql);
     $stmt->execute([
-        ":company_pk"                  => $company_pk,
-        ":company_name"                => $company["company_name"],
-        ":company_cvr"                 => $company["company_cvr"],
-        ":company_person_name"         => $company["company_person_name"],
+        ":company_pk" => $company_pk,
+        ":company_name" => $company["company_name"],
+        ":company_cvr" => $company["company_cvr"],
+        ":company_person_name" => $company["company_person_name"],
         ":company_person_phone_prefix" => $company["company_phone_person_prefix"],
-        ":company_person_phone"        => $company["company_person_phone"],
-        ":company_address"             => $company["company_address"],
-        ":company_city"                => $company["company_city"],
-        ":company_postal"              => $company["company_postal"],
-        ":company_created_at"          => $created_at,
+        ":company_person_phone" => $company["company_person_phone"],
+        ":company_address" => $company["company_address"],
+        ":company_city" => $company["company_city"],
+        ":company_postal" => $company["company_postal"],
+        ":company_created_at" => $created_at,
     ]);
 
-    // user_verified_at stays 0 until the user clicks the link in the verification mail
+    // user_verified_at stays 0 until the user enters the code from the verification mail in step 3
     $sql = "INSERT INTO users (
         user_pk, user_email, user_password, user_avatar_path, company_fk, user_authority,
         user_verify_code, user_verified_at, user_created_at, user_deleted_at
     ) VALUES (
-        :user_pk, :user_email, :user_password, '', :company_fk, 0,
+        :user_pk, :user_email, :user_password, :user_avatar_path, :company_fk, 0,
         :user_verify_code, 0, :user_created_at, 0
     )";
     $stmt = $_db->prepare($sql);
@@ -74,6 +74,7 @@ try {
         ":user_pk"          => $user_pk,
         ":user_email"       => $user_email,
         ":user_password"    => password_hash($user_password, PASSWORD_DEFAULT),
+        ":user_avatar_path" => user_avatar_default,
         ":company_fk"       => $company_pk,
         ":user_verify_code" => $user_verify_code,
         ":user_created_at"  => $created_at,
@@ -106,6 +107,8 @@ unset($_SESSION["signup"]);
 $_SESSION["verify_user_pk"] = $user_pk;
 $_SESSION["verify_user_email"] = $user_email;
 $_SESSION["verify_attempts"] = 0;
+$_SESSION["verify_resends"] = 0;
+$_SESSION["verify_last_sent_at"] = time();
 
 http_response_code(200);
 ?>

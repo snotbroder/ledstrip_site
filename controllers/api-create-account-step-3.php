@@ -34,7 +34,7 @@ try {
     $stmt = $_db->prepare($sql);
     $stmt->execute([
         ":user_verified_at" => time(),
-        ":user_pk"          => $_SESSION["verify_user_pk"],
+        ":user_pk" => $_SESSION["verify_user_pk"],
     ]);
 } catch (PDOException $e) {
     error_log("api-create-account-step-3: " . $e->getMessage());
@@ -57,11 +57,21 @@ try {
     exit;
 }
 
-unset($_SESSION["verify_user_pk"], $_SESSION["verify_user_email"], $_SESSION["verify_attempts"]);
+unset(
+    $_SESSION["verify_user_pk"],
+    $_SESSION["verify_user_email"],
+    $_SESSION["verify_attempts"],
+    $_SESSION["verify_resends"],
+    $_SESSION["verify_last_sent_at"]
+);
 
 http_response_code(200);
-$message = "Din e-mail er bekræftet";
+$message = "Ansøgning sendt";
 ?>
+<browser mix-update="#create-account">
+    <?php require_once ROOT . "/views/components/_create-account-step-4.php" ?>
+</browser>
+
 <browser mix-update="#toast">
     <?php require_once ROOT . "/views/components/__toast_success.php" ?>
 </browser>

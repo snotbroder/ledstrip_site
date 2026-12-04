@@ -25,6 +25,7 @@ get('/email-test', 'controllers/email-test.php');
 post('/api/create-account-step-1', 'controllers/api-create-account-step-1.php');
 post('/api/create-account-step-2', 'controllers/api-create-account-step-2.php');
 post('/api/create-account-step-3', 'controllers/api-create-account-step-3.php');
+post('/api/create-account-resend-code', 'controllers/api-create-account-resend-code.php');
 post('/api/update-product/$product_pk', 'controllers/dashboard/api-update-product.php');
 delete('/api/delete-product/$product_pk', 'controllers/dashboard/api-delete-product.php');
 
