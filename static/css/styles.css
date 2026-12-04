@@ -94,6 +94,12 @@ p.xsmall {
 main {
   max-width: 80rem;
 }
+
+.full-bleed {
+  background-color: var(--bleed-color, var(--darkened-sea));
+  box-shadow: 0 0 0 100vmax var(--bleed-color, var(--darkened-sea));
+  clip-path: inset(0 -100vmax);
+}
 .menu-item {
   color: var(--darkened-blackbean);
   font-family: "Sora", sans-serif;
@@ -215,7 +221,6 @@ form {
     color: var(--darkened-blackbean);
     &::placeholder {
       color: var(--light-blackbean);
-      text-transform: capitalize;
     }
     &[type="file"] {
       border: none;

@@ -17,7 +17,7 @@
 
 </head>
 
-<body>
+<body class="bg-(--pure-eggshell)">
     <header class="py-2">
         <div class="flex flex-col gap-4 max-w-7xl mx-auto px-4">
             <section class="flex justify-between items-center">
@@ -46,4 +46,4 @@
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 my-10">
+    <main class="max-w-7xl mx-auto px-4 my-10 ">
