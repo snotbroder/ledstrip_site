@@ -327,6 +327,7 @@ form {
   input[type="radio"] {
     display: none;
     & + label {
+      display: inline-block;
       cursor: pointer;
       padding: 0.75rem;
       border-radius: 0.5rem;
@@ -334,6 +335,8 @@ form {
       background-color: var(--light-eggshell);
       font-weight: 500;
       border: solid var(--darkened-eggshell) 2px;
+      text-wrap: nowrap;
+      font: var(--font-p-small);
     }
     &:checked + label {
       background-color: var(--darkened-blackbean);

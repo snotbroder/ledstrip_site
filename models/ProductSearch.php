@@ -26,6 +26,7 @@ class ProductSearch
     private PDO $db;
     private string $type = "";       // "" = all product types
     private string $searchText = ""; // "" = no text search
+    private int $limit = 0;          // 0 = no limit, all matching products
 
     public function __construct(PDO $db)
     {
@@ -50,6 +51,12 @@ class ProductSearch
     public function setSearchText($searchText): void
     {
         $this->searchText = is_string($searchText) ? trim($searchText) : "";
+    }
+
+    // Max number of products to return, e.g. 4 for the search dropdown in the header
+    public function setLimit(int $limit): void
+    {
+        $this->limit = max(0, $limit);
     }
 
     // Getters: the page uses these to show the current search in the form
@@ -94,6 +101,11 @@ class ProductSearch
         $sql = "SELECT * FROM products
                 WHERE " . implode(" AND ", $where) . "
                 ORDER BY product_pk";
+
+        // Written straight into the SQL instead of as a :placeholder, because PDO sends
+        if ($this->limit > 0) {
+            $sql .= " LIMIT " . $this->limit;
+        }
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);

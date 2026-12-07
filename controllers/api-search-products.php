@@ -5,7 +5,6 @@ require_once ROOT . "/models/ProductSearch.php";
 try {
     $search_text = _validate_search($_POST["search"] ?? "");
 } catch (Exception $e) {
-    // Show the error under the search field and leave the product list as it is
     http_response_code(400);
 ?>
     <browser mix-update="#search-error"><?php _($e->getMessage()) ?></browser>

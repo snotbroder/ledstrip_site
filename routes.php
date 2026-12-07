@@ -21,6 +21,7 @@ get('/dashboard/katalog/rediger-produkt/$product_pk', 'views/dashboard/page-edit
 // API
 get('/api/next-sku', 'controllers/dashboard/api-get-next-sku.php');
 post('/api/search-products', 'controllers/api-search-products.php');
+post('/api/search-products-header', 'controllers/api-search-products-header.php');
 post('/api/create-product','controllers/dashboard/api-create-product.php');
 get('/email-test', 'controllers/email-test.php');
 post('/api/create-account-step-1', 'controllers/api-create-account-step-1.php');

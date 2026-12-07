@@ -5,8 +5,7 @@ require_once ROOT . "/views/components/_header.php";
 require_once ROOT . "/config/db.php";
 require_once ROOT . "/models/ProductSearch.php";
 
-// The search comes from the query string, so a shared link shows the same results,
-// e.g. /?type=ledstrip&search=24V. Without a query string: all products
+// Search comes from the query string
 $search = new ProductSearch($_db);
 $search->setType($_GET["type"] ?? "");
 
@@ -20,7 +19,7 @@ try {
 
 $products = $search->getProducts();
 
-// The radio buttons: value => label ("" = all types)
+// The radio buttons and their labels
 $type_options = [
     "" => "Alle produkter",
     "ledstrip" => "LED-strips",
@@ -30,12 +29,12 @@ $type_options = [
 ?>
 
 
-<section class="full-bleed py-8">
+<section class="full-bleed py-8 -mt-8">
     <h1 class="font-bungee text-(--light-eggshell)">Vores katalog</h1>
     <p class="text-(--light-eggshell) mt-4">Find produkter efter spænding, IP-klasse, lysfarve og længde. Se også specifikationer om vores controllere.</p>
 </section>
 
-<form id="product-search" mix-post="/api/search-products" mix-delay="300" class="flex gap-8 my-8">
+<form id="product-search" mix-post="/api/search-products" mix-delay="300" class="flex flex-wrap gap-4 lg:gap-6 my-8">
     <?php foreach ($type_options as $value => $label): ?>
         <div class="type-button">
             <input name="type" id="type-<?php _($value ?: "all") ?>" type="radio" value="<?php _($value) ?>"
@@ -74,7 +73,7 @@ $type_options = [
         </div>
         <div class="my-4">
             <label class="hidden" for="search">Search</label>
-            <input form="product-search" class="search-input" oninput="this.form.requestSubmit()" class="h-10 w-full lg:max-w-lg" id="search" name="search" type="text" maxlength="<?php _(search_max) ?>" value="<?php _($search->getSearchText()) ?>" placeholder="Søg på produktnavn, varenummer eller specifikation">
+            <input form="product-search" class="search-input" oninput="this.form.requestSubmit()" id="search" name="search" type="text" maxlength="<?php _(search_max) ?>" value="<?php _($search->getSearchText()) ?>" placeholder="Søg på produktnavn, varenummer eller specifikation">
             <p id="search-error" class="small text-(--system-failure) mt-1"><?php _($search_error) ?></p>
         </div>
         <section class="flex flex-col gap-4  md:gap-0 md:border-[1.5px] md:border-(--darkened-eggshell) md:rounded-md md:overflow-hidden md:bg-(--light-eggshell)">

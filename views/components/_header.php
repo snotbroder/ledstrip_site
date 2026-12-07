@@ -19,31 +19,53 @@
 
 <body class="bg-(--pure-eggshell)">
     <header class="py-2">
-        <div class="flex flex-col gap-4 max-w-7xl mx-auto px-4">
-            <section class="flex justify-between items-center">
-                <a href="/">
-                    <img class="w-90" src="/static/assets/ledstrip-logo.svg" alt="Ledstrip Logo">
-                </a>
+        <!-- One row that wraps: logo + burger on top, the menu wraps onto the next line(s) -->
+        <div class="flex flex-wrap justify-between items-center gap-x-6 gap-y-4 max-w-7xl mx-auto px-4">
+            <a href="/">
+                <img class="w-48 md:w-90" src="/static/assets/ledstrip-logo.svg" alt="Ledstrip Logo">
+            </a>
 
-                <div class="flex gap-6 items-center">
-                    <p>Utility Menu</p>
+            <!-- Burger button -->
+            <button id="header-menu-button" type="button" class="md:hidden p-2 cursor-pointer"
+                aria-label="Åbn menu" aria-expanded="false" aria-controls="header-menu" onclick="toggle_header_menu()">
+                <img class="w-10" src="/static/assets/icons/burgermenu-icon-darkened-blackbean.svg" alt="Burgermenu icon">
+            </button>
+            <div id="header-menu" class="hidden w-full flex-col gap-6 pb-4 md:contents">
+                <div class="flex flex-col md:flex-row gap-4 md:gap-6 md:items-center">
+                    <form id="header-search" mix-post="/api/search-products-header" mix-delay="300" class="relative my-1 w-full md:w-auto">
+                        <label class="hidden" for="header-search-input">Search</label>
+                        <input class="h-10 w-full" oninput="this.form.requestSubmit()" id="header-search-input" name="search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" placeholder="Søg...">
+                        <!-- Filled by the API -->
+                        <div id="header-search-results" class="absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
+                    </form>
                     <a href="/opret-bruger">Opret bruger</a>
                 </div>
-            </section>
-            <section class="py-2">
-                <ul class="flex gap-9 items-center">
-                    <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Led-strips</a></li>
-                    <li class="text-(--light-blackbean)">|</li>
-                    <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Controllers</a></li>
-                    <li class="text-(--light-blackbean)">|</li>
-                    <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Beslag og montering</a></li>
-                    <li class="text-(--light-blackbean)">|</li>
-                    <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Kontakt os</a></li>
 
-
-                </ul>
-            </section>
+                <!-- w-full: always gets its own line under the logo row -->
+                <nav class="w-full md:py-2">
+                    <ul class="flex flex-col md:flex-row gap-4 md:gap-9 md:items-center">
+                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Led-strips</a></li>
+                        <li class="hidden md:block text-(--light-blackbean)">|</li>
+                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Controllers</a></li>
+                        <li class="hidden md:block text-(--light-blackbean)">|</li>
+                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Beslag og montering</a></li>
+                        <li class="hidden md:block text-(--light-blackbean)">|</li>
+                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Kontakt os</a></li>
+                    </ul>
+                </nav>
+            </div>
         </div>
     </header>
+    <script>
+        //Burgermenu logic
+        function toggle_header_menu() {
+            const menu = document.querySelector("#header-menu");
+            const button = document.querySelector("#header-menu-button");
+            const is_open = menu.classList.toggle("flex");
+            menu.classList.toggle("hidden", !is_open);
+            button.setAttribute("aria-expanded", is_open);
+            button.setAttribute("aria-label", is_open ? "Luk menu" : "Åbn menu");
+        }
+    </script>
 
     <main class="max-w-7xl mx-auto px-4 my-10 ">

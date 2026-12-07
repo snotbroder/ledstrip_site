@@ -1,0 +1,14 @@
+<?php
+
+/** @var array $product */
+// For header search
+$subtitle = implode(" · ", array_filter([$product["product_sku"] ?? null, $product["product_type"] ?? null]));
+?>
+<a href="/produkt/<?php _($product["product_type"]) ?>/<?php _($product["product_name"]) ?>"
+    class="flex items-center gap-3 p-3 hover:bg-(--pure-eggshell)">
+    <img class="w-12 h-9 shrink-0 rounded-sm object-cover" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
+    <div class="flex flex-col">
+        <p class="small font-sora font-semibold"><?php _($product["product_name"]) ?></p>
+        <p class="xsmall text-(--pure-blackbean) capitalize"><?php _($subtitle) ?></p>
+    </div>
+</a>
