@@ -8,7 +8,7 @@ function _($text)
 
 // ##############################
 // Danish number format without trailing zeros: 16.00 -> 16, 6.70 -> 6,7, 10000.65 -> 10.000,65
-// Returns "" for null, so it is safe for optional columns
+// Returns "" for null
 function _format_number($value)
 {
     if ($value === null || $value === "") {
@@ -50,8 +50,8 @@ function _validate_review_body()
 // Product type: value must be one of the allowed <option> values
 // The key is the <option> value, the value is the SKU prefix
 define("product_types", [
-    "ledstrip"            => "LED",
-    "controller"          => "CON",
+    "ledstrip" => "LED",
+    "controller" => "CON",
     "beslag-og-montering" => "BES",
 ]);
 function _validate_product_type()
@@ -166,6 +166,24 @@ function _generate_product_sku($db, $product_type)
 
     $next_number = $max_number + 1;
     return $prefix . "-" . str_pad($next_number, 3, "0", STR_PAD_LEFT);
+}
+
+// ##############################
+define("search_max", 50);
+function _validate_search($search)
+{
+    // Can be an array from a hand-typed url like ?search[]=x
+    if (!is_string($search)) {
+        throw new Exception("Ugyldig søgning", 400);
+    }
+    $search = trim($search);
+    if (mb_strlen($search) > search_max) {
+        throw new Exception("Søgningen må højst være " . search_max . " tegn", 400);
+    }
+    if (!preg_match('/^[\p{L}\p{N}\s\-.,\/+()]*$/u', $search)) {
+        throw new Exception("Søgningen må kun indeholde bogstaver, tal, mellemrum og - . , / + ( )", 400);
+    }
+    return $search;
 }
 
 // ##############################
