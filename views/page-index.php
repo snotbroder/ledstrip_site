@@ -34,7 +34,7 @@ $type_options = [
     <p class="text-(--light-eggshell) mt-4">Find produkter efter spænding, IP-klasse, lysfarve og længde. Se også specifikationer om vores controllere.</p>
 </section>
 
-<form id="product-search" mix-post="/api/search-products" mix-delay="300" class="flex flex-wrap gap-4 lg:gap-6 my-8">
+<form id="product-search" mix-post="/api/search-products" mix-delay="300" class="flex flex-wrap gap-4 lg:gap-6 my-8 lg:my-6">
     <?php foreach ($type_options as $value => $label): ?>
         <div class="type-button">
             <input name="type" id="type-<?php _($value ?: "all") ?>" type="radio" value="<?php _($value) ?>"
@@ -66,7 +66,7 @@ $type_options = [
         <p>Text</p>
     </section>
 
-    <section class="lg:col-start-2 lg:col-end-5">
+    <section class="lg:col-start-2 lg:col-end-5 flex flex-col gap-4">
         <div class="flex justify-between items-center">
             <h2 class="font-bungee text-(--darkened-blackbean)">Alle produkter</h2>
             <p id="product-count" class=" text-(--pure-blackbean)"><?php _(count($products)) ?> produkter</p>
@@ -82,7 +82,7 @@ $type_options = [
                 <p class="small font-semibold">Produkt</p>
                 <p class="small font-semibold">Længde</p>
                 <p class="small font-semibold">Spænding</p>
-                <p class="small font-semibold">Lysfarve</p>
+                <p class="small font-semibold">Farve</p>
                 <p class="small font-semibold">IP</p>
                 <p class="small font-semibold">Effekt</p>
                 <p class="small font-semibold">Detaljer</p>
@@ -91,6 +91,8 @@ $type_options = [
                 <?php require ROOT . "/views/components/_product_list.php" ?>
             </div>
         </section>
+        <?php require_once ROOT . "/views/components/__contact_cta.php" ?>
+
     </section>
 
 </section>
