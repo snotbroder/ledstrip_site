@@ -7,6 +7,19 @@ function _($text)
 }
 
 // ##############################
+// Only users with user_authority 2 (admin) get through, everyone else gets the 404 page, so the dashboard looks like it doesn't exist
+define("user_authority_admin", 2);
+function _require_admin()
+{
+    if (!isset($_SESSION["user"]) || $_SESSION["user"]["user_authority"] < user_authority_admin) {
+        http_response_code(404);
+        $title = "Siden blev ikke fundet";
+        require ROOT . "/views/page-error.php";
+        exit;
+    }
+}
+
+// ##############################
 // Danish number format without trailing zeros: 16.00 -> 16, 6.70 -> 6,7, 10000.65 -> 10.000,65
 // Returns "" for null
 function _format_number($value)

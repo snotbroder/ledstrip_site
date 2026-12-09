@@ -23,7 +23,8 @@
                     Dashboard
                 </a>
 
-                <div>
+                <div class="flex gap-2">
+                    <a class="hyperlink" href="/">Se storefront</a>
                     <p>Utility Menu</p>
                 </div>
             </section>

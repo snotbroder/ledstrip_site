@@ -1,4 +1,6 @@
 <?php
+require_once ROOT . "/config/_.php";
+_require_admin();
 $title = "Katalog";
 $active = "katalog";
 require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
