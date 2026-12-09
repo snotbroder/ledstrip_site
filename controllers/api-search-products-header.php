@@ -41,5 +41,5 @@ http_response_code(200);
         require ROOT . "/views/components/__product_card_small.php";
     endforeach; ?>
     <!-- The full results on the index page, using the query string from before -->
-    <a class="hyperlink block small p-3 border-t border-(--darkened-eggshell)" href="/?search=<?php _(urlencode($search_text)) ?>">Se alle resultater →</a>
+    <a class="hyperlink block small p-3 border-t border-(--darkened-eggshell)" href="/?search=<?php _(urlencode($search_text)) ?>">Se alle resultater &rarr;</a>
 </browser>

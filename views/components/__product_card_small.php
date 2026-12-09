@@ -2,9 +2,9 @@
 
 /** @var array $product */
 // For header search
-$subtitle = implode(" · ", array_filter([$product["product_sku"] ?? null, $product["product_type"] ?? null]));
+$subtitle = implode(" \u{00B7} ",array_filter([$product["product_sku"] ?? null, $product["product_type"] ?? null]));
 ?>
-<a href="/produkt/<?php _($product["product_type"]) ?>/<?php _($product["product_name"]) ?>"
+<a href="/produkt/<?php _($product["product_type"]) ?>/<?php _($product["product_pk"]) ?>"
     class="flex items-center gap-3 p-3 hover:bg-(--pure-eggshell)">
     <img class="w-12 h-9 shrink-0 rounded-sm object-cover" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
     <div class="flex flex-col">

@@ -15,7 +15,7 @@ if ($product["product_ip_class"] !== null) $specs[] = "IP" . _format_number($pro
         <div class="flex gap-1">
             <?php foreach ($specs as $index => $spec) : ?>
                 <?php if ($index > 0) : ?>
-                    <p class="xsmall group-hover:text-(--darkened-sea)">·</p>
+                    <p class="xsmall group-hover:text-(--darkened-sea)">&middot;</p>
                 <?php endif; ?>
                 <p class="xsmall group-hover:text-(--darkened-sea)"><?php _($spec); ?></p>
             <?php endforeach; ?>

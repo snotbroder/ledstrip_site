@@ -11,6 +11,7 @@ date_default_timezone_set("Europe/Copenhagen");
 get('/', 'views/page-index.php');
 get('/styletile', 'views/page-styletile.php');
 get('/opret-bruger', 'views/page-opret-bruger.php');
+get('/produkt/$type/$product_pk', 'views/page-product.php');
 
 // Dashboard Views
 get('/dashboard', 'views/dashboard/page-index-dashboard.php');
@@ -22,7 +23,7 @@ get('/dashboard/katalog/rediger-produkt/$product_pk', 'views/dashboard/page-edit
 get('/api/next-sku', 'controllers/dashboard/api-get-next-sku.php');
 post('/api/search-products', 'controllers/api-search-products.php');
 post('/api/search-products-header', 'controllers/api-search-products-header.php');
-post('/api/create-product','controllers/dashboard/api-create-product.php');
+post('/api/create-product', 'controllers/dashboard/api-create-product.php');
 get('/email-test', 'controllers/email-test.php');
 post('/api/create-account-step-1', 'controllers/api-create-account-step-1.php');
 post('/api/create-account-step-2', 'controllers/api-create-account-step-2.php');
@@ -34,3 +35,6 @@ delete('/api/delete-product/$product_pk', 'controllers/dashboard/api-delete-prod
 // Test routes
 get('/items/$category', 'pages/page-items.php');
 get('/items/$category/size/$size', 'pages/page-items.php');
+
+//404 error page
+any('/404', 'views/page-error.php');

@@ -16,10 +16,10 @@ $sku = $product["product_sku"] ?? null;
 $diode_mount = $product["product_diode_mount"] ?? null;
 
 // Adding the · 
-$subtitle = implode(" · ", array_filter([$sku, $diode_mount, $bit ? "$bit bit" : null]));
+$subtitle = implode(" \u{00B7} ",array_filter([$sku, $diode_mount, $bit ? "$bit bit" : null]));
 ?>
 
-<a href="/produkt/<?php _($product["product_type"]) ?>/<?php _($product["product_name"]) ?>" class="block md:border-b md:border-(--darkened-eggshell) md:last:border-b-0">
+<a href="/produkt/<?php _($product["product_type"]) ?>/<?php _($product["product_pk"]) ?>" class="block md:border-b md:border-(--darkened-eggshell) md:last:border-b-0">
     <article class="flex flex-col gap-6 p-4 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:grid md:grid-cols-[4fr_1fr_1fr_2fr_1fr_1fr_2fr] md:items-center md:gap-x-4 md:border-0 md:rounded-none">
 
         <div class="flex items-center gap-4 md:col-start-1 md:row-start-1">
@@ -69,6 +69,6 @@ $subtitle = implode(" · ", array_filter([$sku, $diode_mount, $bit ? "$bit bit" 
         </div>
 
 
-        <span class="hyperlink self-start md:self-center md:col-start-7 md:row-start-1">Se produkt →</span>
+        <span class="hyperlink self-start md:self-center md:col-start-7 md:row-start-1">Se produkt &rarr;</span>
     </article>
 </a>

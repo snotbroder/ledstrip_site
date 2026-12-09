@@ -3,5 +3,5 @@
         <h5 class="font-bungee text-(--light-eggshell)">Brug for sparring?</h5>
         <p class="text-(--light-eggshell)">Vil du vide mere om de enkelte produkter, eller placere specielbestillinger?</p>
     </div>
-    <a class="hyperlink" href="/kontakt-os">Kontakt os →</a>
+    <a class="hyperlink" href="/kontakt-os">Kontakt os &rarr;</a>
 </article>
