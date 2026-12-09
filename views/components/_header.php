@@ -38,7 +38,20 @@
                         <!-- Filled by the API -->
                         <div id="header-search-results" class="absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
                     </form>
-                    <a href="/opret-bruger">Opret bruger</a>
+                    <?php if (isset($_SESSION["user"])) : ?>
+                        <?php
+                        // Max 50 characters, longer greetings are cut and get "..." 
+                        $person_and_company = $_SESSION["user"]["user_first_name"] . " (" . $_SESSION["user"]["company_name"] . ")";
+                        if (mb_strlen($person_and_company) > 50) {
+                            $person_and_company = mb_substr($person_and_company, 0, 30) . "...";
+                        }
+                        ?>
+                        <a class="hyperlink" href="/konto">Hej <?php _($person_and_company); ?></a>
+                        <button type="button" class="hyperlink w-fit" mix-post="/api/logout">Log ud</button>
+                    <?php else : ?>
+                        <a href="/opret-bruger">Opret bruger</a>
+                        <a href="/log-ind">Log ind</a>
+                    <?php endif; ?>
                 </div>
 
                 <!-- w-full: always gets its own line under the logo row -->

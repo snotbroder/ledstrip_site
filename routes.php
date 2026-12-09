@@ -10,7 +10,9 @@ date_default_timezone_set("Europe/Copenhagen");
 // Views
 get('/', 'views/page-index.php');
 get('/styletile', 'views/page-styletile.php');
-get('/opret-bruger', 'views/page-opret-bruger.php');
+get('/opret-bruger', 'views/page-create-account.php');
+get('/log-ind', 'views/page-login-account.php');
+get('/konto', 'views/page-account.php');
 get('/produkt/$type/$product_pk', 'views/page-product.php');
 
 // Dashboard Views
@@ -29,6 +31,11 @@ post('/api/create-account-step-1', 'controllers/api-create-account-step-1.php');
 post('/api/create-account-step-2', 'controllers/api-create-account-step-2.php');
 post('/api/create-account-step-3', 'controllers/api-create-account-step-3.php');
 post('/api/create-account-resend-code', 'controllers/api-create-account-resend-code.php');
+post('/api/login-account-step-1', 'controllers/api-login-account-step-1.php');
+post('/api/login-account-step-2', 'controllers/api-login-account-step-2.php');
+post('/api/login-account-resend-code', 'controllers/api-login-account-resend-code.php');
+post('/api/logout', 'controllers/api-logout.php');
+post('/api/dev-login', 'controllers/api-dev-login.php');
 post('/api/update-product/$product_pk', 'controllers/dashboard/api-update-product.php');
 delete('/api/delete-product/$product_pk', 'controllers/dashboard/api-delete-product.php');
 

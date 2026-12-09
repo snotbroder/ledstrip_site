@@ -20,6 +20,10 @@
             <div class="flex gap-4 md:gap-10 flex-col md:flex-row">
                 <p class="xsmall font-sora text-(--light-eggshell)!">Handelsbetingelser</p>
                 <p class="xsmall font-sora text-(--light-eggshell)!">Privatlivspolitik (GDPR)</p>
+                <!-- Developer quick login, only shown when APP_ENV=development in .env -->
+                <?php if (getenv("APP_ENV") === "development") : ?>
+                    <button type="button" class="xsmall font-sora text-(--light-eggshell)! underline cursor-pointer w-fit" mix-post="/api/dev-login">Dev login</button>
+                <?php endif; ?>
             </div>
 
         </div>

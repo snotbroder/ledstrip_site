@@ -224,9 +224,8 @@ function _validate_storage_amount()
 }
 
 // ##############################
-// All product fields from the create/edit product form, used by
-// api-create-product.php and api-update-product.php
-// Returns the validated values (keys = column names), throws an Exception on the first error
+// All product fields from the create/edit product form, used by api-create-product and api-update-product
+// Returns the validated values (keys = column names), throws an exception on the first error
 // "img_extension" is null when no new image was uploaded
 function _validate_product_input()
 {
@@ -302,6 +301,13 @@ function _validate_email()
         throw new Exception("E-mail må højst være " . user_email_max . " tegn", 400);
     }
     return $email;
+}
+
+// ##############################
+// Only splits on spaces, so double names with "-" stay together
+function _first_name($full_name)
+{
+    return preg_split('/\s+/', trim($full_name))[0];
 }
 
 // ##############################
