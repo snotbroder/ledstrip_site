@@ -11,7 +11,7 @@ require_once ROOT . "/controllers/api-get-products.php";
 
 <div class="flex gap-4 justify-between mb-8 items-center">
     <div class="flex flex-col gap-2">
-        <h1 class="font-sora text-3xl">Katalog</h1>
+        <h1 class="font-sora text-(--darkened-blackbean) font-medium">Katalog</h1>
         <p>Se produkter og redigér eller opret nye</p>
     </div>
     <a class="cta-primary" href="/dashboard/katalog/opret-produkt">+ Opret produkt</a>

@@ -34,9 +34,9 @@
                     <li class="text-(--light-blackbean)">|</li>
                     <li class="menu-item <?= ($active ?? '') === 'katalog' ? 'active-link' : '' ?>"><a href="/dashboard/katalog">Katalog</a></li>
                     <li class="text-(--light-blackbean)">|</li>
-                    <li class="menu-item <?= ($active ?? '') === 'lagerstatus' ? 'active-link' : '' ?>"><a href="/">Lagerstatus</a></li>
-                    <li class="text-(--light-blackbean)">|</li>
-                    <li class="menu-item <?= ($active ?? '') === 'brugere' ? 'active-link' : '' ?>"><a href="/">Brugere</a></li>
+                    <!-- <li class="menu-item <?= ($active ?? '') === 'lagerstatus' ? 'active-link' : '' ?>"><a href="/">Lagerstatus</a></li>
+                    <li class="text-(--light-blackbean)">|</li> -->
+                    <li class="menu-item <?= ($active ?? '') === 'brugere' ? 'active-link' : '' ?>"><a href="/dashboard/brugere">Brugere</a></li>
 
 
                 </ul>

@@ -16,10 +16,11 @@ get('/konto', 'views/page-account.php');
 get('/produkt/$type/$product_pk', 'views/page-product.php');
 
 // Dashboard Views
-get('/dashboard', 'views/dashboard/page-index-dashboard.php');
-get('/dashboard/katalog', 'views/dashboard/page-catalogue-dashboard.php');
-get('/dashboard/katalog/opret-produkt', 'views/dashboard/page-add-product-dashboard.php');
-get('/dashboard/katalog/rediger-produkt/$product_pk', 'views/dashboard/page-edit-product-dashboard.php');
+get('/dashboard', 'views/dashboard/page-dashboard-index.php');
+get('/dashboard/katalog', 'views/dashboard/page-dashboard-catalogue.php');
+get('/dashboard/katalog/opret-produkt', 'views/dashboard/page-dashboard-add-product.php');
+get('/dashboard/katalog/rediger-produkt/$product_pk', 'views/dashboard/page-dashboard-edit-product.php');
+get('/dashboard/brugere', 'views/dashboard/page-dashboard-users.php');
 
 // API
 get('/api/next-sku', 'controllers/dashboard/api-get-next-sku.php');
