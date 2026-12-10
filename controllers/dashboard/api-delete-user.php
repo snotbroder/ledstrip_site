@@ -1,15 +1,13 @@
 <?php
 require_once ROOT . "/config/_.php";
 _require_employee();
-// Soft deletes a user. Route: DELETE /api/delete-user/$user_pk
-// The row stays in the DB with user_deleted_at = the time it was deleted,
-// and login already blocks users where user_deleted_at isn't 0
+// Soft delete a user (sets user_deleted_at to the time it was deleted)
 require_once ROOT . "/config/db.php";
 require_once ROOT . "/config/mail.php";
 
 /** @var string $user_pk (from the route) */
 
-// Medarbejdere (level 2) can see the dashboard, but only level 3 can delete users
+// only admins (level 3) can delete users
 if (!_is_admin()) {
     http_response_code(403);
     $message = "Du har ikke adgang til at slette brugere";
@@ -21,7 +19,7 @@ if (!_is_admin()) {
     exit;
 }
 
-// You can't delete your own account from here
+// you can't delete yourself
 if ($user_pk === $_SESSION["user"]["user_pk"]) {
     http_response_code(400);
     $message = "Du kan ikke slette din egen bruger";
@@ -34,7 +32,7 @@ if ($user_pk === $_SESSION["user"]["user_pk"]) {
 }
 
 try {
-    // "AND user_deleted_at = 0": deleting an already deleted user does nothing
+    // only delete if the user isn't already deleted
     $sql = "UPDATE users SET user_deleted_at = :user_deleted_at
             WHERE user_pk = :user_pk AND user_deleted_at = 0";
     $stmt = $_db->prepare($sql);
@@ -54,7 +52,7 @@ try {
     exit;
 }
 
-// No row changed = the user doesn't exist or is already deleted
+// if no rows changed the user doesn't exist or is already deleted
 if ($stmt->rowCount() === 0) {
     http_response_code(404);
     $message = "Brugeren findes ikke eller er allerede slettet";
@@ -66,8 +64,8 @@ if ($stmt->rowCount() === 0) {
     exit;
 }
 
-// Tell the account owner that their account is deactivated
-// The delete is already saved, so if the mail fails the user stays deleted
+// send email to the user that their account is deactivated
+// if the mail fails the user is still deleted
 try {
     $sql = "SELECT users.user_email, companies.company_person_name
             FROM users
@@ -95,7 +93,7 @@ try {
     exit;
 }
 
-// Reload the list, so the user moves down and gets the Inaktiv tag
+// reload the page so the list is updated
 http_response_code(200);
 ?>
 <browser mix-redirect="/dashboard/brugere"></browser>

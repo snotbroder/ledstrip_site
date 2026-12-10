@@ -1,16 +1,14 @@
 <?php
 require_once ROOT . "/config/_.php";
 _require_employee();
-// Approves a new user, so they can log in. Route: POST /api/approve-user/$user_pk
-// Sets user_authority from 0 (not approved) to 1 (approved user)
+// Approve a new user so they can log in (user_authority 0 -> 1)
 require_once ROOT . "/config/db.php";
 require_once ROOT . "/config/mail.php";
 
 /** @var string $user_pk (from the route) */
 
 try {
-    // Only pending users that aren't deleted can be approved,
-    // so this can never lower or raise the level of an existing user
+    // only approve users that are pending and not deleted
     $sql = "UPDATE users SET user_authority = 1
             WHERE user_pk = :user_pk AND user_authority = 0 AND user_deleted_at = 0";
     $stmt = $_db->prepare($sql);
@@ -27,7 +25,7 @@ try {
     exit;
 }
 
-// No row changed = the user doesn't exist, is deleted or is already approved
+// if no rows changed the user doesn't exist or is already approved
 if ($stmt->rowCount() === 0) {
     http_response_code(404);
     $message = "Brugeren findes ikke eller er allerede godkendt";
@@ -39,8 +37,8 @@ if ($stmt->rowCount() === 0) {
     exit;
 }
 
-// Tell the account owner that they can log in now
-// The approval is already saved, so if the mail fails the user stays approved
+// send email to the user that their account is activated
+// if the mail fails the user is still approved
 try {
     $sql = "SELECT users.user_email, companies.company_person_name
             FROM users
@@ -70,7 +68,7 @@ try {
     exit;
 }
 
-// Reload the list, so the sorting, the pending count and the tags are updated
+// reload the page so the list is updated
 http_response_code(200);
 ?>
 <browser mix-redirect="/dashboard/brugere"></browser>

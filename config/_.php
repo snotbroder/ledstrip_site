@@ -7,7 +7,7 @@ function _($text)
 }
 
 // ##############################
-// Only users with user_authority 2 (employee) or higher get through, everyone else gets the 404 page, so the dashboard looks like it doesn't exist
+// Only employees (2) and admins (3) can see the dashboard, everyone else gets the 404 page
 define("user_authority_employee", 2);
 function _require_employee()
 {
@@ -20,7 +20,7 @@ function _require_employee()
 }
 
 // ##############################
-// Level 3 (admin) is the only level allowed to delete users and change vital settings
+// Check if the user is admin (3), only admins can delete users
 define("user_authority_admin", 3);
 function _is_admin()
 {

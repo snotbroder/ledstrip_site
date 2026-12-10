@@ -2,9 +2,13 @@
 
 /** @var array $user */
 
-// Turn the authority number from the db into readable text
-// 0 = just created (not approved yet), 1 = approved user, 2 = employee, 3 = admin
-if ($user["user_authority"] == 3) {
+// show user_authority as text
+// 0 = not approved, 1 = kunde, 2 = medarbejder, 3 = admin
+// deleted users always show Slettet
+$is_deleted = $user["user_deleted_at"] != 0;
+if ($is_deleted) {
+    $user_authority_string = "Slettet";
+} elseif ($user["user_authority"] == 3) {
     $user_authority_string = "Admin";
 } elseif ($user["user_authority"] == 2) {
     $user_authority_string = "Medarbejder";
@@ -14,12 +18,12 @@ if ($user["user_authority"] == 3) {
     $user_authority_string = "Ikke godkendt";
 }
 
-// Only users that aren't approved yet (and aren't deleted) can be approved
-$is_pending = $user["user_authority"] == 0 && $user["user_deleted_at"] == 0;
+// users that can be approved
+$is_pending = $user["user_authority"] == 0 && !$is_deleted;
 ?>
 
-<!-- The whole row is a button that opens this user's modal (see the script in page-dashboard-users.php) -->
-<button type="button" data-modal="user_modal_<?php _($user["user_pk"]); ?>" class="grid grid-cols-[2fr_2fr_1fr_1.5fr_7rem] gap-8 items-center w-full text-left bg-(--light-eggshell) px-4 py-6 border-t border-t-(--darkened-eggshell) last-of-type:rounded-b-lg group hover:bg-(--pure-eggshell) cursor-pointer">
+<!-- the row is a button that opens the modal -->
+<button type="button" data-modal="user_modal_<?php _($user["user_pk"]); ?>" class="grid grid-cols-[2fr_2fr_1fr_1.5fr_7rem] gap-8 items-center w-full text-left bg-(--light-eggshell) px-4 py-6 border-t border-t-(--darkened-eggshell) last-of-type:rounded-b-lg group hover:bg-(--pure-eggshell) cursor-pointer <?php _($is_deleted ? "opacity-50" : ""); ?>">
     <div class="flex flex-col gap-1 ">
         <div class="flex gap-2 items-center">
             <img class="w-8" src="<?php _($user["user_avatar_path"]); ?>" alt="Brugeravatar">
@@ -33,7 +37,7 @@ $is_pending = $user["user_authority"] == 0 && $user["user_deleted_at"] == 0;
     <div>
         <p class="relative w-fit text-(--pure-blackbean) group-hover:text-(--darkened-sea)">
             <?php _($user_authority_string); ?>
-            <?php if ($user["user_authority"] == 0) { ?>
+            <?php if ($is_pending) { ?>
                 <span class="absolute w-1.5 h-1.5 rounded-2xl top-0.5 -right-2.5 bg-(--system-warning)"></span>
             <?php } ?>
         </p>
@@ -46,7 +50,7 @@ $is_pending = $user["user_authority"] == 0 && $user["user_deleted_at"] == 0;
             <p class="text-(--light-blackbean) group-hover:text-(--pure-sea)">Bekræftet <?php _timeago($user["user_verified_at"]); ?></p>
         <?php } ?>
     </div>
-    <?php if ($user["user_deleted_at"] != 0) { ?>
+    <?php if ($is_deleted) { ?>
         <p class="w-fit small justify-self-end tag-inactive">Inaktiv</p>
     <?php } elseif ($user["user_authority"] == 0) { ?>
         <p class="w-fit small justify-self-end tag-warning">Afventer</p>
@@ -83,14 +87,17 @@ $is_pending = $user["user_authority"] == 0 && $user["user_deleted_at"] == 0;
         <?php if ($user["user_verified_at"] == 0) { ?>
             <p>Ikke bekræftet</p>
         <?php } else { ?>
-            <p>Bekræftet <?php _(date("d/m/Y, H:i", (int) $user["user_verified_at"])); ?></p>
+            <p>Bekræftet sidst <?php _(date("d/m/Y, H:i", (int) $user["user_verified_at"])); ?></p>
+        <?php } ?>
+        <?php if ($is_deleted) { ?>
+            <p class="font-medium text-(--system-danger)!">Slettet <?php _(date("d/m/Y, H:i", (int) $user["user_deleted_at"])); ?></p>
         <?php } ?>
     </div>
 
     <div class="flex gap-4 justify-end">
         <button type="button" data-close-modal class="cta-secondary">Luk</button>
-        <?php if (_is_admin() && $user["user_deleted_at"] == 0) { ?>
-            <!-- Opens the confirm modal below, on top of this one -->
+        <?php if (_is_admin() && !$is_deleted) { ?>
+            <!-- opens the confirm modal -->
             <button type="button" data-modal="delete_modal_<?php _($user["user_pk"]); ?>" class="cta-danger">Slet bruger</button>
         <?php } ?>
         <?php if ($is_pending) { ?>
@@ -99,7 +106,7 @@ $is_pending = $user["user_authority"] == 0 && $user["user_deleted_at"] == 0;
     </div>
 </dialog>
 
-<?php if (_is_admin() && $user["user_deleted_at"] == 0) { ?>
+<?php if (_is_admin() && !$is_deleted) { ?>
     <dialog id="delete_modal_<?php _($user["user_pk"]); ?>" class="modal">
         <h5>Slet bruger?</h5>
         <p>Er du sikker på, at du vil slette <?php _($user["company_person_name"]); ?>? Brugeren kan ikke længere logge ind og får besked på e-mail.</p>

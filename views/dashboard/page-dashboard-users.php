@@ -41,17 +41,17 @@ require_once ROOT . "/controllers/dashboard/api-get-users.php";
 </section>
 
 <script>
-    // Clicking a user row opens the modal named in its data-modal attribute
+    // open the modal when clicking a row
     document.querySelectorAll("[data-modal]").forEach((row) => {
         row.addEventListener("click", () => document.getElementById(row.dataset.modal).showModal());
     });
 
-    // "Luk" closes the modal it sits in (Esc also closes it)
+    // close button
     document.querySelectorAll("[data-close-modal]").forEach((button) => {
         button.addEventListener("click", () => button.closest("dialog").close());
     });
 
-    // Click on the darkened background closes it too
+    // close when clicking outside the modal
     document.querySelectorAll("dialog.modal").forEach((modal) => {
         modal.addEventListener("click", (e) => {
             if (e.target === modal) modal.close();

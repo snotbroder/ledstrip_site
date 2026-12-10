@@ -693,6 +693,12 @@
   .text-\(--pure-eggshell\) {
     color: var(--pure-eggshell);
   }
+  .text-\(--system-danger\) {
+    color: var(--system-danger);
+  }
+  .text-\(--system-danger\)\! {
+    color: var(--system-danger) !important;
+  }
   .text-\(--system-failure\) {
     color: var(--system-failure);
   }
@@ -704,6 +710,9 @@
   }
   .underline {
     text-decoration-line: underline;
+  }
+  .opacity-50 {
+    opacity: 50%;
   }
   .shadow-md {
     --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
