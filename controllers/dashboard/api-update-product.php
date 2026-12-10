@@ -1,6 +1,6 @@
 <?php
 require_once ROOT . "/config/_.php";
-_require_admin();
+_require_employee();
 // Updates an existing product. Route: /api/update-product/$product_pk
 // product_pk, product_created_at and product_deleted_at are never changed here
 require_once ROOT . "/config/db.php";

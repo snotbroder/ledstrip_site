@@ -7,16 +7,24 @@ function _($text)
 }
 
 // ##############################
-// Only users with user_authority 2 (admin) get through, everyone else gets the 404 page, so the dashboard looks like it doesn't exist
-define("user_authority_admin", 2);
-function _require_admin()
+// Only users with user_authority 2 (employee) or higher get through, everyone else gets the 404 page, so the dashboard looks like it doesn't exist
+define("user_authority_employee", 2);
+function _require_employee()
 {
-    if (!isset($_SESSION["user"]) || $_SESSION["user"]["user_authority"] < user_authority_admin) {
+    if (!isset($_SESSION["user"]) || $_SESSION["user"]["user_authority"] < user_authority_employee) {
         http_response_code(404);
         $title = "Siden blev ikke fundet";
         require ROOT . "/views/page-error.php";
         exit;
     }
+}
+
+// ##############################
+// Level 3 (admin) is the only level allowed to delete users and change vital settings
+define("user_authority_admin", 3);
+function _is_admin()
+{
+    return isset($_SESSION["user"]) && $_SESSION["user"]["user_authority"] >= user_authority_admin;
 }
 
 // ##############################

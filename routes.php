@@ -40,6 +40,7 @@ post('/api/dev-login', 'controllers/api-dev-login.php');
 post('/api/update-product/$product_pk', 'controllers/dashboard/api-update-product.php');
 delete('/api/delete-product/$product_pk', 'controllers/dashboard/api-delete-product.php');
 post('/api/approve-user/$user_pk', 'controllers/dashboard/api-approve-user.php');
+delete('/api/delete-user/$user_pk', 'controllers/dashboard/api-delete-user.php');
 
 // Test routes
 get('/items/$category', 'pages/page-items.php');

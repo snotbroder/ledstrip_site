@@ -3,9 +3,9 @@
 /** @var array $user */
 
 // Turn the authority number from the db into readable text
-// 0 = just created (not approved yet), 1 = approved user, 2 = admin, 3 = developer
+// 0 = just created (not approved yet), 1 = approved user, 2 = employee, 3 = admin
 if ($user["user_authority"] == 3) {
-    $user_authority_string = "Udvikler";
+    $user_authority_string = "Admin";
 } elseif ($user["user_authority"] == 2) {
     $user_authority_string = "Medarbejder";
 } elseif ($user["user_authority"] == 1) {
@@ -89,8 +89,23 @@ $is_pending = $user["user_authority"] == 0 && $user["user_deleted_at"] == 0;
 
     <div class="flex gap-4 justify-end">
         <button type="button" data-close-modal class="cta-secondary">Luk</button>
+        <?php if (_is_admin() && $user["user_deleted_at"] == 0) { ?>
+            <!-- Opens the confirm modal below, on top of this one -->
+            <button type="button" data-modal="delete_modal_<?php _($user["user_pk"]); ?>" class="cta-danger">Slet bruger</button>
+        <?php } ?>
         <?php if ($is_pending) { ?>
             <button type="button" class="cta-primary" mix-post="/api/approve-user/<?php _($user["user_pk"]); ?>">Godkend bruger</button>
         <?php } ?>
     </div>
 </dialog>
+
+<?php if (_is_admin() && $user["user_deleted_at"] == 0) { ?>
+    <dialog id="delete_modal_<?php _($user["user_pk"]); ?>" class="modal">
+        <h5>Slet bruger?</h5>
+        <p>Er du sikker på, at du vil slette <?php _($user["company_person_name"]); ?>? Brugeren kan ikke længere logge ind og får besked på e-mail.</p>
+        <div class="flex gap-4 justify-end">
+            <button type="button" data-close-modal class="cta-secondary">Annuller</button>
+            <button type="button" class="cta-danger" mix-delete="/api/delete-user/<?php _($user["user_pk"]); ?>">Ja, slet bruger</button>
+        </div>
+    </dialog>
+<?php } ?>

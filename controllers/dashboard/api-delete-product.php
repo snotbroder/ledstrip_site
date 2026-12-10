@@ -1,6 +1,6 @@
 <?php
 require_once ROOT . "/config/_.php";
-_require_admin();
+_require_employee();
 // Soft deletes a product. Route: DELETE /api/delete-product/$product_pk
 // The row stays in the DB with product_deleted_at = the time it was deleted,
 // so its SKU is never given to a new product

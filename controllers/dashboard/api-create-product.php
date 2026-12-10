@@ -1,6 +1,6 @@
 <?php
 require_once ROOT . "/config/_.php";
-_require_admin();
+_require_employee();
 require_once ROOT . "/config/db.php";
 require_once ROOT . "/config/_.php";
 

@@ -1,6 +1,6 @@
 <?php
 require_once ROOT . "/config/_.php";
-_require_admin();
+_require_employee();
 $title = "Katalog";
 $active = "katalog";
 require_once ROOT . "/config/db.php";

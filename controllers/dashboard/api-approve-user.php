@@ -1,6 +1,6 @@
 <?php
 require_once ROOT . "/config/_.php";
-_require_admin();
+_require_employee();
 // Approves a new user, so they can log in. Route: POST /api/approve-user/$user_pk
 // Sets user_authority from 0 (not approved) to 1 (approved user)
 require_once ROOT . "/config/db.php";
