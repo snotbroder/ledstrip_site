@@ -119,6 +119,7 @@ main {
   font-weight: 600;
   color: var(--pure-blackbean);
   background-color: var(--darkened-eggshell);
+  border: var(--darkened-eggshell) solid 2px;
   padding-inline: 10px;
   padding-block: 4px;
   border-radius: 10rem;
@@ -128,6 +129,17 @@ main {
   font-weight: 600;
   color: var(--darkened-sea);
   background-color: var(--pure-eggshell);
+  border: var(--pure-eggshell) solid 2px;
+  padding-inline: 10px;
+  padding-block: 4px;
+  border-radius: 10rem;
+}
+
+.tag-warning {
+  font-weight: 600;
+  color: var(--darkened-sea);
+  background-color: var(--light-eggshell);
+  border: var(--system-warning) solid 2px;
   padding-inline: 10px;
   padding-block: 4px;
   border-radius: 10rem;

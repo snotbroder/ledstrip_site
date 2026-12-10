@@ -12,22 +12,24 @@ require_once ROOT . "/controllers/dashboard/api-get-users.php";
     <div>
         <h1 class="font-sora text-(--darkened-blackbean) font-medium">Brugere</h1>
         <p>Administrer brugere eller godkend nye</p>
+        <?php if ($pending_count > 0) { ?>
+            <p class="w-fit small tag-warning"><?php _($pending_count == 1 ? "1 bruger afventer godkendelse" : "$pending_count brugere afventer godkendelse"); ?></p>
+        <?php } ?>
     </div>
     <section class="border border-(--darkened-eggshell) rounded-lg">
-        <div class="grid grid-cols-6 gap-8 bg-(--pure-eggshell) p-4 rounded-t-lg">
+        <div class="grid grid-cols-[2fr_2fr_1fr_1.5fr_7rem] gap-8 bg-(--pure-eggshell) p-4 rounded-t-lg">
             <p class="text-(--darkened-blackbean) font-medium">Fuldt navn</p>
-            <p class="text-(--darkened-blackbean) font-medium">Sku</p>
-            <p class="text-(--darkened-blackbean) font-medium">Type</p>
-            <p class="text-right text-(--darkened-blackbean) font-medium">Pris</p>
-            <p class="text-(--darkened-blackbean) font-medium">Status</p>
-            <p class="text-(--darkened-blackbean) font-medium">Antal</p>
+            <p class="text-(--darkened-blackbean) font-medium">Virksomhed</p>
+            <p class="text-(--darkened-blackbean) font-medium">Niveau</p>
+            <p class="text-(--darkened-blackbean) font-medium">Aktivitet</p>
+            <p class="text-(--darkened-blackbean) font-medium text-right">Status</p>
         </div>
 
-        <section class="flex flex-col ">
+        <section id="users_table" class="flex flex-col ">
             <?php if ($users) {
                 foreach ($users as $user) {
-                    _("Hello");
-                    // require ROOT . '/views/dashboard/dashboard_components/__product-card.php';
+
+                    require ROOT . '/views/dashboard/dashboard_components/__user-card.php';
                 }
             } else {
             ?> <p>Ingen brugere i systemet</p>
@@ -37,3 +39,22 @@ require_once ROOT . "/controllers/dashboard/api-get-users.php";
     </section>
 
 </section>
+
+<script>
+    // Clicking a user row opens the modal named in its data-modal attribute
+    document.querySelectorAll("[data-modal]").forEach((row) => {
+        row.addEventListener("click", () => document.getElementById(row.dataset.modal).showModal());
+    });
+
+    // "Luk" closes the modal it sits in (Esc also closes it)
+    document.querySelectorAll("[data-close-modal]").forEach((button) => {
+        button.addEventListener("click", () => button.closest("dialog").close());
+    });
+
+    // Click on the darkened background closes it too
+    document.querySelectorAll("dialog.modal").forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) modal.close();
+        });
+    });
+</script>

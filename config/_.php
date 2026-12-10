@@ -348,3 +348,25 @@ function _validate_password()
     }
     return $password;
 }
+
+// ############################## Got help from Claude, taget fra et gammelt projekt
+function _timeago($timestamp): void
+{
+    $seconds = time() - (int)$timestamp;
+    $minutes = intdiv($seconds, 60);
+    $hours   = intdiv($minutes, 60);
+    $days    = intdiv($hours, 24);
+    $weeks   = intdiv($days, 7);
+    $months  = intdiv($days, 30);
+    $years   = intdiv($days, 365);
+
+    if ($seconds < 60)  $result = "lige nu";
+    elseif ($minutes < 60)  $result = "$minutes minut"  . ($minutes > 1 ? "ter" : "") . " siden";
+    elseif ($hours < 24)    $result = "$hours time"       . ($hours   > 1 ? "r" : "") . " siden";
+    elseif ($days < 7)      $result = "$days dag"         . ($days    > 1 ? "e" : "") . " siden";
+    elseif ($weeks < 4)     $result = "$weeks uge"       . ($weeks   > 1 ? "r" : "") . " siden";
+    elseif ($months < 12)   $result = "$months måned"     . ($months  > 1 ? "er" : "") . " siden";
+    else                    $result = "$years år"       . ($years   > 1 ? "" : "") . " siden";
+
+    echo htmlspecialchars($result);
+}
