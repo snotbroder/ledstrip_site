@@ -293,18 +293,54 @@ function _validate_digits($field, $label, $min, $max)
 }
 
 // ##############################
-// The company fields from step 1 of the create account form
-function _validate_company_input()
+// The person fields from step 1 of the create account form
+// The company (name, CVR and address) is not validated here, it comes from _cvr_lookup()
+function _validate_person_input()
 {
     return [
-        "company_name"                => _validate_required_text("company_name", "Virksomhedsnavn"),
-        "company_cvr"                 => _validate_digits("company_cvr", "CVR nr.", 8, 8),
-        "company_person_name"         => _validate_required_text("company_person_name", "Kontaktperson"),
-        "company_phone_person_prefix" => _validate_digits("company_phone_person_prefix", "Landekode", 1, 4),
-        "company_person_phone"        => _validate_digits("company_person_phone", "Telefonnummer", 4, 15),
-        "company_address"             => _validate_required_text("company_address", "Virksomhedsadresse"),
-        "company_city"                => _validate_required_text("company_city", "By"),
-        "company_postal"              => _validate_digits("company_postal", "Postnummer", 4, 4),
+        "user_name"         => _validate_required_text("user_name", "Fuldt navn"),
+        "user_phone_prefix" => _validate_digits("user_phone_prefix", "Landekode", 1, 4),
+        "user_phone"        => _validate_digits("user_phone", "Telefonnummer", 4, 15),
+    ];
+}
+
+// ##############################
+// Finds a company in the CVR register with https://cvrapi.dk
+// $search can be a company name or a CVR nr.
+// cvrapi.dk wants a User-Agent with the project name
+function _cvr_lookup($search)
+{
+    $url = "https://cvrapi.dk/api?search=" . urlencode($search) . "&country=dk";
+    $options = [
+        "http" => [
+            "header" => "User-Agent: Ledstrip webshop - bachelorprojekt",
+        ],
+    ];
+    $context = stream_context_create($options);
+    $response = file_get_contents($url, false, $context);
+
+    if ($response === false) {
+        throw new Exception("Kunne ikke slå CVR nr. op, prøv igen", 500);
+    }
+
+    $data = json_decode($response, true);
+
+    // cvrapi.dk returns {"error": "NOT_FOUND"} if no company was found
+    if (isset($data["error"])) {
+        throw new Exception("Vi kunne ikke finde virksomheden: $search", 400);
+    }
+
+    // Companies that have closed down have an end date
+    if ($data["enddate"] !== null) {
+        throw new Exception("Virksomheden " . $data["name"] . " er ophørt", 400);
+    }
+
+    return [
+        "company_cvr"     => (string) $data["vat"],
+        "company_name"    => $data["name"],
+        "company_address" => $data["address"],
+        "company_city"    => $data["city"],
+        "company_postal"  => $data["zipcode"],
     ];
 }
 

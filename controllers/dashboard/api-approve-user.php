@@ -40,15 +40,14 @@ if ($stmt->rowCount() === 0) {
 // send email to the user that their account is activated
 // if the mail fails the user is still approved
 try {
-    $sql = "SELECT users.user_email, companies.company_person_name
+    $sql = "SELECT users.user_email, users.user_name
             FROM users
-            LEFT JOIN companies ON companies.company_pk = users.company_fk
             WHERE users.user_pk = :user_pk";
     $stmt = $_db->prepare($sql);
     $stmt->execute([":user_pk" => $user_pk]);
     $approved_user = $stmt->fetch();
 
-    $first_name = _first_name($approved_user["company_person_name"] ?? "");
+    $first_name = _first_name($approved_user["user_name"] ?? "");
     $scheme = !empty($_SERVER["HTTPS"]) ? "https" : "http";
     $login_url = $scheme . "://" . $_SERVER["HTTP_HOST"] . "/log-ind";
 

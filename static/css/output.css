@@ -15,6 +15,8 @@
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
     --text-4xl: 2.25rem;
@@ -398,9 +400,6 @@
   .grid-cols-\[2fr_2fr_1fr_1\.5fr_7rem\] {
     grid-template-columns: 2fr 2fr 1fr 1.5fr 7rem;
   }
-  .grid-cols-\[2fr_2fr_1fr_1\.5fr_auto\] {
-    grid-template-columns: 2fr 2fr 1fr 1.5fr auto;
-  }
   .grid-rows-3 {
     grid-template-rows: repeat(3, minmax(0, 1fr));
   }
@@ -412,6 +411,9 @@
   }
   .items-center {
     align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
   }
   .justify-between {
     justify-content: space-between;
@@ -692,9 +694,6 @@
   }
   .text-\(--pure-eggshell\) {
     color: var(--pure-eggshell);
-  }
-  .text-\(--system-danger\) {
-    color: var(--system-danger);
   }
   .text-\(--system-danger\)\! {
     color: var(--system-danger) !important;

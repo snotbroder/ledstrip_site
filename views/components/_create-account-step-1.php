@@ -25,38 +25,41 @@
         <div id="toast"></div>
         <section class="grid md:grid-cols-2 md:gap-4">
             <div class="formparent">
-                <div class="formgroup">
+                <!-- Name: shows a suggestion under the field. CVR: fills in the other fields right away -->
+                <div class="formgroup relative">
                     <label for="company_name">Virksomhedsnavn</label>
-                    <input required id="company_name" name="company_name" type="text" maxlength="100" placeholder="Virksomhed ApS" value="">
+                    <input required id="company_name" name="company_name" type="text" autocomplete="off" maxlength="100" placeholder="Virksomhed ApS" value="" mix-post="/api/cvr-lookup" mix-change>
+                    <!-- Filled by the API, same dropdown style as the header search -->
+                    <div id="cvr-search-results" class="absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
                 </div>
                 <div class="formgroup">
                     <label for="company_cvr">CVR nr.</label>
-                    <input required id="company_cvr" name="company_cvr" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" title="CVR nr. skal være 8 cifre" placeholder="12345678" value="">
+                    <input required id="company_cvr" name="company_cvr" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" title="CVR nr. skal være 8 cifre" placeholder="12345678" value="" mix-post="/api/cvr-lookup" mix-change mix-validate="^[0-9]{8}$">
                 </div>
                 <div class="formgroup">
-                    <label for="company_person_name">Fuldt navn på kontaktperson</label>
-                    <input required id="company_person_name" name="company_person_name" type="text" maxlength="100" placeholder="fx. John Åge Hansen" value="">
+                    <label for="user_name">Dit fulde navn</label>
+                    <input required id="user_name" name="user_name" type="text" maxlength="100" placeholder="fx. John Åge Hansen" value="">
                 </div>
             </div>
             <div class="formparent">
                 <div class="formgroup">
-                    <label for="company_person_phone">Telefonnummer på kontaktperson</label>
+                    <label for="user_phone">Dit telefonnummer</label>
                     <div class="flex gap-2 items-center">
                         <p class="font-medium">+</p>
-                        <input class="w-12" required id="company_phone_person_prefix" name="company_phone_person_prefix" type="tel" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" title="Landekode, fx. 45" placeholder="45" value="">
-                        <input class="w-full" required id="company_person_phone" name="company_person_phone" type="tel" inputmode="numeric" pattern="[0-9]{4,15}" maxlength="15" title="Telefonnummer, kun cifre" placeholder="87654321" value="">
+                        <input class="w-12" required id="user_phone_prefix" name="user_phone_prefix" type="tel" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" title="Landekode, fx. 45" placeholder="45" value="">
+                        <input class="w-full" required id="user_phone" name="user_phone" type="tel" inputmode="numeric" pattern="[0-9]{4,15}" maxlength="15" title="Telefonnummer, kun cifre" placeholder="87654321" value="">
                     </div>
                 </div>
+                <!-- Disabled: the address is filled in from the CVR register -->
                 <div class="formgroup">
                     <label for="company_address">Virksomhedsaddresse</label>
-                    <input required id="company_address" name="company_address" type="text" maxlength="100" placeholder="" value="">
+                    <input disabled id="company_address" type="text" placeholder="Hentes fra CVR-registret" value="">
                 </div>
-
                 <div class="formgroup">
                     <label for="company_city">By og postnummer</label>
                     <div class="grid grid-cols-3 gap-2">
-                        <input class="col-span-2" required id="company_city" name="company_city" type="text" maxlength="100" placeholder="" value="">
-                        <input class="col-start-3" required id="company_postal" name="company_postal" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Postnummer skal være 4 cifre" placeholder="" value="">
+                        <input disabled class="col-span-2" id="company_city" type="text" placeholder="" value="">
+                        <input disabled class="col-start-3" id="company_postal" type="text" placeholder="" value="">
                     </div>
                 </div>
             </div>

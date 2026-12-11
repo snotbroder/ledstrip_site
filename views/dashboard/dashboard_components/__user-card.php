@@ -27,7 +27,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
     <div class="flex flex-col gap-1 ">
         <div class="flex gap-2 items-center">
             <img class="w-8" src="<?php _($user["user_avatar_path"]); ?>" alt="Brugeravatar">
-            <p class="font-medium group-hover:text-(--darkened-sea)"><?php _($user["company_person_name"]); ?></p>
+            <p class="font-medium group-hover:text-(--darkened-sea)"><?php _($user["user_name"]); ?></p>
         </div>
     </div>
     <div class="flex flex-col gap-2 ">
@@ -63,7 +63,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
     <div class="flex gap-3 items-center">
         <img class="w-12" src="<?php _($user["user_avatar_path"]); ?>" alt="Brugeravatar">
         <div>
-            <h5><?php _($user["company_person_name"]); ?></h5>
+            <h5><?php _($user["user_name"]); ?></h5>
             <p class="small text-(--pure-blackbean)"><?php _($user_authority_string); ?></p>
         </div>
     </div>
@@ -71,7 +71,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
     <div class="flex flex-col gap-1">
         <p class="small font-medium text-(--light-blackbean)">Kontakt</p>
         <p><?php _($user["user_email"]); ?></p>
-        <p>+<?php _($user["company_person_phone_prefix"]); ?> <?php _($user["company_person_phone"]); ?></p>
+        <p>+<?php _($user["user_phone_prefix"]); ?> <?php _($user["user_phone"]); ?></p>
     </div>
 
     <div class="flex flex-col gap-1">
@@ -109,7 +109,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
 <?php if (_is_admin() && !$is_deleted) { ?>
     <dialog id="delete_modal_<?php _($user["user_pk"]); ?>" class="modal">
         <h5>Slet bruger?</h5>
-        <p>Er du sikker på, at du vil slette <?php _($user["company_person_name"]); ?>? Brugeren kan ikke længere logge ind og får besked på e-mail.</p>
+        <p>Er du sikker på, at du vil slette <?php _($user["user_name"]); ?>? Brugeren kan ikke længere logge ind og får besked på e-mail.</p>
         <div class="flex gap-4 justify-end">
             <button type="button" data-close-modal class="cta-secondary">Annuller</button>
             <button type="button" class="cta-danger" mix-delete="/api/delete-user/<?php _($user["user_pk"]); ?>">Ja, slet bruger</button>

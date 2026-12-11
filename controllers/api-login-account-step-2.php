@@ -20,7 +20,7 @@ try {
 
     // The contact person's name and the company name are shown in the header
     $sql = "SELECT users.user_pk, users.user_email, users.user_avatar_path, users.company_fk, users.user_authority, users.user_verify_code,
-                   companies.company_name, companies.company_person_name
+                   companies.company_name, users.user_name
             FROM users
             JOIN companies ON companies.company_pk = users.company_fk
             WHERE users.user_pk = :user_pk AND users.user_deleted_at = 0";
@@ -77,7 +77,7 @@ $_SESSION["user"] = [
     "user_avatar_path" => $user["user_avatar_path"],
     "company_fk"       => $user["company_fk"],
     "user_authority"   => (int) $user["user_authority"],
-    "user_first_name"  => _first_name($user["company_person_name"]),
+    "user_first_name"  => _first_name($user["user_name"]),
     "company_name"     => $user["company_name"],
 ];
 

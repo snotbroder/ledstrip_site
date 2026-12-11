@@ -2,7 +2,18 @@
 require_once ROOT . "/config/_.php";
 
 try {
-    $company = _validate_company_input();
+    $signup = _validate_person_input();
+
+    // The company comes from the CVR lookup, not from the form
+    if (!isset($_SESSION["cvr_company"])) {
+        throw new Exception("Find din virksomhed via virksomhedsnavn eller CVR nr.", 400);
+    }
+    $cvr_company = $_SESSION["cvr_company"];
+    $signup["company_cvr"] = $cvr_company["company_cvr"];
+    $signup["company_name"] = $cvr_company["company_name"];
+    $signup["company_address"] = $cvr_company["company_address"];
+    $signup["company_city"] = $cvr_company["company_city"];
+    $signup["company_postal"] = $cvr_company["company_postal"];
 } catch (Exception $e) {
     http_response_code(400);
     $message = $e->getMessage();
@@ -15,7 +26,7 @@ try {
 }
 
 // Kept until step 2 is submitted and the account is created
-$_SESSION["signup"] = $company;
+$_SESSION["signup"] = $signup;
 
 http_response_code(200);
 ?>

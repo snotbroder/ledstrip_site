@@ -67,15 +67,14 @@ if ($stmt->rowCount() === 0) {
 // send email to the user that their account is deactivated
 // if the mail fails the user is still deleted
 try {
-    $sql = "SELECT users.user_email, companies.company_person_name
+    $sql = "SELECT users.user_email, users.user_name
             FROM users
-            LEFT JOIN companies ON companies.company_pk = users.company_fk
             WHERE users.user_pk = :user_pk";
     $stmt = $_db->prepare($sql);
     $stmt->execute([":user_pk" => $user_pk]);
     $deleted_user = $stmt->fetch();
 
-    $first_name = _first_name($deleted_user["company_person_name"] ?? "");
+    $first_name = _first_name($deleted_user["user_name"] ?? "");
 
     ob_start();
     require ROOT . "/views/emails/email-account-deactivated.php";
