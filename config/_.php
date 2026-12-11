@@ -28,7 +28,13 @@ function _is_admin()
 }
 
 // ##############################
-// Danish number format without trailing zeros: 16.00 -> 16, 6.70 -> 6,7, 10000.65 -> 10.000,65
+// The highest amount of one product a user can have in the cart
+// Used by the quantity buttons on the product page and by api-cart-add-item
+define("cart_max_quantity", 50);
+
+// ##############################
+// Danish number format: whole numbers without decimals, otherwise always 2 decimals
+// 16.00 -> 16, 6.70 -> 6,70, 10.5 -> 10,50, 10000.65 -> 10.000,65
 // Returns "" for null
 function _format_number($value)
 {
@@ -36,7 +42,12 @@ function _format_number($value)
         return "";
     }
     $formatted = number_format((float) $value, 2, ",", ".");
-    return rtrim(rtrim($formatted, "0"), ",");
+
+    // Only drop the decimals when they are ",00"
+    if (str_ends_with($formatted, ",00")) {
+        return substr($formatted, 0, -3);
+    }
+    return $formatted;
 }
 
 // ##############################
