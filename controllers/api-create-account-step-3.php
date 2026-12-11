@@ -1,6 +1,7 @@
 <?php
 require_once ROOT . "/config/db.php";
 require_once ROOT . "/config/_.php";
+require_once ROOT . "/config/mail.php";
 
 define("verify_max_attempts", 5);
 
@@ -56,6 +57,8 @@ try {
 <?php
     exit;
 }
+// Saving this for the "approve user" email to admin/employee
+$new_user_pk = $_SESSION["verify_user_pk"];
 
 unset(
     $_SESSION["verify_user_pk"],
@@ -67,6 +70,36 @@ unset(
 
 http_response_code(200);
 $message = "Ansøgning sendt";
+
+// Send email to all employees/admins that a new account awaits approval
+// If the mail fails the account is still created, so we only log the error
+try {
+    // The new user with their company
+    $sql = "SELECT users.user_name, users.user_email, companies.company_name, companies.company_cvr
+            FROM users
+            JOIN companies ON companies.company_pk = users.company_fk
+            WHERE users.user_pk = :user_pk";
+    $stmt = $_db->prepare($sql);
+    $stmt->execute([":user_pk" => $new_user_pk]);
+    $new_user = $stmt->fetch();
+
+    // Everyone who can approve users
+    $sql = "SELECT user_email FROM users
+            WHERE user_authority >= :authority AND user_deleted_at = 0";
+    $stmt = $_db->prepare($sql);
+    $stmt->execute([":authority" => user_authority_employee]);
+    $employees = $stmt->fetchAll();
+
+    ob_start();
+    require ROOT . "/views/emails/email-approve-new-user.php";
+    $html_body = ob_get_clean();
+
+    foreach ($employees as $employee) {
+        _send_mail($employee["user_email"], "Ny bruger afventer godkendelse", $html_body);
+    }
+} catch (Exception $e) {
+    error_log("api-create-account-step-3 (mail): " . $e->getMessage());
+}
 ?>
 <browser mix-update="#create-account">
     <?php require_once ROOT . "/views/components/_create-account-step-4.php" ?>
