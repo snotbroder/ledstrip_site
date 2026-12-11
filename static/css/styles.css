@@ -357,3 +357,45 @@ form {
     }
   }
 }
+.btn-group-incremental {
+  border: solid var(--light-blackbean) 2px;
+  border-radius: 6px;
+  padding-block: 0.25rem;
+  padding-inline: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  #cart_quantity {
+    max-width: 3rem;
+    border: none;
+    &::-webkit-inner-spin-button,
+    ::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+    }
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0.5rem;
+    text-align: center;
+  }
+  .btn-increase,
+  .btn-decrease {
+    cursor: pointer;
+    padding-inline: 0.5rem;
+  }
+}
+
+/* Toast fades out at the end. 4s is the same as mix-ttl="4000" in the toast components */
+.toast {
+  animation: toast-fade 4s ease-in-out forwards;
+}
+@keyframes toast-fade {
+  0% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

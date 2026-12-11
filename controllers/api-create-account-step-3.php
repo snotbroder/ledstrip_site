@@ -71,6 +71,7 @@ unset(
 http_response_code(200);
 $message = "Ansøgning sendt";
 
+// Got help from Claude
 // Send email to all employees/admins that a new account awaits approval
 // If the mail fails the account is still created, so we only log the error
 try {

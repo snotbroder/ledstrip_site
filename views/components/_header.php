@@ -48,7 +48,7 @@
                         ?>
                         <a class="hyperlink" href="/konto">Hej <?php _($person_and_company); ?></a>
                         <a class="hyperlink" href="/dashboard">Dashboard</a>
-
+                        <a class="hyperlink" href="/kurv">Kurv</a>
                         <button type="button" class="hyperlink w-fit" mix-post="/api/logout">Log ud</button>
                     <?php else : ?>
                         <a href="/opret-bruger">Opret bruger</a>

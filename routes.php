@@ -14,6 +14,7 @@ get('/opret-bruger', 'views/page-create-account.php');
 get('/log-ind', 'views/page-login-account.php');
 get('/konto', 'views/page-account.php');
 get('/produkt/$type/$product_pk', 'views/page-product.php');
+get('/kurv', 'views/page-cart.php');
 
 // Dashboard Views
 get('/dashboard', 'views/dashboard/page-dashboard-index.php');
@@ -30,7 +31,7 @@ post('/api/create-product', 'controllers/dashboard/api-create-product.php');
 get('/email-test', 'controllers/email-test.php');
 post('/api/cvr-lookup', 'controllers/api-cvr-lookup.php');
 post('/api/cvr-select', 'controllers/api-cvr-select.php');
-post('/api/create-account-step-1','controllers/api-create-account-step-1.php');
+post('/api/create-account-step-1', 'controllers/api-create-account-step-1.php');
 post('/api/create-account-step-2', 'controllers/api-create-account-step-2.php');
 post('/api/create-account-step-3', 'controllers/api-create-account-step-3.php');
 post('/api/create-account-resend-code', 'controllers/api-create-account-resend-code.php');
@@ -43,6 +44,8 @@ post('/api/update-product/$product_pk', 'controllers/dashboard/api-update-produc
 delete('/api/delete-product/$product_pk', 'controllers/dashboard/api-delete-product.php');
 post('/api/approve-user/$user_pk', 'controllers/dashboard/api-approve-user.php');
 delete('/api/delete-user/$user_pk', 'controllers/dashboard/api-delete-user.php');
+post('/api/cart-add-item/$product_pk', 'controllers/api-cart-add-item.php');
+delete('/api/cart-delete', 'controllers/api-cart-delete.php');
 
 // Test routes
 get('/items/$category', 'pages/page-items.php');

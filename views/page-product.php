@@ -19,13 +19,18 @@ if (!$product) {
 
 $title = $product["product_name"];
 
-// Format the numbers once (16.00 -> 16, 6.70 -> 6,7). Returns "" when the product doesn't have the value
+// Format the numbers once (16.00 -> 16, 6.70 -> 6,70). Returns "" when the product doesn't have the value
 $length  = _format_number($product["product_length"] ?? null);
 $voltage = _format_number($product["product_voltage"] ?? null);
 $effect = _format_number($product["product_effect"] ?? null);
 $kelvin = _format_number($product["product_kelvin"] ?? null);
 $ip = _format_number($product["product_ip_class"] ?? null);
 $bit = _format_number($product["product_bit"] ?? null);
+$price = _format_number($product["product_price"] ?? null);
+
+// Got help from Claude
+// Max for the quantity input: the stock or the cart limit, whichever is lowest
+$cart_quantity_max = max(1, min(cart_max_quantity, (int) $product["product_storage_amount"]));
 
 // Text values: null when the product doesn't have them
 $color = $product["product_color"] ?? null;
@@ -44,7 +49,7 @@ $specs = [
     "Diodetype" => $diode_mount,
     "Farvedybde" => $bit ? "$bit bit" : "",
     "Farvetemperatur" => $kelvin ? "$kelvin K" : "",
-    "Lysfarve" => $color,
+    "Farve" => $color,
     "IP-klasse" => $ip ? "IP$ip" : "",
 ];
 
@@ -53,6 +58,7 @@ $specs = array_filter($specs);
 
 require_once ROOT . "/views/components/_header.php";
 ?>
+<div id="toast" class="absolute right-10 top-10"></div>
 <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
     <section>
         <div class="grid grid-cols-2 grid-rows-3 gap-4">
@@ -88,8 +94,29 @@ require_once ROOT . "/views/components/_header.php";
                 </div>
             <?php endif ?>
 
-            <p>Log ind for at se pris</p>
-            <p class="xsmall text-(--pure-blackbean)">Pris pr. artikel &middot; eksl. moms</p>
+            <?php if (isset($_SESSION["user"])): ?>
+                <div class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-2">
+                        <p class="text-3xl font-medium"><?php _($price) ?> kr.</p>
+                        <p class="xsmall text-(--pure-blackbean)">Pris pr. artikel &middot; eksl. moms</p>
+                    </div>
+
+                    <div>
+                        <form id="add-to-cart" class="flex gap-4" mix-post="/api/cart-add-item/<?php _($product["product_pk"]) ?>">
+                            <div class="btn-group-incremental">
+                                <button id="btn_decrease" class="btn-decrease" type="button" onclick="change_cart_quantity(-1)" aria-label="Færre">-</button>
+                                <label for="cart_quantity" class="hidden">Antal</label>
+                                <input type="number" name="cart_quantity" id="cart_quantity" value="1" min="1" max="<?php _($cart_quantity_max) ?>" onchange="change_cart_quantity(0)">
+                                <button id="btn_increase" class="btn-increase" type="button" onclick="change_cart_quantity(1)" aria-label="Flere">+</button>
+                            </div>
+                            <button class="cta-primary w-full">Læg i kurv</button>
+                        </form>
+                    </div>
+                </div>
+
+            <?php else: ?>
+                <a href="/log-ind" class="hyperlink text-2xl! my-4">Log ind for at se pris og kurv &rarr;</a>
+            <?php endif ?>
         </div>
     </section>
     <section class="bg-(--light-eggshell) border border-(--darkened-eggshell) rounded-md md:col-span-2">
@@ -110,5 +137,18 @@ require_once ROOT . "/views/components/_header.php";
         <?php require_once ROOT . "/views/components/__contact_cta.php" ?>
     </section>
 </section>
+
+<script>
+    // Got help from Claude
+    // + and - buttons for the quantity
+    function change_cart_quantity(step) {
+        const input = document.querySelector("#cart_quantity");
+        const min = Number(input.min);
+        const max = Number(input.max);
+        const value = (parseInt(input.value) || min) + step;
+
+        input.value = Math.min(max, Math.max(min, value));
+    }
+</script>
 <?php
 require_once ROOT . "/views/components/_footer.php";

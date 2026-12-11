@@ -28,13 +28,11 @@ function _is_admin()
 }
 
 // ##############################
-// The highest amount of one product a user can have in the cart
-// Used by the quantity buttons on the product page and by api-cart-add-item
+// Max amount of one product in the cart
 define("cart_max_quantity", 50);
 
-// ##############################
-// Danish number format: whole numbers without decimals, otherwise always 2 decimals
-// 16.00 -> 16, 6.70 -> 6,70, 10.5 -> 10,50, 10000.65 -> 10.000,65
+// ############################## Got help from Claude
+// Danish number format: 16.00 -> 16, 10.5 -> 10,50, 10000.65 -> 10.000,65
 // Returns "" for null
 function _format_number($value)
 {
@@ -43,7 +41,7 @@ function _format_number($value)
     }
     $formatted = number_format((float) $value, 2, ",", ".");
 
-    // Only drop the decimals when they are ",00"
+    // Remove ",00" from whole numbers
     if (str_ends_with($formatted, ",00")) {
         return substr($formatted, 0, -3);
     }
@@ -404,7 +402,7 @@ function _validate_password()
     return $password;
 }
 
-// ############################## Got help from Claude, taget fra et gammelt projekt
+// ############################## Got help from Claude, taken from an old project. Converts time into a readable string.
 function _timeago($timestamp): void
 {
     $seconds = time() - (int)$timestamp;
