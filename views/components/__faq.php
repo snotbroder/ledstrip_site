@@ -5,7 +5,7 @@ $faq = [
     "Hvornår bliver min ordre sendt?" => "Det tager typisk under et døgn før din ordre er klar til afhentning - så længe vi har alle komponenter på lager. Hvis du vælger post som leveringsmetode, skal du være opmærksom på, at dette kan tage længere tid. I nogle tilfælde og travle perioder kan det tage op til 5 dage for levering.",
     "Hvad koster levering med GLS?" => "Levering med GLS koster " . delivery_gls_price . " kr.",
     "Kan jeg returnere et produkt?" => "Du kan altid reklamere over et modtaget produkt der er defekt, så længe du ikke har brugt produktet.",
-    "Kan jeg bestille mere end 50 stk. af samme vare?" => "Du kan ringe til os, eller skrive en e-mail for at foretage specielbestillinger.",
+    "Kan jeg bestille mere end " . cart_max_quantity . " stk. af samme vare?" => "Du kan ringe til os, eller skrive en e-mail for at foretage specielbestillinger.",
     "Den ønskede vare er ikke på lager" => "Du kan ringe til os, eller skrive en e-mail for at foretage specialbestillinger. Vær opmærksom på at disse kan tage længere tid afhængigt af antal produkter og hvilken type.",
 ];
 ?>
