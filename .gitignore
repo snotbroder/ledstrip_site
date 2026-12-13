@@ -29,6 +29,9 @@ phpstan.neon.local
 *.sqlite
 *.sqlite3
 
+# Database backups (contain user data)
+*.sql
+
 # Claude
 CLAUDE.md
 claude.md
