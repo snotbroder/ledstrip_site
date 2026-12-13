@@ -46,6 +46,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                                 <option value="ledstrip">Ledstrip</option>
                                 <option value="controller">Controller</option>
                                 <option value="beslag-og-montering">Beslag og montering</option>
+                                <option value="andet">Andet</option>
                             </select>
                         </div>
                         <div class="formgroup">
@@ -168,7 +169,12 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
         // The SKU preview is filled by JS, so clear it by hand
         document.querySelector("#product_sku").value = "";
         // Back to the top, ready for the next product
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        document.querySelector("#product_name").focus({ preventScroll: true });
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+        document.querySelector("#product_name").focus({
+            preventScroll: true
+        });
     }
 </script>

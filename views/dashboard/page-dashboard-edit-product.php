@@ -72,6 +72,7 @@ $created_at = $product["product_created_at"];
                                 <option value="ledstrip" <?php if ($product["product_type"] === "ledstrip") echo "selected"; ?>>Ledstrip</option>
                                 <option value="controller" <?php if ($product["product_type"] === "controller") echo "selected"; ?>>Controller</option>
                                 <option value="beslag-og-montering" <?php if ($product["product_type"] === "beslag-og-montering") echo "selected"; ?>>Beslag og montering</option>
+                                <option value="andet" <?php if ($product["product_type"] === "andet") echo "selected"; ?>>Andet</option>
                             </select>
                         </div>
                         <div class="formgroup">

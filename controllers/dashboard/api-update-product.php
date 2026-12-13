@@ -2,14 +2,12 @@
 require_once ROOT . "/config/_.php";
 _require_employee();
 // Updates an existing product. Route: /api/update-product/$product_pk
-// product_pk, product_created_at and product_deleted_at are never changed here
 require_once ROOT . "/config/db.php";
 require_once ROOT . "/config/_.php";
 
 /** @var string $product_pk (from the route) */
 
-// Find the product we are editing
-// Deleted products can't be updated
+// Find the product we are editing, not deleted ones tho
 $sql = "SELECT product_type, product_sku, product_img_path_1 FROM products WHERE product_pk = :product_pk AND product_deleted_at = 0";
 $stmt = $_db->prepare($sql);
 $stmt->execute([":product_pk" => $product_pk]);

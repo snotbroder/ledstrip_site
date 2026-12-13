@@ -87,6 +87,7 @@ function _validate_review_body()
 define("product_types", [
     "ledstrip" => "LED",
     "controller" => "CON",
+    "andet" => "AND",
     "beslag-og-montering" => "BES",
 ]);
 function _validate_product_type()
