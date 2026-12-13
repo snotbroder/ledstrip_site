@@ -61,11 +61,12 @@ try {
 
     $sql = "INSERT INTO orders (
         order_pk, user_fk, company_fk, order_status, order_shipping_method, order_shipping_price,
-        order_payment_status, order_total, order_created_at
+        order_payment_status, order_total, order_created_at, order_updated_at
     ) VALUES (
         :order_pk, :user_fk, :company_fk, 'received', :order_shipping_method, :order_shipping_price,
-        'unpaid', :order_total, :order_created_at
+        'unpaid', :order_total, :order_created_at, :order_updated_at
     )";
+
     $stmt = $_db->prepare($sql);
     $stmt->execute([
         ":order_pk"              => $order_pk,
@@ -75,9 +76,10 @@ try {
         ":order_shipping_price"  => $delivery_price,
         ":order_total"           => $order_total,
         ":order_created_at"      => time(),
+        ":order_updated_at"      => time(),
     ]);
 
-    // One row per product. The name and price are saved, so the order stays the same if the product changes later
+    // Got help from Claude. One row per product. The name and price are saved, so the order stays the same if the product changes later
     foreach ($products as $product) {
         $sql = "INSERT INTO orders_products (
             order_products_pk, order_fk, product_fk, order_product_name, order_product_price, order_product_quantity
