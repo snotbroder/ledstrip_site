@@ -82,11 +82,7 @@
                 <!-- w-full: always gets its own line under the logo row -->
                 <nav class="w-full md:py-2">
                     <ul class="flex flex-col md:flex-row gap-4 md:gap-9 md:items-center">
-                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Led-strips</a></li>
-                        <li class="hidden md:block text-(--light-blackbean)">|</li>
-                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Controllers</a></li>
-                        <li class="hidden md:block text-(--light-blackbean)">|</li>
-                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Beslag og montering</a></li>
+                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Katalog</a></li>
                         <li class="hidden md:block text-(--light-blackbean)">|</li>
                         <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Kontakt os</a></li>
                     </ul>
