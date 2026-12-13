@@ -48,6 +48,9 @@ post('/api/cart-add-item/$product_pk', 'controllers/api-cart-add-item.php');
 delete('/api/cart-delete', 'controllers/api-cart-delete.php');
 delete('/api/cart-remove-item/$product_pk', 'controllers/api-cart-remove-item.php');
 post('/api/cart-update-item/$product_pk/$direction', 'controllers/api-cart-update-item.php');
+post('/api/cart-step-1', 'controllers/api-cart-step-1.php');
+post('/api/cart-step-2', 'controllers/api-cart-step-2.php');
+post('/api/cart-delivery-method', 'controllers/api-cart-delivery-method.php');
 
 // Test routes
 get('/items/$category', 'pages/page-items.php');

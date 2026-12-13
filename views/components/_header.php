@@ -65,7 +65,7 @@
                             <div class="flex flex-col pt-2 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:group-hover/account:flex md:group-focus-within/account:flex">
                                 <div class="flex flex-col gap-4 p-4 min-w-48 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:shadow-md">
                                     <p class="small text-(--pure-blackbean)">Hej <?php _($person_and_company); ?></p>
-                                    <a class="hyperlink" href="/konto">Se konto</a>
+                                    <a class="hyperlink" href="/konto">Min konto</a>
                                     <?php if ($_SESSION["user"]["user_authority"] >= user_authority_employee) : ?>
                                         <a class="cta-primary w-full text-center" href="/dashboard">Til dashboard</a>
                                     <?php endif; ?>

@@ -31,6 +31,11 @@ function _is_admin()
 // Max amount of one product in the cart
 define("cart_max_quantity", 50);
 
+// ##############################
+// Delivery methods in the cart. TODO: change to the real GLS price and address
+define("delivery_gls_price", 99);
+define("delivery_pickup_address", "Sorgenfri Torv 25, 2830 Virum");
+
 // ############################## Got help from Claude
 // Danish number format: 16.00 -> 16, 10.5 -> 10,50, 10000.65 -> 10.000,65
 // Returns "" for null
