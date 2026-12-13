@@ -213,14 +213,14 @@ main {
 
   background-color: var(--pure-sea);
   width: 3rem;
-  border: solid 2px var(--pure-sea);
   cursor: pointer;
+  border: none;
   & img {
     width: 1.5rem;
   }
   &:hover {
     color: var(--darkened-blackbean);
-    background-color: transparent;
+    background-color: var(--darkened-eggshell);
   }
 }
 

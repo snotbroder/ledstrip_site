@@ -58,17 +58,18 @@
 
                         <!-- Account button, the menu below it shows on hover (always shown in the mobile menu) -->
                         <div class="relative group/account">
-                            <a href="/konto" class="block size-12 rounded-full overflow-hidden border-2 border-(--pure-sea)" aria-label="Gå til konto">
-                                <img class="w-full h-full object-cover" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
+                            <a href="/konto" class="block size-12 rounded-full overflow-hidden " aria-label="Gå til konto">
+                                <img class="w-full h-full object-cover hover:grayscale" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
                             </a>
                             <!-- Got help from Claude: pt-2 instead of mt-2, so the hover doesn't stop in the gap between the button and the menu -->
                             <div class="flex flex-col pt-2 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:group-hover/account:flex md:group-focus-within/account:flex">
-                                <div class="flex flex-col gap-3 p-4 min-w-48 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:shadow-md">
+                                <div class="flex flex-col gap-4 p-4 min-w-48 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:shadow-md">
                                     <p class="small text-(--pure-blackbean)">Hej <?php _($person_and_company); ?></p>
+                                    <a class="hyperlink" href="/konto">Se konto</a>
                                     <?php if ($_SESSION["user"]["user_authority"] >= user_authority_employee) : ?>
-                                        <a class="hyperlink" href="/dashboard">Dashboard</a>
+                                        <a class="cta-primary w-full text-center" href="/dashboard">Til dashboard</a>
                                     <?php endif; ?>
-                                    <button type="button" class="hyperlink w-fit cursor-pointer" mix-post="/api/logout">Log ud</button>
+                                    <button type="button" class="cta-secondary w-full" mix-post="/api/logout">Log ud</button>
                                 </div>
                             </div>
                         </div>
