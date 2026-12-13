@@ -22,7 +22,7 @@ if ($product["product_ip_class"] !== null) $specs[] = "IP" . _format_number($pro
         </div>
     </div>
     <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea)"><?php _($product["product_sku"]); ?></p>
-    <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea)"><?php _($product["product_type"]); ?></p>
+    <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea)"><?php _(_format_product_type($product["product_type"])); ?></p>
     <p class="text-right text-(--pure-blackbean) group-hover:text-(--darkened-sea)"><?php _(number_format((float) $product["product_price"], 2, ',', '.')); ?></p>
 
     <p class="w-fit small <?php _($product["product_status"] == 1 ? "tag-active" : "tag-inactive"); ?>"><?php _($product["product_status"] == 1 ? "Aktiv" : "Inaktiv") ?></p>

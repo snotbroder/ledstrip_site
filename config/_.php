@@ -98,6 +98,12 @@ function _validate_product_type()
     return $product_type;
 }
 
+// Makes the product type readable in the UI: "beslag-og-montering" -> "Beslag og montering"
+function _format_product_type($product_type)
+{
+    return ucfirst(str_replace("-", " ", $product_type));
+}
+
 // ##############################
 // Pass $required = false for optional fields: an empty field then returns null
 function _validate_decimal($field, $label, $required = true)

@@ -11,7 +11,7 @@ $subtitle = implode(" \u{00B7} ", array_filter([$product["product_sku"] ?? null,
     <div class="col-start-1 col-end-4 flex items-center gap-4">
         <img class="w-24 h-18 shrink-0 rounded-sm object-cover" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
         <div class="flex flex-col gap-1">
-            <p class="xsmall text-(--darkened-sea) capitalize"><?php _($product["product_type"]) ?></p>
+            <p class="xsmall text-(--darkened-sea)"><?php _(_format_product_type($product["product_type"])) ?></p>
             <a href="/produkt/<?php _($product["product_type"]) ?>/<?php _($product["product_pk"]) ?>" class="font-sora font-semibold group-hover:underline after:absolute after:inset-0"><?php _($product["product_name"]) ?></a>
             <p class="small text-(--pure-blackbean)"><?php _($subtitle) ?></p>
         </div>

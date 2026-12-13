@@ -66,7 +66,7 @@ require_once ROOT . "/views/components/_header.php";
     </section>
     <section class="self-start flex flex-col gap-2 bg-(--light-eggshell) border border-(--darkened-eggshell) rounded-md">
         <div class="bg-(--darkened-sea) rounded-t-md p-5">
-            <p class="text-(--light-eggshell) uppercase small mb-2"><?php _($product["product_type"]) ?> / VARENR. <?php _($product["product_sku"]) ?></p>
+            <p class="text-(--light-eggshell) uppercase small mb-2"><?php _(_format_product_type($product["product_type"])) ?> / VARENR. <?php _($product["product_sku"]) ?></p>
             <h1 class="font-bungee text-(--light-eggshell) "><?php _($product["product_name"]) ?></h1>
         </div>
         <div class="flex flex-col gap-2 md:gap-4 lg:gap-6 px-5 pb-5 pt-5">
