@@ -194,6 +194,36 @@ main {
   }
 }
 
+/* Square button with only an icon, use together with a cta class */
+.cta-icon {
+  padding: 10px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-icon-rounded {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100rem;
+  padding: 0.5rem;
+
+  background-color: var(--pure-sea);
+  width: 3rem;
+  border: solid 2px var(--pure-sea);
+  cursor: pointer;
+  & img {
+    width: 1.5rem;
+  }
+  &:hover {
+    color: var(--darkened-blackbean);
+    background-color: transparent;
+  }
+}
+
 .hyperlink {
   color: var(--pure-sea);
   font-weight: 600;

@@ -46,6 +46,8 @@ post('/api/approve-user/$user_pk', 'controllers/dashboard/api-approve-user.php')
 delete('/api/delete-user/$user_pk', 'controllers/dashboard/api-delete-user.php');
 post('/api/cart-add-item/$product_pk', 'controllers/api-cart-add-item.php');
 delete('/api/cart-delete', 'controllers/api-cart-delete.php');
+delete('/api/cart-remove-item/$product_pk', 'controllers/api-cart-remove-item.php');
+post('/api/cart-update-item/$product_pk/$direction', 'controllers/api-cart-update-item.php');
 
 // Test routes
 get('/items/$category', 'pages/page-items.php');

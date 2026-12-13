@@ -77,6 +77,15 @@ try {
 http_response_code(200);
 $message = "$quantity stk. " . $product["product_name"] . " er lagt i kurven";
 ?>
+<browser mix-update="#header-cart-count">
+    <?php require ROOT . "/views/components/__cart-count.php" ?>
+</browser>
+
+<!-- Show the quantity buttons on the product page, now that the product is in the cart -->
+<browser mix-update="#product-cart-controls">
+    <?php require ROOT . "/views/components/_product-cart-controls.php" ?>
+</browser>
+
 <browser mix-update="#toast">
     <?php require_once ROOT . "/views/components/__toast_success.php" ?>
 </browser>

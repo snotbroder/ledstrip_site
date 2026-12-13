@@ -8,9 +8,16 @@ if (!isset($_SESSION["user"])) {
 $title = "Kurv";
 require_once ROOT . "/views/components/_header.php";
 ?>
-<h1>Kurv</h1>
+<section class="full-bleed py-8 -mt-8">
+    <h1 class="font-bungee text-(--light-eggshell)">Kurv</h1>
+    <!-- <p class="text-(--light-eggshell) mt-4"></p> -->
+</section>
 
-<?php require_once ROOT . "/views/components/_cart-step-1.php"; ?>
+<div id="toast"></div>
+
+<div id="cart">
+    <?php require_once ROOT . "/views/components/_cart-step-1.php"; ?>
+</div>
 <button type="button" class="cta-danger" mix-delete="/api/cart-delete">Tøm kurv</button>
 <?php
 require_once ROOT . "/views/components/_footer.php";

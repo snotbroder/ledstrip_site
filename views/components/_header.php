@@ -18,7 +18,7 @@
 </head>
 
 <body class="bg-(--pure-eggshell)">
-    <header class="py-2">
+    <header class="py-4">
         <!-- One row that wraps: logo + burger on top, the menu wraps onto the next line(s) -->
         <div class="flex flex-wrap justify-between items-center gap-x-6 gap-y-4 max-w-7xl mx-auto px-4">
             <a href="/">
@@ -46,10 +46,32 @@
                             $person_and_company = mb_substr($person_and_company, 0, 30) . "...";
                         }
                         ?>
-                        <a class="hyperlink" href="/konto">Hej <?php _($person_and_company); ?></a>
-                        <a class="hyperlink" href="/dashboard">Dashboard</a>
-                        <a class="hyperlink" href="/kurv">Kurv</a>
-                        <button type="button" class="hyperlink w-fit" mix-post="/api/logout">Log ud</button>
+                        <a class="cta-primary cta-icon-rounded relative group/cart" href="/kurv" aria-label="Gå til kurv">
+
+                            <img class="group-hover/cart:hidden" src="/static/assets/icons/cart-pure-eggshell.svg" alt="">
+                            <img class="hidden group-hover/cart:block" src="/static/assets/icons/cart-darkened-blackbean.svg" alt="">
+                            <!-- The cart API calls update this, so the number changes without reloading -->
+                            <span id="header-cart-count">
+                                <?php require ROOT . "/views/components/__cart-count.php" ?>
+                            </span>
+                        </a>
+
+                        <!-- Account button, the menu below it shows on hover (always shown in the mobile menu) -->
+                        <div class="relative group/account">
+                            <a href="/konto" class="block size-12 rounded-full overflow-hidden border-2 border-(--pure-sea)" aria-label="Gå til konto">
+                                <img class="w-full h-full object-cover" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
+                            </a>
+                            <!-- Got help from Claude: pt-2 instead of mt-2, so the hover doesn't stop in the gap between the button and the menu -->
+                            <div class="flex flex-col pt-2 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:group-hover/account:flex md:group-focus-within/account:flex">
+                                <div class="flex flex-col gap-3 p-4 min-w-48 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:shadow-md">
+                                    <p class="small text-(--pure-blackbean)">Hej <?php _($person_and_company); ?></p>
+                                    <?php if ($_SESSION["user"]["user_authority"] >= user_authority_employee) : ?>
+                                        <a class="hyperlink" href="/dashboard">Dashboard</a>
+                                    <?php endif; ?>
+                                    <button type="button" class="hyperlink w-fit cursor-pointer" mix-post="/api/logout">Log ud</button>
+                                </div>
+                            </div>
+                        </div>
                     <?php else : ?>
                         <a href="/opret-bruger">Opret bruger</a>
                         <a href="/log-ind">Log ind</a>

@@ -28,10 +28,6 @@ $ip = _format_number($product["product_ip_class"] ?? null);
 $bit = _format_number($product["product_bit"] ?? null);
 $price = _format_number($product["product_price"] ?? null);
 
-// Got help from Claude
-// Max for the quantity input: the stock or the cart limit, whichever is lowest
-$cart_quantity_max = max(1, min(cart_max_quantity, (int) $product["product_storage_amount"]));
-
 // Text values: null when the product doesn't have them
 $color = $product["product_color"] ?? null;
 $sku = $product["product_sku"] ?? null;
@@ -101,16 +97,8 @@ require_once ROOT . "/views/components/_header.php";
                         <p class="xsmall text-(--pure-blackbean)">Pris pr. artikel &middot; eksl. moms</p>
                     </div>
 
-                    <div>
-                        <form id="add-to-cart" class="flex gap-4" mix-post="/api/cart-add-item/<?php _($product["product_pk"]) ?>">
-                            <div class="btn-group-incremental">
-                                <button id="btn_decrease" class="btn-decrease" type="button" onclick="change_cart_quantity(-1)" aria-label="Færre">-</button>
-                                <label for="cart_quantity" class="hidden">Antal</label>
-                                <input type="number" name="cart_quantity" id="cart_quantity" value="1" min="1" max="<?php _($cart_quantity_max) ?>" onchange="change_cart_quantity(0)">
-                                <button id="btn_increase" class="btn-increase" type="button" onclick="change_cart_quantity(1)" aria-label="Flere">+</button>
-                            </div>
-                            <button class="cta-primary w-full">Læg i kurv</button>
-                        </form>
+                    <div id="product-cart-controls">
+                        <?php require ROOT . "/views/components/_product-cart-controls.php" ?>
                     </div>
                 </div>
 
