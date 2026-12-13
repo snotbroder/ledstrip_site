@@ -1090,11 +1090,26 @@
     .lg\:my-6 {
       margin-block: calc(var(--spacing) * 6);
     }
+    .lg\:mt-\[30\%\] {
+      margin-top: 30%;
+    }
+    .lg\:mt-\[100\%\] {
+      margin-top: 100%;
+    }
+    .lg\:mb-\[20\%\] {
+      margin-bottom: 20%;
+    }
     .lg\:block {
       display: block;
     }
     .lg\:flex {
       display: flex;
+    }
+    .lg\:min-h-\[30\%\] {
+      min-height: 30%;
+    }
+    .lg\:min-h-\[100\%\] {
+      min-height: 100%;
     }
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));

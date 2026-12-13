@@ -45,6 +45,7 @@ $type_options = [
     <?php endforeach; ?>
 </form>
 <script>
+    // Got help from Claude
     document.querySelector("#product-search").addEventListener("submit", (event) => {
         const params = new URLSearchParams();
         for (const [key, value] of new FormData(event.target)) {
@@ -76,7 +77,7 @@ $type_options = [
             <input form="product-search" class="search-input" oninput="this.form.requestSubmit()" id="search" name="search" type="text" maxlength="<?php _(search_max) ?>" value="<?php _($search->getSearchText()) ?>" placeholder="Søg på produktnavn, varenummer eller specifikation">
             <p id="search-error" class="small text-(--system-failure) mt-1"><?php _($search_error) ?></p>
         </div>
-        <section class="flex flex-col gap-4  md:gap-0 md:border-[1.5px] md:border-(--darkened-eggshell) md:rounded-md md:overflow-hidden md:bg-(--light-eggshell)">
+        <section class="flex flex-col gap-4  md:gap-0 md:border-[1.5px] md:border-(--darkened-eggshell) md:rounded-md md:overflow-hidden md:bg-(--light-eggshell) ">
 
             <div class="hidden md:grid md:grid-cols-[4fr_1fr_1fr_2fr_1fr_1fr_2fr] gap-x-4 px-6 py-4 bg-(--pure-eggshell) border-b-[1.5px] border-(--darkened-eggshell)">
                 <p class="small font-semibold">Produkt</p>
@@ -91,7 +92,9 @@ $type_options = [
                 <?php require ROOT . "/views/components/_product_list.php" ?>
             </div>
         </section>
-        <?php require_once ROOT . "/views/components/__contact_cta.php" ?>
+        <div>
+            <?php require_once ROOT . "/views/components/__contact_cta.php" ?>
+        </div>
 
     </section>
 
