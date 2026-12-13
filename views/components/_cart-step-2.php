@@ -41,10 +41,12 @@ require ROOT . "/views/components/__cart-progress.php";
 
         <!-- Reloading the page shows step 1 again -->
         <a href="/kurv" class="hyperlink mt-4">&larr; Tilbage til kurven</a>
+
+
     </section>
 
     <section>
         <?php require ROOT . "/views/components/__cart-summary.php"; ?>
-        <button type="button" mix-post="/api/cart-step-2" class="cta-primary w-full mt-8">Fortsæt</button>
+        <button type="button" mix-post="/api/cart-step-2" class="cta-primary w-full mt-8">Bekræft ordre</button>
     </section>
 </section>

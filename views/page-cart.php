@@ -18,6 +18,7 @@ require_once ROOT . "/views/components/_header.php";
 <div id="cart">
     <?php require_once ROOT . "/views/components/_cart-step-1.php"; ?>
 </div>
-<button type="button" class="cta-danger" mix-delete="/api/cart-delete">Tøm kurv</button>
+<!-- <button type="button" class="cta-danger" mix-delete="/api/cart-delete">Tøm kurv</button> -->
+<?php require_once ROOT . "/views/components/__faq.php" ?>
 <?php
 require_once ROOT . "/views/components/_footer.php";

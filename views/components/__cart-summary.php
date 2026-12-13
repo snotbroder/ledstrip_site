@@ -27,7 +27,7 @@ $order_total = $cart_total + ($delivery_price ?? 0);
     <div class="flex justify-between items-center">
         <p>Levering</p>
         <?php if ($delivery_price === null): ?>
-            <p class="text-(--light-blackbean)">Se næste side</p>
+            <p class="text-(--pure-blackbean)">Se næste side</p>
         <?php else: ?>
             <p><?php _(_format_number($delivery_price)) ?> kr.</p>
         <?php endif; ?>
