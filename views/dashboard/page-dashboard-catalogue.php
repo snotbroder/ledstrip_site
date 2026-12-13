@@ -18,7 +18,7 @@ require_once ROOT . "/controllers/api-get-products.php";
 </div>
 
 <section class="border border-(--darkened-eggshell) rounded-lg">
-    <div class="grid grid-cols-6 gap-8 bg-(--pure-eggshell) p-4 rounded-t-lg">
+    <div class="grid grid-cols-[3fr_2fr_2fr_1fr_1fr_1fr_2.75rem] gap-6 bg-(--pure-eggshell) p-4 rounded-t-lg">
         <p class="text-(--darkened-blackbean) font-medium">Produkt</p>
         <p class="text-(--darkened-blackbean) font-medium">Sku</p>
         <p class="text-(--darkened-blackbean) font-medium">Type</p>

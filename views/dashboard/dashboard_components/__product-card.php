@@ -9,7 +9,8 @@ if ($product["product_voltage"] !== null)  $specs[] = _format_number($product["p
 if ($product["product_ip_class"] !== null) $specs[] = "IP" . _format_number($product["product_ip_class"]);
 ?>
 
-<a href="/dashboard/katalog/rediger-produkt/<?php _($product["product_pk"]); ?>" class="grid grid-cols-6 gap-8 items-center bg-(--light-eggshell) px-4 py-6 border-t border-t-(--darkened-eggshell) last:rounded-b-lg group hover:bg-(--pure-eggshell) cursor-pointer">
+<!-- Same grid-cols as the header in page-dashboard-catalogue.php, so the columns line up -->
+<article class="grid grid-cols-[3fr_2fr_2fr_1fr_1fr_1fr_2.75rem] gap-6 items-center bg-(--light-eggshell) px-4 py-6 border-t border-t-(--darkened-eggshell) last:rounded-b-lg group hover:bg-(--pure-eggshell)">
     <div class="flex flex-col gap-1 ">
         <p class="font-medium group-hover:text-(--darkened-sea)"><?php _($product["product_name"]); ?></p>
         <div class="flex gap-1">
@@ -27,4 +28,8 @@ if ($product["product_ip_class"] !== null) $specs[] = "IP" . _format_number($pro
 
     <p class="w-fit small <?php _($product["product_status"] == 1 ? "tag-active" : "tag-inactive"); ?>"><?php _($product["product_status"] == 1 ? "Aktiv" : "Inaktiv") ?></p>
     <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea)"><?php _($product["product_storage_amount"]); ?></p>
-</a>
+    <a href="/dashboard/katalog/rediger-produkt/<?php _($product["product_pk"]); ?>" class="cta-warning cta-icon group/edit" aria-label="Ret produkt">
+        <img class="w-5 h-5 pointer-events-none group-hover/edit:hidden" src="/static/assets/icons/pencil-pure-eggshell.svg" alt="">
+        <img class="w-5 h-5 pointer-events-none hidden group-hover/edit:block" src="/static/assets/icons/pencil-darkened-blackbean.svg" alt="">
+    </a>
+</article>

@@ -10,7 +10,6 @@
       "Courier New", monospace;
     --spacing: 0.25rem;
     --container-lg: 32rem;
-    --container-2xl: 42rem;
     --container-7xl: 80rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
@@ -297,9 +296,6 @@
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
   }
-  .mt-6 {
-    margin-top: calc(var(--spacing) * 6);
-  }
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
   }
@@ -377,6 +373,9 @@
   .h-78 {
     height: calc(var(--spacing) * 78);
   }
+  .h-auto {
+    height: auto;
+  }
   .h-full {
     height: 100%;
   }
@@ -416,9 +415,6 @@
   .w-full {
     width: 100%;
   }
-  .max-w-2xl {
-    max-width: var(--container-2xl);
-  }
   .max-w-7xl {
     max-width: var(--container-7xl);
   }
@@ -439,9 +435,6 @@
   }
   .-rotate-45 {
     rotate: calc(45deg * -1);
-  }
-  .rotate-45 {
-    rotate: 45deg;
   }
   .transform {
     transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
@@ -464,14 +457,17 @@
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .grid-cols-6 {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .grid-cols-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   .grid-cols-8 {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
   .grid-cols-\[2fr_2fr_1fr_1\.5fr_7rem\] {
     grid-template-columns: 2fr 2fr 1fr 1.5fr 7rem;
+  }
+  .grid-cols-\[3fr_2fr_2fr_1fr_1fr_1fr_2\.75rem\] {
+    grid-template-columns: 3fr 2fr 2fr 1fr 1fr 1fr 2.75rem;
   }
   .grid-rows-3 {
     grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -509,9 +505,6 @@
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
-  .gap-5 {
-    gap: calc(var(--spacing) * 5);
-  }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
@@ -532,6 +525,9 @@
   }
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
+  }
+  .place-self-end {
+    place-self: end;
   }
   .self-start {
     align-self: flex-start;
@@ -844,9 +840,6 @@
   :is(:where(.group):is([open], :popover-open, :open) .group-open\:rotate-0) {
     rotate: 0deg;
   }
-  :is(:where(.group):is([open], :popover-open, :open) .group-open\:rotate-45) {
-    rotate: 45deg;
-  }
   @media (hover: hover) {
     :is(:where(.group):hover .group-hover\:text-\(--darkened-sea\)) {
       color: var(--darkened-sea);
@@ -856,10 +849,6 @@
     }
     :is(:where(.group):hover .group-hover\:underline) {
       text-decoration-line: underline;
-    }
-    :is(:where(.group):hover .group-hover\:invert) {
-      --tw-invert: invert(100%);
-      filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
     }
     :is(:where(.group\/cart):hover .group-hover\/cart\:block) {
       display: block;
@@ -871,6 +860,12 @@
       display: block;
     }
     :is(:where(.group\/delete):hover .group-hover\/delete\:hidden) {
+      display: none;
+    }
+    :is(:where(.group\/edit):hover .group-hover\/edit\:block) {
+      display: block;
+    }
+    :is(:where(.group\/edit):hover .group-hover\/edit\:hidden) {
       display: none;
     }
   }
@@ -899,14 +894,6 @@
     }
     .hover\:grayscale:hover {
       --tw-grayscale: grayscale(100%);
-      filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-    }
-    .hover\:grayscale-50:hover {
-      --tw-grayscale: grayscale(50%);
-      filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-    }
-    .hover\:invert:hover {
-      --tw-invert: invert(100%);
       filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
     }
   }
@@ -1090,26 +1077,11 @@
     .lg\:my-6 {
       margin-block: calc(var(--spacing) * 6);
     }
-    .lg\:mt-\[30\%\] {
-      margin-top: 30%;
-    }
-    .lg\:mt-\[100\%\] {
-      margin-top: 100%;
-    }
-    .lg\:mb-\[20\%\] {
-      margin-bottom: 20%;
-    }
     .lg\:block {
       display: block;
     }
     .lg\:flex {
       display: flex;
-    }
-    .lg\:min-h-\[30\%\] {
-      min-height: 30%;
-    }
-    .lg\:min-h-\[100\%\] {
-      min-height: 100%;
     }
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1297,6 +1269,21 @@ main {
   padding-block: 10px;
   padding-inline: 16px;
   border: solid 2px var(--system-failure);
+  cursor: pointer;
+  &:hover {
+    color: var(--darkened-blackbean);
+    background-color: transparent;
+  }
+}
+.cta-warning {
+  font-family: "Sora", sans-serif;
+  color: var(--light-eggshell);
+  font-size: var(--font-p);
+  background-color: var(--system-warning);
+  border-radius: 6px;
+  padding-block: 10px;
+  padding-inline: 16px;
+  border: solid 2px var(--system-warning);
   cursor: pointer;
   &:hover {
     color: var(--darkened-blackbean);
@@ -1635,6 +1622,11 @@ form {
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
 @property --tw-blur {
   syntax: "*";
   inherits: false;
@@ -1688,11 +1680,6 @@ form {
   syntax: "*";
   inherits: false;
 }
-@property --tw-content {
-  syntax: "*";
-  initial-value: "";
-  inherits: false;
-}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1723,6 +1710,7 @@ form {
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-content: "";
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
@@ -1736,7 +1724,6 @@ form {
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
-      --tw-content: "";
     }
   }
 }

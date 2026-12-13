@@ -194,6 +194,22 @@ main {
   }
 }
 
+.cta-warning {
+  font-family: "Sora", sans-serif;
+  color: var(--light-eggshell);
+  font-size: var(--font-p);
+  background-color: var(--system-warning);
+  border-radius: 6px;
+  padding-block: 10px;
+  padding-inline: 16px;
+  border: solid 2px var(--system-warning);
+  cursor: pointer;
+  &:hover {
+    color: var(--darkened-blackbean);
+    background-color: transparent;
+  }
+}
+
 /* Square button with only an icon, use together with a cta class */
 .cta-icon {
   padding: 10px;
