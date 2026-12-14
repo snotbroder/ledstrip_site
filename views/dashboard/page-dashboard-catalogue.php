@@ -17,6 +17,23 @@ require_once ROOT . "/controllers/api-get-products.php";
     <a class="cta-primary" href="/dashboard/katalog/opret-produkt">+ Opret produkt</a>
 </div>
 
+<form id="storage-form" mix-post="/api/update-storage">
+<!-- Save bar, hidden until an amount is changed -->
+<div id="storage-bar" class="hidden">
+<div class="formparent">
+    <div class="flex justify-between items-center">
+        <div>
+            <p class="font-medium mb-0.5">Du har ændret lagerantal</p>
+            <p class="small text-(--pure-blackbean)">Gem for at opdatere lageret, eller annuller for at fortryde</p>
+        </div>
+        <div class="flex gap-4">
+            <button type="button" class="cta-secondary" onclick="cancel_storage_changes()">Annuller</button>
+            <button class="cta-primary">Gem ændringer</button>
+        </div>
+    </div>
+</div>
+</div>
+
 <section class="border border-(--darkened-eggshell) rounded-lg">
     <div class="grid grid-cols-[3fr_2fr_2fr_1fr_1fr_1fr_2.75rem] gap-6 bg-(--pure-eggshell) p-4 rounded-t-lg">
         <p class="text-(--darkened-blackbean) font-medium">Produkt</p>
@@ -38,3 +55,37 @@ require_once ROOT . "/controllers/api-get-products.php";
         } ?>
     </section>
 </section>
+</form>
+
+<script>
+    // Got help from Claude
+    const storage_form = document.querySelector("#storage-form");
+    const storage_bar = document.querySelector("#storage-bar");
+
+    function update_storage_bar() {
+        const changed_inputs = storage_form.querySelectorAll(".storage-input[name]");
+        storage_bar.classList.toggle("hidden", changed_inputs.length === 0);
+    }
+
+    storage_form.addEventListener("input", (e) => {
+        if (!e.target.classList.contains("storage-input")) return;
+
+        // Only changed inputs get a name, so only they are sent
+        if (e.target.value !== e.target.defaultValue) {
+            e.target.name = e.target.dataset.name;
+        } else {
+            e.target.removeAttribute("name");
+        }
+        update_storage_bar();
+    });
+
+    function cancel_storage_changes() {
+        storage_form.reset();
+        storage_form.querySelectorAll(".storage-input").forEach((input) => input.removeAttribute("name"));
+        update_storage_bar();
+    }
+
+    function storage_saved() {
+        update_storage_bar();
+    }
+</script>

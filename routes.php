@@ -41,6 +41,7 @@ post('/api/login-account-resend-code', 'controllers/api-login-account-resend-cod
 post('/api/logout', 'controllers/api-logout.php');
 post('/api/dev-login', 'controllers/api-dev-login.php');
 post('/api/update-product/$product_pk', 'controllers/dashboard/api-update-product.php');
+post('/api/update-storage', 'controllers/dashboard/api-update-storage.php');
 delete('/api/delete-product/$product_pk', 'controllers/dashboard/api-delete-product.php');
 post('/api/approve-user/$user_pk', 'controllers/dashboard/api-approve-user.php');
 delete('/api/delete-user/$user_pk', 'controllers/dashboard/api-delete-user.php');
