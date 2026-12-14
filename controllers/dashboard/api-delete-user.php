@@ -41,7 +41,7 @@ try {
         ":user_pk"         => $user_pk,
     ]);
 } catch (PDOException $e) {
-    error_log("api-delete-user: " . $e->getMessage()); // details in `docker logs ledstrip_site_web`
+    error_log("api-delete-user: " . $e->getMessage());
     http_response_code(500);
     $message = "Brugeren kunne ikke slettes, prøv igen";
 ?>

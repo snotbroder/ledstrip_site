@@ -108,7 +108,7 @@ try {
         ":product_ip_class"       => $input["product_ip_class"],
     ]);
 } catch (PDOException $e) {
-    error_log("api-update-product: " . $e->getMessage()); // details in `docker logs ledstrip_site_web`
+    error_log("api-update-product: " . $e->getMessage());
     http_response_code(500);
     $message = "Produktet kunne ikke gemmes, prøv igen";
 ?>

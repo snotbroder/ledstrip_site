@@ -14,7 +14,7 @@ try {
     $stmt = $_db->prepare($sql);
     $stmt->execute([":user_pk" => $user_pk]);
 } catch (PDOException $e) {
-    error_log("api-approve-user: " . $e->getMessage()); // details in `docker logs ledstrip_site_web`
+    error_log("api-approve-user: " . $e->getMessage());
     http_response_code(500);
     $message = "Brugeren kunne ikke godkendes, prøv igen";
 ?>

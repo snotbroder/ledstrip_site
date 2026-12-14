@@ -2,8 +2,6 @@
 require_once ROOT . "/config/_.php";
 _require_employee();
 // Soft deletes a product. Route: DELETE /api/delete-product/$product_pk
-// The row stays in the DB with product_deleted_at = the time it was deleted,
-// so its SKU is never given to a new product
 require_once ROOT . "/config/db.php";
 require_once ROOT . "/config/_.php";
 
@@ -19,7 +17,7 @@ try {
         ":product_pk"         => $product_pk,
     ]);
 } catch (PDOException $e) {
-    error_log("api-delete-product: " . $e->getMessage()); // details in `docker logs ledstrip_site_web`
+    error_log("api-delete-product: " . $e->getMessage());
     http_response_code(500);
     $message = "Produktet kunne ikke slettes, prøv igen";
 ?>
