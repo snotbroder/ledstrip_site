@@ -51,11 +51,11 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
         <?php } ?>
     </div>
     <?php if ($is_deleted) { ?>
-        <p class="w-fit small justify-self-end tag-inactive">Inaktiv</p>
+        <p class="small justify-self-end tag-inactive">Inaktiv</p>
     <?php } elseif ($user["user_authority"] == 0) { ?>
-        <p class="w-fit small justify-self-end tag-warning">Afventer</p>
+        <p class="small justify-self-end tag-warning">Afventer</p>
     <?php } else { ?>
-        <p class="w-fit small justify-self-end tag-active">Aktiv</p>
+        <p class="small justify-self-end tag-active">Aktiv</p>
     <?php } ?>
 </button>
 

@@ -26,7 +26,7 @@ if ($product["product_ip_class"] !== null) $specs[] = "IP" . _format_number($pro
     <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea)"><?php _(_format_product_type($product["product_type"])); ?></p>
     <p class="text-right text-(--pure-blackbean) group-hover:text-(--darkened-sea)"><?php _(number_format((float) $product["product_price"], 2, ',', '.')); ?></p>
 
-    <p class="w-fit small <?php _($product["product_status"] == 1 ? "tag-active" : "tag-inactive"); ?>"><?php _($product["product_status"] == 1 ? "Aktiv" : "Inaktiv") ?></p>
+    <p class="small <?php _($product["product_status"] == 1 ? "tag-active" : "tag-inactive"); ?>"><?php _($product["product_status"] == 1 ? "Aktiv" : "Inaktiv") ?></p>
     <input class="storage-input w-full" type="number" min="0" step="1" required aria-label="Lagerantal for <?php _($product["product_name"]); ?>" data-name="storage[<?php _($product["product_pk"]); ?>]" value="<?php _($product["product_storage_amount"]); ?>">
     <a href="/dashboard/katalog/rediger-produkt/<?php _($product["product_pk"]); ?>" class="cta-warning cta-icon group/edit" aria-label="Ret produkt">
         <img class="w-5 h-5 pointer-events-none group-hover/edit:hidden" src="/static/assets/icons/pencil-pure-eggshell.svg" alt="">
