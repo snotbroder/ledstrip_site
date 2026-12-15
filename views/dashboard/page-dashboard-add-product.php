@@ -6,14 +6,13 @@ $active = "katalog";
 require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 ?>
 
-<div class="flex gap-4 justify-between mb-8 items-center">
-    <div class="flex flex-col gap-2">
-        <h1 class="font-sora text-3xl">Opret produkt</h1>
-        <p>Tilføj produktoplysninger, specifikationer og lagerantal til kataloget.</p>
-    </div>
+<section class="flex flex-col gap-6">
+    <div class="flex gap-4 justify-between items-center">
+        <div class="flex flex-col gap-2">
+            <h1 class="font-sora text-(--darkened-blackbean) font-medium">Opret produkt</h1>
+        </div>
 
-</div>
-<section>
+    </div>
     <form id="form" class="form-dashboard" mix-post="/api/create-product">
         <div class="formparent">
             <div class="flex justify-between">

@@ -8,10 +8,9 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 require_once ROOT . "/controllers/dashboard/api-get-users.php";
 ?>
 
-<section>
-    <div>
+<section class="flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
         <h1 class="font-sora text-(--darkened-blackbean) font-medium">Brugere</h1>
-        <p>Administrer brugere eller godkend nye</p>
         <?php if ($pending_count > 0) { ?>
             <p class="w-fit small tag-warning"><?php _($pending_count == 1 ? "1 bruger afventer godkendelse" : "$pending_count brugere afventer godkendelse"); ?></p>
         <?php } ?>

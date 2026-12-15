@@ -6,57 +6,70 @@ $active = "katalog";
 require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 
 require_once ROOT . "/controllers/api-get-products.php";
+
+// count sold out and inactive products for the status line under the heading
+$sold_out_count = 0;
+$inactive_count = 0;
+foreach ($products as $product) {
+    if ($product["product_storage_amount"] == 0) {
+        $sold_out_count++;
+    }
+    if ($product["product_status"] == 0) {
+        $inactive_count++;
+    }
+}
 ?>
 
-
-<div class="flex gap-4 justify-between mb-8 items-center">
-    <div class="flex flex-col gap-2">
-        <h1 class="font-sora text-(--darkened-blackbean) font-medium">Katalog</h1>
-        <p>Se produkter og redigér eller opret nye</p>
-    </div>
-    <a class="cta-primary" href="/dashboard/katalog/opret-produkt">+ Opret produkt</a>
-</div>
-
-<form id="storage-form" mix-post="/api/update-storage">
-<!-- Save bar, hidden until an amount is changed -->
-<div id="storage-bar" class="hidden">
-<div class="formparent">
-    <div class="flex justify-between items-center">
-        <div>
-            <p class="font-medium mb-0.5">Du har ændret lagerantal</p>
-            <p class="small text-(--pure-blackbean)">Gem for at opdatere lageret, eller annuller for at fortryde</p>
+<section class="flex flex-col gap-6">
+    <div class="flex gap-4 justify-between items-center">
+        <div class="flex flex-col gap-2">
+            <h1 class="font-sora text-(--darkened-blackbean) font-medium">Katalog</h1>
+            <p><?php _(count($products) . " produkter · $sold_out_count udsolgt · $inactive_count inaktive"); ?></p>
         </div>
-        <div class="flex gap-4">
-            <button type="button" class="cta-secondary" onclick="cancel_storage_changes()">Annuller</button>
-            <button class="cta-primary">Gem ændringer</button>
+        <a class="cta-primary" href="/dashboard/katalog/opret-produkt">+ Opret produkt</a>
+    </div>
+
+    <form id="storage-form" mix-post="/api/update-storage">
+        <!-- Save bar, hidden until an amount is changed -->
+        <div id="storage-bar" class="hidden">
+            <div class="formparent">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="font-medium mb-0.5">Du har ændret lagerantal</p>
+                        <p class="small text-(--pure-blackbean)">Gem for at opdatere lageret, eller annuller for at fortryde</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button type="button" class="cta-secondary" onclick="cancel_storage_changes()">Annuller</button>
+                        <button class="cta-primary">Gem ændringer</button>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
-</div>
 
-<section class="border border-(--darkened-eggshell) rounded-lg">
-    <div class="grid grid-cols-[3fr_2fr_2fr_1fr_1fr_1fr_2.75rem] gap-6 bg-(--pure-eggshell) p-4 rounded-t-lg">
-        <p class="text-(--darkened-blackbean) font-medium">Produkt</p>
-        <p class="text-(--darkened-blackbean) font-medium">Sku</p>
-        <p class="text-(--darkened-blackbean) font-medium">Type</p>
-        <p class="text-right text-(--darkened-blackbean) font-medium">Pris</p>
-        <p class="text-(--darkened-blackbean) font-medium">Status</p>
-        <p class="text-(--darkened-blackbean) font-medium">Antal</p>
-    </div>
+        <section class="border border-(--darkened-eggshell) rounded-lg">
+            <div class="grid grid-cols-[3fr_2fr_2fr_1fr_1fr_1fr_2.75rem] gap-6 bg-(--pure-eggshell) p-4 rounded-t-lg">
+                <p class="text-(--darkened-blackbean) font-medium">Produkt</p>
+                <p class="text-(--darkened-blackbean) font-medium">Sku</p>
+                <p class="text-(--darkened-blackbean) font-medium">Type</p>
+                <p class="text-right text-(--darkened-blackbean) font-medium">Pris</p>
+                <p class="text-(--darkened-blackbean) font-medium">Status</p>
+                <p class="text-(--darkened-blackbean) font-medium">Antal</p>
+            </div>
 
-    <section class="flex flex-col ">
-        <?php if ($products) {
-            foreach ($products as $product) {
-                require ROOT . '/views/dashboard/dashboard_components/__product-card.php';
-            }
-        } else {
-        ?> <p>Ingen produkter i katalog</p>
-        <?php
-        } ?>
-    </section>
+            <section class="flex flex-col ">
+                <?php if ($products) {
+                    foreach ($products as $product) {
+                        require ROOT . '/views/dashboard/dashboard_components/__product-card.php';
+                    }
+                } else {
+                ?> <p>Ingen produkter i katalog</p>
+                <?php
+                } ?>
+            </section>
+        </section>
+    </form>
+
 </section>
-</form>
-
 <script>
     // Got help from Claude
     const storage_form = document.querySelector("#storage-form");

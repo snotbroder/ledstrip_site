@@ -22,7 +22,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 
 if (!$product) {
 ?>
-    <h1 class="font-sora text-3xl">Produktet findes ikke</h1>
+    <h1 class="font-sora text-(--darkened-blackbean) font-medium">Produktet findes ikke</h1>
     <a class="cta-secondary" href="/dashboard/katalog">Tilbage til katalog</a>
 <?php
     exit;
@@ -32,14 +32,14 @@ if (!$product) {
 $created_at = $product["product_created_at"];
 ?>
 
-<div class="flex gap-4 justify-between mb-8 items-center">
-    <div class="flex flex-col gap-2">
-        <h1 class="font-sora text-3xl">Rediger produkt</h1>
-        <p>Ret produktoplysninger og lagerantal for <?php _($product["product_name"]); ?>.</p>
-    </div>
+<section class="flex flex-col gap-6">
+    <div class="flex gap-4 justify-between items-center">
+        <div class="flex flex-col gap-2">
+            <h1 class="font-sora text-(--darkened-blackbean) font-medium">Rediger <?php _($product["product_name"]); ?></h1>
+            <p>Varenummer <?php _($product["product_sku"]); ?></p>
+        </div>
 
-</div>
-<section>
+    </div>
     <form id="form" class="form-dashboard" mix-post="/api/update-product/<?php _($product["product_pk"]); ?>">
         <div class="formparent">
             <div class="flex justify-between">
