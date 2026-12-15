@@ -44,6 +44,9 @@ post('/api/update-product/$product_pk', 'controllers/dashboard/api-update-produc
 post('/api/update-storage', 'controllers/dashboard/api-update-storage.php');
 delete('/api/delete-product/$product_pk', 'controllers/dashboard/api-delete-product.php');
 post('/api/approve-user/$user_pk', 'controllers/dashboard/api-approve-user.php');
+post('/api/approve-order/$order_pk', 'controllers/dashboard/api-approve-order.php');
+post('/api/revert-order/$order_pk', 'controllers/dashboard/api-revert-order.php');
+post('/api/search-orders', 'controllers/dashboard/api-search-orders.php');
 delete('/api/delete-user/$user_pk', 'controllers/dashboard/api-delete-user.php');
 post('/api/cart-add-item/$product_pk', 'controllers/api-cart-add-item.php');
 delete('/api/cart-delete', 'controllers/api-cart-delete.php');

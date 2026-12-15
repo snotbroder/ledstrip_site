@@ -4,33 +4,28 @@ _require_employee();
 $title = "Dashboard";
 $active = "index";
 require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
-require_once ROOT . "/config/db.php";
 
-// count new orders, split into pickup and shipping, for the status line under the heading
-$sql = "SELECT order_shipping_method FROM orders WHERE order_status = 'received'";
-$stmt = $_db->prepare($sql);
-$stmt->execute();
-$new_orders = $stmt->fetchAll();
-
-$pickup_count = 0;
-$shipping_count = 0;
-foreach ($new_orders as $order) {
-    if ($order["order_shipping_method"] == "pickup") {
-        $pickup_count++;
-    } else {
-        $shipping_count++;
-    }
-}
+require_once ROOT . "/controllers/dashboard/api-get-orders.php";
 ?>
 
 <section class="flex flex-col gap-6">
-    <div class="flex flex-col gap-2">
-        <h1 class="font-sora text-(--darkened-blackbean) font-medium">Ordrer</h1>
-        <?php if (count($new_orders) > 0) { ?>
-            <p><?php _("$shipping_count til forsendelse · $pickup_count til afhentning"); ?></p>
-        <?php } else { ?>
-            <p>Ingen nye ordrer</p>
-        <?php } ?>
+    <div class="flex gap-4 justify-between items-center">
+        <div class="flex flex-col gap-2">
+            <h1 class="font-sora text-(--darkened-blackbean) font-medium">Ordrer</h1>
+            <!-- id: updated by api-approve-order and api-revert-order -->
+            <div id="order-counts">
+                <?php require ROOT . "/views/dashboard/dashboard_components/__order-counts.php" ?>
+            </div>
+        </div>
+        <form id="order-search" mix-post="/api/search-orders" mix-delay="300">
+            <label for="order_search" class="hidden">Søg på en ordre</label>
+            <input class="w-120" id="order_search" name="order_search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" oninput="this.form.requestSubmit()" placeholder="Søg på ordrenummer eller virksomhed">
+        </form>
+    </div>
+
+    <!-- id: both lists are re-rendered by api-approve-order and api-revert-order -->
+    <div id="order-lists">
+        <?php require ROOT . "/views/dashboard/dashboard_components/__order-lists.php" ?>
     </div>
 
 </section>

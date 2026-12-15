@@ -63,7 +63,7 @@ try {
         order_pk, user_fk, company_fk, order_status, order_shipping_method, order_shipping_price,
         order_payment_status, order_total, order_created_at, order_updated_at
     ) VALUES (
-        :order_pk, :user_fk, :company_fk, 'received', :order_shipping_method, :order_shipping_price,
+        :order_pk, :user_fk, :company_fk, 'pending', :order_shipping_method, :order_shipping_price,
         'unpaid', :order_total, :order_created_at, :order_updated_at
     )";
 

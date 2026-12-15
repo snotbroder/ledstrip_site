@@ -1,0 +1,18 @@
+<?php
+
+/** @var array $order (from api-get-orders.php) */
+?>
+
+<!-- rows are auto height, so the label row is only as tall as its text -->
+<div class="grid grid-cols-2 gap-x-6 gap-y-1">
+    <p class="small text-(--pure-blackbean)">Kunde</p>
+    <p class="small text-(--pure-blackbean)">Ansvarlig</p>
+
+    <p class="text-lg font-medium row-start-2"><?php _($order["company_name"]) ?></p>
+    <!-- who placed the order and how to reach them -->
+    <div class="flex flex-col gap-1 row-start-2 col-start-2">
+        <p class="font-medium"><?php _($order["user_name"]) ?></p>
+        <p>+<?php _($order["user_phone_prefix"]) ?> <?php _($order["user_phone"]) ?></p>
+        <a class="hyperlink w-fit" href="mailto:<?php _($order["user_email"]) ?>"><?php _($order["user_email"]) ?></a>
+    </div>
+</div>
