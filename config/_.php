@@ -190,14 +190,14 @@ function _validate_product_image()
     // 1. The filename must end in an allowed extension
     $extension = strtolower(pathinfo($image["name"], PATHINFO_EXTENSION));
     if (!in_array($extension, product_image_extensions, true)) {
-        throw new Exception("Billedet skal være webp, png eller jpg", 400);
+        throw new Exception("Billedet skal være webp, png, avif eller jpg", 400);
     }
 
     // 2. The file's actual content must be an allowed image type
     //    (stops e.g. a php file renamed to .png)
     $mime_type = (new finfo(FILEINFO_MIME_TYPE))->file($image["tmp_name"]);
     if (!array_key_exists($mime_type, product_image_types)) {
-        throw new Exception("Billedet skal være webp, png eller jpg", 400);
+        throw new Exception("Billedet skal være webp, png, avif eller jpg", 400);
     }
 
     // Save with the extension that matches the content, not the one the user sent
@@ -307,14 +307,15 @@ define("product_environment_both", "Indendørs og udendørs");
 define("product_environments", ["Indendørs", "Udendørs", product_environment_both]);
 
 // ##############################
-// Product image: only webp, png and jpg/jpeg
+// Product image: only webp, png, avif and jpg/jpeg
 // The key is the real file type (read from the file's content), the value is the extension it is saved with
 define("product_image_types", [
     "image/webp" => "webp",
+    "image/avif" => "avif",
     "image/png"  => "png",
     "image/jpeg" => "jpg",
 ]);
-define("product_image_extensions", ["webp", "png", "jpg", "jpeg"]);
+define("product_image_extensions", ["webp", "png", "jpg", "jpeg", "avif"]);
 define("product_image_max_size", 2 * 1024 * 1024); // 2 MB (PHP's default upload_max_filesize)
 define("product_image_default", "/static/assets/images/product-default.webp"); // used when no image is uploaded
 

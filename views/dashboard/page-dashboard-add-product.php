@@ -137,7 +137,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                     <p class="small">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolores accusamus quas distinctio sed est numquam.</p>
                     <div class="formgroup">
                         <label class="hidden" for="product_img_path_1"></label>
-                        <input id="product_img_path_1" name="product_img_path_1" type="file" accept=".webp,.png,.jpg,.jpeg,image/webp,image/png,image/jpeg">
+                        <input id="product_img_path_1" name="product_img_path_1" type="file" accept=".webp,.png,.jpg,.jpeg,.avif,image/webp,image/png,image/jpeg,image/avif">
                     </div>
                     <div class="formgroup">
                         <label for="product_img_desc">Billedbeskrivelse </label>

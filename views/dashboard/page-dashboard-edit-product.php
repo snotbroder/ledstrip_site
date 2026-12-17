@@ -44,8 +44,8 @@ $created_at = $product["product_created_at"];
 
     </div>
     <form id="form" class="form-dashboard" mix-post="/api/update-product/<?php _($product["product_pk"]); ?>">
-        <div class="formparent">
-            <div class="flex justify-between">
+        <div class="formparent relative">
+            <div class="flex justify-between sticky top-3 left-0">
                 <div>
                     <p class="font-medium mb-0.5">Ændringerne gemmes med det samme</p>
                     <p class="small text-(--pure-blackbean)">Ændringerne bliver synlige i webshoppen, når du gemmer og status er sat til Aktiv</p>
@@ -168,10 +168,10 @@ $created_at = $product["product_created_at"];
                 <div class="formparent">
                     <h5>Produktbillede</h5>
                     <p class="small">Upload kun et nyt billede, hvis det nuværende skal udskiftes.</p>
-                    <img src="<?php _($product["product_img_path_1"]); ?>" alt="<?php _($product["product_img_desc"] ?? $product["product_name"]); ?>">
+                    <img id="product-image" src="<?php _($product["product_img_path_1"]); ?>" alt="<?php _($product["product_img_desc"] ?? $product["product_name"]); ?>">
                     <div class="formgroup">
                         <label class="hidden" for="product_img_path_1"></label>
-                        <input id="product_img_path_1" name="product_img_path_1" type="file" accept=".webp,.png,.jpg,.jpeg,image/webp,image/png,image/jpeg">
+                        <input id="product_img_path_1" name="product_img_path_1" type="file" accept=".webp,.png,.jpg,.jpeg,.avif,image/webp,image/png,image/jpeg,image/avif">
                     </div>
                     <div class="formgroup">
                         <label for="product_img_desc">Billedbeskrivelse </label>

@@ -113,3 +113,7 @@ $message = "Produktet blev opdateret";
 <browser mix-update="#toast">
     <?php require_once ROOT . "/views/components/__toast_success.php" ?>
 </browser>
+
+<browser mix-replace="#product-image">
+    <img id="product-image" src="<?php _($product_img_path_1); ?>" alt="<?php _($input["product_img_desc"] ?? $input["product_name"]); ?>">
+</browser>

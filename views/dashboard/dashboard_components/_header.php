@@ -45,4 +45,4 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-4 my-10 ">
-        <div id="toast"></div>
+        <div id="toast" class="fixed top-6 right-6 z-50"></div>
