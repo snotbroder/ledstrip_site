@@ -10,6 +10,7 @@
       "Courier New", monospace;
     --spacing: 0.25rem;
     --container-lg: 32rem;
+    --container-2xl: 42rem;
     --container-7xl: 80rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
@@ -33,6 +34,7 @@
     --radius-md: 0.375rem;
     --radius-lg: 0.5rem;
     --radius-2xl: 1rem;
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -361,12 +363,6 @@
   .h-1\.5 {
     height: calc(var(--spacing) * 1.5);
   }
-  .h-2 {
-    height: calc(var(--spacing) * 2);
-  }
-  .h-3 {
-    height: calc(var(--spacing) * 3);
-  }
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
@@ -420,9 +416,6 @@
   }
   .w-48 {
     width: calc(var(--spacing) * 48);
-  }
-  .w-76 {
-    width: calc(var(--spacing) * 76);
   }
   .w-120 {
     width: calc(var(--spacing) * 120);
@@ -849,6 +842,9 @@
   }
   .underline {
     text-decoration-line: underline;
+  }
+  .accent-\(--darkened-sea\) {
+    accent-color: var(--darkened-sea);
   }
   .opacity-30 {
     opacity: 30%;

@@ -78,7 +78,12 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                         </div>
                         <div class="formgroup">
                             <label for="product_environment">Miljø</label>
-                            <input id="product_environment" name="product_environment" type="text" maxlength="20" placeholder="placeholder">
+                            <select id="product_environment" name="product_environment">
+                                <option value="" selected>Vælg miljø</option>
+                                <?php foreach (product_environments as $environment): ?>
+                                    <option value="<?php _($environment) ?>"><?php _($environment) ?></option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
                         <div class="formgroup">
                             <label for="product_diode_mount">Diodemontering</label>

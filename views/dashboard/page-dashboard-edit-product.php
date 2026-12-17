@@ -107,7 +107,12 @@ $created_at = $product["product_created_at"];
                         </div>
                         <div class="formgroup">
                             <label for="product_environment">Miljø</label>
-                            <input id="product_environment" name="product_environment" type="text" maxlength="20" placeholder="placeholder" value="<?php _($product["product_environment"] ?? ""); ?>">
+                            <select id="product_environment" name="product_environment">
+                                <option value="">Vælg miljø</option>
+                                <?php foreach (product_environments as $environment): ?>
+                                    <option value="<?php _($environment) ?>" <?php if ($product["product_environment"] === $environment) echo "selected"; ?>><?php _($environment) ?></option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
                         <div class="formgroup">
                             <label for="product_diode_mount">Diodemontering</label>

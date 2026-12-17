@@ -139,7 +139,7 @@ CREATE TABLE `products` (
   `product_length` decimal(8,2) unsigned DEFAULT NULL,
   `product_voltage` decimal(8,2) unsigned DEFAULT NULL,
   `product_effect` decimal(8,2) unsigned DEFAULT NULL,
-  `product_environment` varchar(20) DEFAULT NULL,
+  `product_environment` varchar(30) DEFAULT NULL,
   `product_diode_mount` varchar(20) DEFAULT NULL,
   `product_bit` decimal(8,2) unsigned DEFAULT NULL,
   `product_kelvin` decimal(8,2) unsigned DEFAULT NULL,
@@ -157,7 +157,7 @@ CREATE TABLE `products` (
 
 LOCK TABLES `products` WRITE;
 /*!40000 ALTER TABLE `products` DISABLE KEYS */;
-INSERT INTO `products` VALUES ('4d797460c93f48b190648daf21335142','Rainbow','LED-201',2500.00,1,'ledstrip','10 meter LED-strip med SMD-dioder og varmhvidt lys på 3200 K. Til stemnings- og accentbelysning indendørs.','/static/assets/images/product-default.webp','Lyse dioder monteret parallelt på båndet',20,10.00,16.00,24.00,'Indendørs','SMD',12.00,2300.00,'RGB-W',78.00,1795770893,0),('c2108bacd01a49ce8d44c5517476dcd9','Vægbeslag i aluminium','BES-001',700.50,1,'beslag-og-montering','Dette vægbeslag er perfekt til store monteringer til gips, beton og træ. Beslaget er beregnet til at bære 8kg','/static/assets/images/product-default.webp',NULL,6,6.70,NULL,NULL,'Indendørs, udendørs',NULL,NULL,NULL,'Metal',NULL,1795777089,0),('c3d4097d648d4ceda65ee71c1f91b954','Pixl PRO','CON-001',2700.00,1,'controller','Controller','/static/assets/images/product-default.webp',NULL,30,0.20,20.00,18.00,'Indendørs',NULL,NULL,NULL,'Sort',NULL,1795777930,0),('d490d2adcda547f38d39b8d6043b8aee','sSf','BES-002',34343.00,10,'beslag-og-montering',NULL,'/static/assets/images/product-default.webp',NULL,45,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1795784843,1795784878),('e62de5f569624e37abb698cc989df2fb','Rainbow LED','LED-200',2300.00,1,'ledstrip','Dette er en unik ledstrip med unikke farvespæn','/static/assets/images/product-default.webp','0',8,5.00,16.00,8.00,'Indendørs','SMD',16.00,3200.00,'RGB-W',96.00,1795430275,0);
+INSERT INTO `products` VALUES ('4d797460c93f48b190648daf21335142','Rainbow','LED-201',2500.00,1,'ledstrip','10 meter LED-strip med SMD-dioder og varmhvidt lys på 3200 K. Til stemnings- og accentbelysning indendørs.','/static/assets/images/product-default.webp','Lyse dioder monteret parallelt på båndet',20,10.00,16.00,24.00,'Indendørs','SMD',12.00,2300.00,'RGB-W',78.00,1795770893,0),('c2108bacd01a49ce8d44c5517476dcd9','Vægbeslag i aluminium','BES-001',700.50,1,'beslag-og-montering','Dette vægbeslag er perfekt til store monteringer til gips, beton og træ. Beslaget er beregnet til at bære 8kg','/static/assets/images/product-default.webp',NULL,6,6.70,NULL,NULL,'Indendørs og udendørs',NULL,NULL,NULL,'Metal',NULL,1795777089,0),('c3d4097d648d4ceda65ee71c1f91b954','Pixl PRO','CON-001',2700.00,1,'controller','Controller','/static/assets/images/product-default.webp',NULL,30,0.20,20.00,18.00,'Indendørs',NULL,NULL,NULL,'Sort',NULL,1795777930,0),('d490d2adcda547f38d39b8d6043b8aee','sSf','BES-002',34343.00,10,'beslag-og-montering',NULL,'/static/assets/images/product-default.webp',NULL,45,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1795784843,1795784878),('e62de5f569624e37abb698cc989df2fb','Rainbow LED','LED-200',2300.00,1,'ledstrip','Dette er en unik ledstrip med unikke farvespæn','/static/assets/images/product-default.webp','0',8,5.00,16.00,8.00,'Indendørs','SMD',16.00,3200.00,'RGB-W',96.00,1795430275,0);
 /*!40000 ALTER TABLE `products` ENABLE KEYS */;
 UNLOCK TABLES;
 

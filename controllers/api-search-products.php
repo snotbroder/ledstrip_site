@@ -12,9 +12,10 @@ try {
     exit;
 }
 
-// Sent by the search form on the index page (the type radios + the search field)
+// Sent by the search form on the index page (the type radios, the search field and the filters)
 $search = new ProductSearch($_db);
 $search->setType($_POST["type"] ?? "");
+$search->setFilters($_POST);
 $search->setSearchText($search_text);
 $products = $search->getProducts();
 
@@ -23,6 +24,11 @@ http_response_code(200);
 <browser mix-update="#search-error"></browser>
 
 <browser mix-update="#product-count"><?php _(count($products)) ?> produkter</browser>
+
+<!-- The filter options change with the type -->
+<browser mix-update="#product-filters">
+    <?php require ROOT . "/views/components/_product_filters.php" ?>
+</browser>
 
 <browser mix-update="#product-list">
     <?php require ROOT . "/views/components/_product_list.php" ?>

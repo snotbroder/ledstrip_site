@@ -58,6 +58,27 @@ function _format_number($value)
 }
 
 // ##############################
+// Got help from claude
+// Length ranges for the filter on the index page. min is included, max is not. null = no max
+define("product_length_ranges", [
+    "under-1" => ["label" => "Under 1 m",    "min" => 0,  "max" => 1],
+    "1-3"     => ["label" => "1–3 m",        "min" => 1,  "max" => 3],
+    "3-5"     => ["label" => "3–5 m",        "min" => 3,  "max" => 5],
+    "5-10"    => ["label" => "5–10 m",       "min" => 5,  "max" => 10],
+    "10-plus" => ["label" => "10 m og over", "min" => 10, "max" => null],
+]);
+
+// ##############################
+// Adds the unit to a filter option: 16.00 -> "16 V"
+function _format_filter_option($key, $value)
+{
+    if ($key === "voltage") return _format_number($value) . " V";
+    if ($key === "length") return product_length_ranges[$value]["label"];
+    if ($key === "ip") return "IP" . _format_number($value);
+    return $value;
+}
+
+// ##############################
 // Stolen from https://stackoverflow.com/questions/2040240/php-function-to-generate-v4-uuid
 function uuidv4_nodash()
 {
@@ -103,6 +124,25 @@ function _validate_product_type()
     return $product_type;
 }
 
+// ##############################
+// Product environment: the options in the dropdown, saved as they are
+define("product_environment_both", "Indendørs og udendørs");
+define("product_environments", ["Indendørs", "Udendørs", product_environment_both]);
+
+// Optional: returns null when nothing is chosen
+function _validate_product_environment()
+{
+    $product_environment = trim($_POST["product_environment"] ?? "");
+    if ($product_environment === "") {
+        return null;
+    }
+    if (!in_array($product_environment, product_environments, true)) {
+        throw new Exception("Vælg venligst et gyldigt miljø", 400);
+    }
+    return $product_environment;
+}
+
+// ##############################
 // Makes the product type readable in the UI: "beslag-og-montering" -> "Beslag og montering"
 function _format_product_type($product_type)
 {
@@ -286,8 +326,8 @@ function _validate_product_input()
         // Optional text: null when left empty
         "product_description"    => _optional_text("product_description"),
         "product_img_desc"       => _optional_text("product_img_desc"),
-        "product_environment"    => _optional_text("product_environment"),
-        "product_diode_mount"    => _optional_text("product_diode_mount"),
+        "product_environment"    => _validate_product_environment(),
+        "product_diode_mount"   => _optional_text("product_diode_mount"),
         "product_color"          => _optional_text("product_color"),
 
         // Tekniske specifikationer: optional, decimals allowed, null when left empty

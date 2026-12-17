@@ -8,6 +8,7 @@ require_once ROOT . "/models/ProductSearch.php";
 // Search comes from the query string
 $search = new ProductSearch($_db);
 $search->setType($_GET["type"] ?? "");
+$search->setFilters($_GET);
 
 // A link with an invalid search still opens the page: the search is skipped and the error shown
 $search_error = "";
@@ -49,9 +50,9 @@ $type_options = [
     document.querySelector("#product-search").addEventListener("submit", (event) => {
         const params = new URLSearchParams();
         for (const [key, value] of new FormData(event.target)) {
-            // Clean the URL to show all products
+            // Clean the URL to show all products. append keeps all checked voltage[] values
             if (value.trim() !== "") {
-                params.set(key, value.trim());
+                params.append(key, value.trim());
             }
         }
         const query = params.toString();
@@ -59,12 +60,8 @@ $type_options = [
     });
 </script>
 <section class="grid gap-4 grid-cols-1 lg:grid-cols-4">
-    <section class="border border-b-[1.5px] border-(--darkened-eggshell) rounded-md">
-        <div class="bg-(--darkened-blackbean) p-6 rounded-t-md">
-            <h5 class="font-bungee text-(--pure-eggshell)">Filter</h5>
-            <p class="small text-(--pure-eggshell) mt-1">Ingen filtre valgt</p>
-        </div>
-        <p>Text</p>
+    <section id="product-filters" class="self-start border border-b-[1.5px] border-(--darkened-eggshell) rounded-md">
+        <?php require ROOT . "/views/components/_product_filters.php" ?>
     </section>
 
     <section class="lg:col-start-2 lg:col-end-5 flex flex-col gap-4">
