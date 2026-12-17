@@ -31,7 +31,7 @@ foreach ($products as $product) {
 
     <form id="storage-form" mix-post="/api/update-storage">
         <!-- Save bar, hidden until an amount is changed -->
-        <div id="storage-bar" class="hidden">
+        <div id="storage-bar" class="hidden sticky top-3 z-10">
             <div class="formparent">
                 <div class="flex justify-between items-center">
                     <div>

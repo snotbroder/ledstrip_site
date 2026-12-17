@@ -59,7 +59,7 @@
                                 <div class="flex flex-col gap-4 p-4 min-w-48 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:shadow-md">
                                     <p class="small text-(--pure-blackbean) truncate max-w-[30ch]">Hej <?php _($_SESSION["user"]["user_first_name"]) ?> (<?php _($_SESSION["user"]["company_name"]) ?>)</p>
                                     <a class="hyperlink" href="/konto">Min konto</a>
-                                    <?php if ($_SESSION["user"]["user_authority"] >= user_authority_employee) : ?>
+                                    <?php if (_is_employee()) : ?>
                                         <a class="cta-primary w-full text-center" href="/dashboard">Til dashboard</a>
                                     <?php endif; ?>
                                     <button type="button" class="cta-secondary w-full" mix-post="/api/logout">Log ud</button>

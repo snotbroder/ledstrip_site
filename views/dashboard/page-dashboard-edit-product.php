@@ -39,13 +39,13 @@ $created_at = $product["product_created_at"];
     <div class="flex gap-4 justify-between items-center">
         <div class="flex flex-col gap-2">
             <h1 class="font-sora text-(--darkened-blackbean) font-medium">Rediger <?php _($product["product_name"]); ?></h1>
-            <p>Varenummer <?php _($product["product_sku"]); ?></p>
+            <p>Varenummer <?php _($product["product_sku"]); ?> &middot; <a class="hyperlink" href="/produkt/<?php _($product['product_type']) ?>/<?php _($product['product_pk']) ?>">Se <?php _($product['product_name']) ?> i webshoppen</a></p>
         </div>
 
     </div>
     <form id="form" class="form-dashboard" mix-post="/api/update-product/<?php _($product["product_pk"]); ?>">
-        <div class="formparent relative">
-            <div class="flex justify-between sticky top-3 left-0">
+        <div class="formparent sticky top-3 z-10">
+            <div class="flex justify-between">
                 <div>
                     <p class="font-medium mb-0.5">Ændringerne gemmes med det samme</p>
                     <p class="small text-(--pure-blackbean)">Ændringerne bliver synlige i webshoppen, når du gemmer og status er sat til Aktiv</p>
@@ -61,7 +61,7 @@ $created_at = $product["product_created_at"];
             <div class="col-start-1 col-end-6">
                 <div class="formparent">
                     <h5>Grundoplysninger</h5>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente, laudantium.</p>
+                    <p>Varenummeret dannes automatisk baseret på produktets type.</p>
                     <div class="formgroup">
                         <label for="product_name">Produktnavn</label>
                         <input required id="product_name" name="product_name" type="text" maxlength="100" placeholder="placeholder" value="<?php _($product["product_name"]); ?>">
@@ -93,7 +93,7 @@ $created_at = $product["product_created_at"];
 
                 <div class="formparent">
                     <h5>Tekniske specifikationer</h5>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente, laudantium.</p>
+                    <p>Udfyld kun felterne relevante for produktet.</p>
                     <div class="grid grid-cols-3 gap-4">
 
                         <div class="formgroup">
@@ -141,10 +141,10 @@ $created_at = $product["product_created_at"];
                 </div>
                 <div class="formparent">
                     <h5>Pris og lager</h5>
-                    <p>Lorem ipsum dolor sit amet.</p>
+                    <p>Status angiver om produktet vises i webshoppen, og kan tilføjes til kurven.</p>
                     <div class="grid grid-cols-2 gap-4">
                         <div class="formgroup">
-                            <label for="product_price">Pris</label>
+                            <label for="product_price">Pris (kr)</label>
                             <!-- Shown in Danish format, e.g. 10.000,65 -->
                             <input required id="product_price" name="product_price" type="text" inputmode="decimal" pattern="([0-9]{1,3}(\.[0-9]{3})+|[0-9]+)(,[0-9]{1,2})?|[0-9]+\.[0-9]{1,2}" title="Fx 199, 199,95 eller 10.000,65" placeholder="placeholder" value="<?php _(_format_number($product["product_price"])); ?>">
                         </div>
@@ -167,7 +167,7 @@ $created_at = $product["product_created_at"];
             <div class="col-start-6 col-end-9">
                 <div class="formparent">
                     <h5>Produktbillede</h5>
-                    <p class="small">Upload kun et nyt billede, hvis det nuværende skal udskiftes.</p>
+                    <p class="small">Upload kun et nyt billede, hvis det nuværende skal udskiftes. Du kan uploade filtyperne: <?php _(implode(", ", product_image_extensions)) ?>.</p>
                     <img id="product-image" src="<?php _($product["product_img_path_1"]); ?>" alt="<?php _($product["product_img_desc"] ?? $product["product_name"]); ?>">
                     <div class="formgroup">
                         <label class="hidden" for="product_img_path_1"></label>
@@ -182,7 +182,7 @@ $created_at = $product["product_created_at"];
                 <div class="formparent">
                     <h5>Inden du gemmer</h5>
                     <p class="small text-(--pure-blackbean)">Hvis du skifter type, får produktet et nyt varenummer med den nye types forkortelse.</p>
-                    <p class="small text-(--pure-blackbean)">Kontrollér enhederne i de tekniske specifikationer.</p>
+                    <p class="small text-(--pure-blackbean)">Kontrollér enhederne i de tekniske specifikationer og det korrekte lagerantal.</p>
                 </div>
             </div>
         </section>

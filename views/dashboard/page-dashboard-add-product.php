@@ -14,7 +14,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 
     </div>
     <form id="form" class="form-dashboard" mix-post="/api/create-product">
-        <div class="formparent">
+        <div class="formparent sticky top-3 z-10">
             <div class="flex justify-between">
                 <div>
                     <p class="font-medium mb-0.5">Produktet oprettes med det samme</p>
@@ -31,7 +31,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
             <div class="col-start-1 col-end-6">
                 <div class="formparent">
                     <h5>Grundoplysninger</h5>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente, laudantium.</p>
+                    <p>Varenummeret dannes automatisk baseret på produktets type.</p>
                     <div class="formgroup">
                         <label for="product_name">Produktnavn</label>
                         <input required id="product_name" name="product_name" type="text" maxlength="100" placeholder="">
@@ -61,7 +61,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 
                 <div class="formparent">
                     <h5>Tekniske specifikationer</h5>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente, laudantium.</p>
+                    <p>Udfyld kun felterne relevante for produktet.</p>
                     <div class="grid grid-cols-3 gap-4">
 
                         <div class="formgroup">
@@ -109,10 +109,10 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                 </div>
                 <div class="formparent">
                     <h5>Pris og lager</h5>
-                    <p>Lorem ipsum dolor sit amet.</p>
+                    <p>Status angiver om produktet vises i webshoppen, og kan tilføjes til kurven.</p>
                     <div class="grid grid-cols-2 gap-4">
                         <div class="formgroup">
-                            <label for="product_price">Pris</label>
+                            <label for="product_price">Pris (kr)</label>
                             <input required id="product_price" name="product_price" type="text" inputmode="decimal" pattern="([0-9]{1,3}(\.[0-9]{3})+|[0-9]+)(,[0-9]{1,2})?|[0-9]+\.[0-9]{1,2}" title="Fx 199, 199,95 eller 10.000,65" placeholder="">
                         </div>
                         <div class="formgroup">
@@ -134,7 +134,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
             <div class="col-start-6 col-end-9">
                 <div class="formparent">
                     <h5>Produktbillede</h5>
-                    <p class="small">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolores accusamus quas distinctio sed est numquam.</p>
+                    <p class="small">Du kan uploade filtyperne: <?php _(implode(", ", product_image_extensions)) ?>. Hvis du ikke uploader et billede vil "Billede kommer snart" blive placeret.</p>
                     <div class="formgroup">
                         <label class="hidden" for="product_img_path_1"></label>
                         <input id="product_img_path_1" name="product_img_path_1" type="file" accept=".webp,.png,.jpg,.jpeg,.avif,image/webp,image/png,image/jpeg,image/avif">
@@ -147,7 +147,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                 </div>
                 <div class="formparent">
                     <h5>Inden du opretter</h5>
-                    <p class="small text-(--pure-blackbean)">Brug et unikt varenummer, og kontrollér enhederne i de tekniske specifikationer.</p>
+                    <p class="small text-(--pure-blackbean)">Kontrollér enhederne i de tekniske specifikationer og det korrekte lagerantal.</p>
                     <p class="small text-(--pure-blackbean)">Du kan ændre alle oplysninger og tilføje andre billeder senere.</p>
                 </div>
             </div>

@@ -345,12 +345,19 @@ function _($text)
 // Only employees and admins can see the dashboard, everyone else gets the 404 page
 function _require_employee()
 {
-    if (!isset($_SESSION["user"]) || $_SESSION["user"]["user_authority"] < user_authority_employee) {
+    if (!_is_employee()) {
         http_response_code(404);
         $title = "Siden blev ikke fundet";
         require ROOT . "/views/page-error.php";
         exit;
     }
+}
+
+// ##############################
+// Check if the user is employee or admin
+function _is_employee()
+{
+    return isset($_SESSION["user"]) && $_SESSION["user"]["user_authority"] >= user_authority_employee;
 }
 
 // ##############################

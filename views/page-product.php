@@ -73,6 +73,12 @@ require_once ROOT . "/views/components/_header.php";
             <h1 class="font-bungee text-(--light-eggshell) "><?php _($product["product_name"]) ?></h1>
         </div>
         <div class="flex flex-col gap-2 md:gap-4 lg:gap-6 px-5 pb-5 pt-5">
+            <?php if (_is_employee()): ?>
+                <a class="cta-secondary flex items-center gap-2 w-full" href="/dashboard/katalog/rediger-produkt/<?php _($product['product_pk']) ?>">
+                    <img class="w-5 h-5" src="/static/assets/icons/pencil-darkened-blackbean.svg" alt="">
+                    Rediger produkt i dashboardet
+                </a>
+            <?php endif ?>
             <p class="text-(--pure-blackbean)"><?php _($product["product_description"]) ?></p>
 
             <!-- Only LED-strips have specs like voltage and kelvin -->
@@ -119,6 +125,7 @@ require_once ROOT . "/views/components/_header.php";
                     <div id="product-cart-controls">
                         <?php require ROOT . "/views/components/_product-cart-controls.php" ?>
                     </div>
+
 
                 </div>
 
