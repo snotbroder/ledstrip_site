@@ -14,7 +14,9 @@ if (!empty($cart)) {
     // One ? for each product in the cart
     $placeholders = implode(", ", array_fill(0, count($cart), "?"));
 
-    $sql = "SELECT * FROM products
+    // LEFT JOIN, so products without specs are included
+    $sql = "SELECT products.*, product_specs.* FROM products
+            LEFT JOIN product_specs ON product_specs.product_fk = products.product_pk
             WHERE product_pk IN ($placeholders) AND product_deleted_at = 0
             ORDER BY product_name";
     $stmt = $_db->prepare($sql);

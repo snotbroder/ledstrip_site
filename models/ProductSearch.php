@@ -150,6 +150,7 @@ class ProductSearch
         foreach (self::FILTERS as $key => $filter) {
             $column = $filter["column"];
             $sql = "SELECT DISTINCT $column FROM products
+                    LEFT JOIN product_specs ON product_specs.product_fk = products.product_pk
                     WHERE product_deleted_at = 0 AND $column IS NOT NULL $typeCondition
                     ORDER BY $column";
             $stmt = $this->db->prepare($sql);
@@ -243,7 +244,9 @@ class ProductSearch
             $where[] = "(" . implode(" OR ", $valueConditions) . ")";
         }
 
-        $sql = "SELECT * FROM products
+        // LEFT JOIN, so products without specs are included
+        $sql = "SELECT products.*, product_specs.* FROM products
+                LEFT JOIN product_specs ON product_specs.product_fk = products.product_pk
                 WHERE " . implode(" AND ", $where) . "
                 ORDER BY product_pk";
 

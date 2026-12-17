@@ -30,7 +30,10 @@ try {
 
     // Get the updated products
     $placeholders = implode(",", array_fill(0, count($storage), "?"));
-    $sql = "SELECT * FROM products WHERE product_pk IN ($placeholders) AND product_deleted_at = 0";
+    // LEFT JOIN, so products without specs are included
+    $sql = "SELECT products.*, product_specs.* FROM products
+            LEFT JOIN product_specs ON product_specs.product_fk = products.product_pk
+            WHERE product_pk IN ($placeholders) AND product_deleted_at = 0";
     $stmt = $_db->prepare($sql);
     $stmt->execute(array_keys($storage));
     $products = $stmt->fetchAll();

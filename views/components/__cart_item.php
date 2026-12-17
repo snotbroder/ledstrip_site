@@ -2,9 +2,18 @@
 
 /** @var array $product */
 
-$formatted_length = _format_number($product["product_length"]);
 // Varenummer, length and diodetype
-$subtitle = implode(" \u{00B7} ", array_filter([$product["product_sku"] ?? null, $formatted_length . " m" ?? null, $product["product_diode_mount"] ?? null]));
+$subtitle_parts = [];
+$subtitle_parts[] = $product["product_sku"];
+
+if ($product["product_length"] !== null) {
+    $subtitle_parts[] = _format_number($product["product_length"]) . " m";
+}
+if ($product["product_diode_mount"] !== null) {
+    $subtitle_parts[] = $product["product_diode_mount"];
+}
+
+$subtitle = implode(" · ", $subtitle_parts);
 ?>
 
 <article class="relative group flex flex-col gap-4 p-4 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md hover:bg-(--pure-eggshell) md:grid md:grid-cols-[4fr_1fr_1fr_1fr] md:items-center md:gap-x-4">

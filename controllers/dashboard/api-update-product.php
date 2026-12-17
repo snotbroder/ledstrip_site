@@ -63,7 +63,7 @@ if ($input["img_extension"]) {
     }
 }
 
-// Update product in DB (created_at and deleted_at are left out on purpose)
+// Update product in DB (created_at and deleted_at are left out on purpose), the specs go in product_specs
 $sql = "UPDATE products SET
     product_name           = :product_name,
     product_sku            = :product_sku,
@@ -73,18 +73,11 @@ $sql = "UPDATE products SET
     product_description    = :product_description,
     product_img_path_1     = :product_img_path_1,
     product_img_desc       = :product_img_desc,
-    product_storage_amount = :product_storage_amount,
-    product_length         = :product_length,
-    product_voltage        = :product_voltage,
-    product_effect         = :product_effect,
-    product_environment    = :product_environment,
-    product_diode_mount    = :product_diode_mount,
-    product_bit            = :product_bit,
-    product_kelvin         = :product_kelvin,
-    product_color          = :product_color,
-    product_ip_class       = :product_ip_class
+    product_storage_amount = :product_storage_amount
 WHERE product_pk = :product_pk";
 try {
+    // Save the product and its specs together
+    $_db->beginTransaction();
     $stmt = $_db->prepare($sql);
     $stmt->execute([
         ":product_pk"             => $product_pk,
@@ -97,17 +90,13 @@ try {
         ":product_img_path_1"     => $product_img_path_1,
         ":product_img_desc"       => $input["product_img_desc"],
         ":product_storage_amount" => $input["product_storage_amount"],
-        ":product_length"         => $input["product_length"],
-        ":product_voltage"        => $input["product_voltage"],
-        ":product_effect"         => $input["product_effect"],
-        ":product_environment"    => $input["product_environment"],
-        ":product_diode_mount"    => $input["product_diode_mount"],
-        ":product_bit"            => $input["product_bit"],
-        ":product_kelvin"         => $input["product_kelvin"],
-        ":product_color"          => $input["product_color"],
-        ":product_ip_class"       => $input["product_ip_class"],
     ]);
+
+    // Specs (_.php)
+    _save_product_specs($_db, $product_pk, $input);
+    $_db->commit();
 } catch (PDOException $e) {
+    if ($_db->inTransaction()) $_db->rollBack();
     error_log("api-update-product: " . $e->getMessage());
     http_response_code(500);
     $message = "Produktet kunne ikke gemmes, prøv igen";

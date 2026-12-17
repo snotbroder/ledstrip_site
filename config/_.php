@@ -435,6 +435,57 @@ function _generate_product_sku($db, $product_type)
     return $prefix . "-" . str_pad($next_number, 3, "0", STR_PAD_LEFT);
 }
 
+// ############################## Got help from Claude
+// Saves the specs of a product, no row when all specs are empty
+function _save_product_specs($db, $product_pk, $input)
+{
+    $specs = [
+        ":product_length"      => $input["product_length"],
+        ":product_voltage"     => $input["product_voltage"],
+        ":product_effect"      => $input["product_effect"],
+        ":product_environment" => $input["product_environment"],
+        ":product_diode_mount" => $input["product_diode_mount"],
+        ":product_bit"         => $input["product_bit"],
+        ":product_kelvin"      => $input["product_kelvin"],
+        ":product_color"       => $input["product_color"],
+        ":product_ip_class"    => $input["product_ip_class"],
+    ];
+
+    $has_specs = false;
+    foreach ($specs as $value) {
+        if ($value !== null) {
+            $has_specs = true;
+        }
+    }
+
+    // No specs filled in: delete the row
+    if (!$has_specs) {
+        $stmt = $db->prepare("DELETE FROM product_specs WHERE product_fk = :product_fk");
+        $stmt->execute([":product_fk" => $product_pk]);
+        return;
+    }
+
+    // Insert the row, or update it if it already exists
+    $sql = "INSERT INTO product_specs (
+        product_fk, product_length, product_voltage, product_effect, product_environment,
+        product_diode_mount, product_bit, product_kelvin, product_color, product_ip_class
+    ) VALUES (
+        :product_fk, :product_length, :product_voltage, :product_effect, :product_environment,
+        :product_diode_mount, :product_bit, :product_kelvin, :product_color, :product_ip_class
+    ) ON DUPLICATE KEY UPDATE
+        product_length      = VALUES(product_length),
+        product_voltage     = VALUES(product_voltage),
+        product_effect      = VALUES(product_effect),
+        product_environment = VALUES(product_environment),
+        product_diode_mount = VALUES(product_diode_mount),
+        product_bit         = VALUES(product_bit),
+        product_kelvin      = VALUES(product_kelvin),
+        product_color       = VALUES(product_color),
+        product_ip_class    = VALUES(product_ip_class)";
+    $stmt = $db->prepare($sql);
+    $stmt->execute([":product_fk" => $product_pk] + $specs);
+}
+
 // ##############################
 // Stolen from https://stackoverflow.com/questions/2040240/php-function-to-generate-v4-uuid
 function uuidv4_nodash()

@@ -10,7 +10,10 @@ require_once ROOT . "/config/_.php";
 
 // Fetch the product to edit (before the header, so a 404 status can still be set)
 // Deleted products can't be edited
-$sql = "SELECT * FROM products WHERE product_pk = :product_pk AND product_deleted_at = 0";
+// LEFT JOIN, so products without specs are included
+$sql = "SELECT products.*, product_specs.* FROM products
+        LEFT JOIN product_specs ON product_specs.product_fk = products.product_pk
+        WHERE product_pk = :product_pk AND product_deleted_at = 0";
 $stmt = $_db->prepare($sql);
 $stmt->execute([":product_pk" => $product_pk]);
 $product = $stmt->fetch();

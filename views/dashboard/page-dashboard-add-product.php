@@ -34,7 +34,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente, laudantium.</p>
                     <div class="formgroup">
                         <label for="product_name">Produktnavn</label>
-                        <input required id="product_name" name="product_name" type="text" maxlength="100" placeholder="placeholder">
+                        <input required id="product_name" name="product_name" type="text" maxlength="100" placeholder="">
                     </div>
                     <div class="grid grid-cols-2 gap-4">
 
@@ -55,7 +55,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                     </div>
                     <div class="formgroup">
                         <label for="product_description">Beskrivelse</label>
-                        <textarea id="product_description" name="product_description" maxlength="500" placeholder="placeholder"></textarea>
+                        <textarea id="product_description" name="product_description" maxlength="500" placeholder=""></textarea>
                     </div>
                 </div>
 
@@ -66,15 +66,15 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 
                         <div class="formgroup">
                             <label for="product_length">Længde (m)</label>
-                            <input id="product_length" name="product_length" type="number" step="0.01" min="0" max="99" placeholder="placeholder">
+                            <input id="product_length" name="product_length" type="number" step="0.01" min="0" max="99" placeholder="">
                         </div>
                         <div class="formgroup">
                             <label for="product_voltage">Spænding (V)</label>
-                            <input id="product_voltage" name="product_voltage" type="number" step="0.01" min="0" max="999" placeholder="placeholder">
+                            <input id="product_voltage" name="product_voltage" type="number" step="0.01" min="0" max="999" placeholder="">
                         </div>
                         <div class="formgroup">
                             <label for="product_effect">Effekt (W)</label>
-                            <input id="product_effect" name="product_effect" type="number" step="0.01" min="0" max="999" placeholder="placeholder">
+                            <input id="product_effect" name="product_effect" type="number" step="0.01" min="0" max="999" placeholder="">
                         </div>
                         <div class="formgroup">
                             <label for="product_environment">Miljø</label>
@@ -87,23 +87,23 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                         </div>
                         <div class="formgroup">
                             <label for="product_diode_mount">Diodemontering</label>
-                            <input id="product_diode_mount" name="product_diode_mount" type="text" maxlength="20" placeholder="placeholder">
+                            <input id="product_diode_mount" name="product_diode_mount" type="text" maxlength="20" placeholder="">
                         </div>
                         <div class="formgroup">
                             <label for="product_bit">Bit</label>
-                            <input id="product_bit" name="product_bit" type="number" step="0.01" min="0" max="999" placeholder="placeholder">
+                            <input id="product_bit" name="product_bit" type="number" step="0.01" min="0" max="999" placeholder="">
                         </div>
                         <div class="formgroup">
                             <label for="product_kelvin">Kelvin</label>
-                            <input id="product_kelvin" name="product_kelvin" type="number" step="0.01" min="0" placeholder="placeholder">
+                            <input id="product_kelvin" name="product_kelvin" type="number" step="0.01" min="0" placeholder="">
                         </div>
                         <div class="formgroup">
                             <label for="product_color">Farve</label>
-                            <input id="product_color" name="product_color" type="text" maxlength="100" placeholder="placeholder">
+                            <input id="product_color" name="product_color" type="text" maxlength="100" placeholder="">
                         </div>
                         <div class="formgroup">
                             <label for="product_ip_class">IP-klasse</label>
-                            <input id="product_ip_class" name="product_ip_class" type="number" step="0.01" min="0" max="99" placeholder="placeholder">
+                            <input id="product_ip_class" name="product_ip_class" type="number" step="0.01" min="0" max="99" placeholder="">
                         </div>
                     </div>
                 </div>
@@ -113,7 +113,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                     <div class="grid grid-cols-2 gap-4">
                         <div class="formgroup">
                             <label for="product_price">Pris</label>
-                            <input required id="product_price" name="product_price" type="text" inputmode="decimal" pattern="([0-9]{1,3}(\.[0-9]{3})+|[0-9]+)(,[0-9]{1,2})?|[0-9]+\.[0-9]{1,2}" title="Fx 199, 199,95 eller 10.000,65" placeholder="placeholder">
+                            <input required id="product_price" name="product_price" type="text" inputmode="decimal" pattern="([0-9]{1,3}(\.[0-9]{3})+|[0-9]+)(,[0-9]{1,2})?|[0-9]+\.[0-9]{1,2}" title="Fx 199, 199,95 eller 10.000,65" placeholder="">
                         </div>
                         <div class="formgroup">
                             <label for="product_status">Status</label>
@@ -126,7 +126,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 
                     <div class="formgroup">
                         <label for="product_storage_amount">Lagerantal</label>
-                        <input required id="product_storage_amount" name="product_storage_amount" type="number" min="0" placeholder="placeholder">
+                        <input required id="product_storage_amount" name="product_storage_amount" type="number" min="0" placeholder="">
                         <p class="xsmall text-(--pure-blackbean)">Angiv det samlede antal enheder</p>
                     </div>
                 </div>
@@ -141,7 +141,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                     </div>
                     <div class="formgroup">
                         <label for="product_img_desc">Billedbeskrivelse </label>
-                        <input id="product_img_desc" name="product_img_desc" type="text" maxlength="100" placeholder="placeholder">
+                        <input id="product_img_desc" name="product_img_desc" type="text" maxlength="100" placeholder="">
                         <p class="small text-(--pure-blackbean)">Billedebeskrivelsen placeres under billedet og som meta tekst i billedet</p>
                     </div>
                 </div>
