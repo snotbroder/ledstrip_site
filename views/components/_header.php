@@ -39,13 +39,6 @@
                         <div id="header-search-results" class="absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
                     </form>
                     <?php if (isset($_SESSION["user"])) : ?>
-                        <?php
-                        // Max 50 characters, longer greetings are cut and get "..." 
-                        $person_and_company = $_SESSION["user"]["user_first_name"] . " (" . $_SESSION["user"]["company_name"] . ")";
-                        if (mb_strlen($person_and_company) > 50) {
-                            $person_and_company = mb_substr($person_and_company, 0, 30) . "...";
-                        }
-                        ?>
                         <a class="cta-primary cta-icon-rounded relative group/cart" href="/kurv" aria-label="Gå til kurv">
 
                             <img class="group-hover/cart:hidden" src="/static/assets/icons/cart-pure-eggshell.svg" alt="">
@@ -64,7 +57,7 @@
                             <!-- Got help from Claude: pt-2 instead of mt-2, so the hover doesn't stop in the gap between the button and the menu -->
                             <div class="flex flex-col pt-2 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:group-hover/account:flex md:group-focus-within/account:flex">
                                 <div class="flex flex-col gap-4 p-4 min-w-48 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:shadow-md">
-                                    <p class="small text-(--pure-blackbean)">Hej <?php _($person_and_company); ?></p>
+                                    <p class="small text-(--pure-blackbean) truncate max-w-[30ch]">Hej <?php _($_SESSION["user"]["user_first_name"]) ?> (<?php _($_SESSION["user"]["company_name"]) ?>)</p>
                                     <a class="hyperlink" href="/konto">Min konto</a>
                                     <?php if ($_SESSION["user"]["user_authority"] >= user_authority_employee) : ?>
                                         <a class="cta-primary w-full text-center" href="/dashboard">Til dashboard</a>
