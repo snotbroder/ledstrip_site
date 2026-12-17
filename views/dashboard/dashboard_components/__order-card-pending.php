@@ -22,7 +22,7 @@ if ($order["order_shipping_method"] === "gls") {
 }
 ?>
 <!-- id: unique per order, handy for targeting one card with mixhtml -->
-<article id="order-<?php _($order["order_pk"]) ?>" class="flex flex-col gap-4 bg-(--light-eggshell) border border-(--darkened-eggshell) rounded-md p-4">
+<article id="order-<?php _($order["order_pk"]) ?>" class="flex flex-col gap-4 bg-(--light-eggshell) border border-(--system-warning) rounded-md p-4">
     <div class="flex justify-between">
         <p class="font-medium text-xl text-(--pure-blackbean)">#<span><?php _($order_number) ?></span></p>
         <p class="xsmall tag-warning">Ubehandlet</p>

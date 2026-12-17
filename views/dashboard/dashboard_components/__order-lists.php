@@ -6,7 +6,7 @@
 /** @var string $order_search_text (from api-get-orders.php, "" when not searching) */
 ?>
 
-<section class="grid grid-cols-[1fr_1fr_1fr_2fr] gap-8">
+<section class="flex flex-col gap-4 md:grid md:grid-cols-[1fr_1fr_1fr_2fr] md:gap-8">
 
     <section class="col-start-1 col-end-4">
         <div class="flex gap-4 justify-between">
