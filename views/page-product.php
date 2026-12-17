@@ -60,12 +60,12 @@ require_once ROOT . "/views/components/_header.php";
 <div id="toast" class="absolute right-10 top-10"></div>
 <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
     <section>
-        <div class="grid grid-cols-2 grid-rows-3 gap-4">
-            <img class="col-span-2 row-span-2 w-full h-78 object-cover rounded-sm" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
+        <div class="grid grid-cols-2 grid-rows-3 gap-4 border border-(--darkened-eggshell) rounded-md">
+            <img class="col-span-2 row-span-2 w-full h-76 object-cover rounded-sm" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
             <img class="w-full h-36 object-cover rounded-sm" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
             <img class="w-full h-36 object-cover rounded-sm" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
         </div>
-        <p class="small"><?php _($product["product_img_desc"] . " (\u{00A9}Ledstrip.dk)" ?? "(\u{00A9}Ledstrip.dk)") ?></p>
+        <p class="small mt-2"><?php _($product["product_img_desc"] . " (\u{00A9}Ledstrip.dk)" ?? "(\u{00A9}Ledstrip.dk)") ?></p>
     </section>
     <section class="self-start flex flex-col gap-2 bg-(--light-eggshell) border border-(--darkened-eggshell) rounded-md">
         <div class="bg-(--darkened-sea) rounded-t-md p-5">
@@ -95,14 +95,31 @@ require_once ROOT . "/views/components/_header.php";
 
             <?php if (isset($_SESSION["user"])): ?>
                 <div class="flex flex-col gap-6">
-                    <div class="flex flex-col gap-2">
-                        <p class="text-3xl font-medium"><?php _($price) ?> kr.</p>
-                        <p class="xsmall text-(--pure-blackbean)">Pris pr. artikel &middot; eksl. moms</p>
+                    <div class="flex justify-between gap-2">
+                        <div>
+                            <p class="text-3xl font-medium"><?php _($price) ?> kr.</p>
+                            <p class="xsmall text-(--pure-blackbean)">Pris pr. artikel &middot; eksl. moms</p>
+                        </div>
+                        <div class="place-content-end">
+                            <?php
+                            if ($product["product_storage_amount"] == 0) {
+                                $stock_tag = "tag-danger";
+                            } elseif ($product["product_storage_amount"] <= 7) {
+                                $stock_tag = "tag-warning";
+                            } else {
+                                $stock_tag = "tag-success";
+                            }
+                            ?>
+                            <p class="small self-end <?php _($stock_tag) ?>">
+                                <?php _($product["product_storage_amount"]) ?> på lager
+                            </p>
+                        </div>
                     </div>
 
                     <div id="product-cart-controls">
                         <?php require ROOT . "/views/components/_product-cart-controls.php" ?>
                     </div>
+
                 </div>
 
             <?php else: ?>

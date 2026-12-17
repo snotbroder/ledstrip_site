@@ -32,6 +32,6 @@ $cart_quantity_max = max(1, min(cart_max_quantity, (int) $product["product_stora
             <input type="number" name="cart_quantity" id="cart_quantity" value="1" min="1" max="<?php _($cart_quantity_max) ?>" onchange="change_cart_quantity(0)">
             <button id="btn_increase" class="btn-increase" type="button" onclick="change_cart_quantity(1)" aria-label="Flere">+</button>
         </div>
-        <button class="cta-primary w-full">Læg i kurv</button>
+        <button <?php if ($product["product_storage_amount"] == 0) echo 'disabled'; ?> class="cta-primary w-full <?php if ($product["product_storage_amount"] == 0) echo 'opacity-30'; ?>">Læg i kurv</button>
     </form>
 <?php endif; ?>

@@ -10,7 +10,6 @@
       "Courier New", monospace;
     --spacing: 0.25rem;
     --container-lg: 32rem;
-    --container-2xl: 42rem;
     --container-7xl: 80rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
@@ -34,7 +33,6 @@
     --radius-md: 0.375rem;
     --radius-lg: 0.5rem;
     --radius-2xl: 1rem;
-    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -304,6 +302,9 @@
   .mt-1 {
     margin-top: var(--spacing);
   }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
   }
@@ -380,6 +381,9 @@
   }
   .h-36 {
     height: calc(var(--spacing) * 36);
+  }
+  .h-76 {
+    height: calc(var(--spacing) * 76);
   }
   .h-78 {
     height: calc(var(--spacing) * 78);
@@ -492,6 +496,9 @@
   .flex-wrap {
     flex-wrap: wrap;
   }
+  .place-content-end {
+    place-content: end;
+  }
   .items-center {
     align-items: center;
   }
@@ -542,6 +549,9 @@
   }
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
+  }
+  .self-end {
+    align-self: flex-end;
   }
   .self-start {
     align-self: flex-start;
@@ -1273,6 +1283,48 @@ main {
     height: 0.3rem;
     border-radius: 50%;
     background-color: var(--system-warning);
+  }
+}
+.tag-danger {
+  font-weight: 600;
+  color: var(--pure-blackbean);
+  background-color: var(--light-eggshell);
+  border: var(--darkened-eggshell) solid 1px;
+  padding-inline: 10px;
+  padding-block: 4px;
+  border-radius: 10rem;
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  &::before {
+    content: "";
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background-color: var(--system-failure);
+  }
+}
+.tag-success {
+  font-weight: 600;
+  color: var(--pure-blackbean);
+  background-color: var(--light-eggshell);
+  border: var(--darkened-eggshell) solid 1px;
+  padding-inline: 10px;
+  padding-block: 4px;
+  border-radius: 10rem;
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  &::before {
+    content: "";
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background-color: var(--system-success);
   }
 }
 .cta-primary {
