@@ -42,9 +42,9 @@ if (!in_array($user_authority, user_authorities, true)) {
 }
 
 try {
-    // only users that aren't deleted and have confirmed their e-mail
+    // only approved users that aren't deleted and have confirmed their e-mail
     $sql = "UPDATE users SET user_authority = :user_authority
-            WHERE user_pk = :user_pk AND user_deleted_at = 0 AND user_verified_at != 0";
+            WHERE user_pk = :user_pk AND user_deleted_at = 0 AND user_verified_at != 0 AND user_authority != 0";
     $stmt = $_db->prepare($sql);
     $stmt->execute([
         ":user_authority" => (int) $user_authority,

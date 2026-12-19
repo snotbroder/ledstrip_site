@@ -97,7 +97,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
         <?php } ?>
     </div>
 
-    <?php if (_is_admin() && !$is_deleted && $user["user_verified_at"] != 0 && $user["user_pk"] !== $_SESSION["user"]["user_pk"]) { ?>
+    <?php if (_is_admin() && !$is_deleted && !$is_pending && $user["user_verified_at"] != 0 && $user["user_pk"] !== $_SESSION["user"]["user_pk"]) { ?>
         <form class="flex gap-2 items-end" mix-post="/api/update-user-authority/<?php _($user["user_pk"]); ?>">
             <div class="formgroup grow">
                 <label for="user_authority_<?php _($user["user_pk"]); ?>">Niveau</label>
