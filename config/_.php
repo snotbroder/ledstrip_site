@@ -264,11 +264,12 @@ function _validate_password()
 // User authority: only employees (2) and admins (3) can see the dashboard, only admins can delete users
 define("user_authority_employee", 2);
 define("user_authority_admin", 3);
+define("user_authorities", ["0", "1", "2", "3"]);
 
 // ##############################
 // User account
 define("user_email_max", 50); // same as the user_email column
-define("user_avatar_default", "/static/assets/images/avatars/user-avatar-light-sea.png");
+define("user_avatar_default", "/static/assets/images/avatars/user-avatar-darkened-sea.png");
 
 // ##############################
 // Max amount of one product in the cart
@@ -399,6 +400,16 @@ function _format_filter_option($key, $value)
 function _format_product_type($product_type)
 {
     return ucfirst(str_replace("-", " ", $product_type));
+}
+
+// ##############################
+// Make user_authority number readable text
+function _format_user_authority($user_authority)
+{
+    if ($user_authority == 3) return "Admin";
+    if ($user_authority == 2) return "Medarbejder";
+    if ($user_authority == 1) return "Kunde";
+    return "Ikke godkendt";
 }
 
 // ############################## Got help from Claude, taken from an old project. Converts time into a readable string.
