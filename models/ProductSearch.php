@@ -151,7 +151,7 @@ class ProductSearch
             $column = $filter["column"];
             $sql = "SELECT DISTINCT $column FROM products
                     LEFT JOIN product_specs ON product_specs.product_fk = products.product_pk
-                    WHERE product_deleted_at = 0 AND $column IS NOT NULL $typeCondition
+                    WHERE product_deleted_at = 0 AND product_status = 1 AND $column IS NOT NULL $typeCondition
                     ORDER BY $column";
             $stmt = $this->db->prepare($sql);
             $stmt->execute($params);
@@ -194,8 +194,9 @@ class ProductSearch
         $where = [];  // the conditions, joined with AND at the end
         $params = []; // the values for the :placeholders in $where
 
-        // Never show soft-deleted products
+        // Never show soft-deleted or inactive products
         $where[] = "product_deleted_at = 0";
+        $where[] = "product_status = 1";
 
         if ($this->type !== "") {
             $where[] = "product_type = :type";

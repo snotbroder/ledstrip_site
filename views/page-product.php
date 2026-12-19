@@ -12,8 +12,8 @@ $stmt = $_db->prepare($sql);
 $stmt->execute([":product_pk" => $product_pk]);
 $product = $stmt->fetch();
 
-// Show the error page directly instead
-if (!$product) {
+// display error page incase there isnt a product or the product is inactive
+if (!$product || $product["product_status"] == 0) {
     http_response_code(404);
     $title = "Siden blev ikke fundet";
     require_once ROOT . "/views/page-error.php";
@@ -37,7 +37,6 @@ $sku = $product["product_sku"] ?? null;
 $diode_mount = $product["product_diode_mount"] ?? null;
 $environment = $product["product_environment"] ?? null;
 
-// The rows in "Tekniske specifikationer": label => value (with unit)
 // The unit is only added when the product has the value
 $specs = [
     "Varenummer" => $sku,
