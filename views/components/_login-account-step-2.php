@@ -24,7 +24,7 @@
         </div>
 
         <div class="m-auto max-w-lg flex flex-col gap-4">
-            <button class=" cta-primary w-full">Log ind</button>
+            <button class=" cta-primary w-full" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Log ind">Log ind</button>
             <a class="hyperlink " href="/opret-bruger">Eller opret ny bruger</a>
         </div>
 

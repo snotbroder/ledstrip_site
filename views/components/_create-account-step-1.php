@@ -57,7 +57,7 @@
 
             </div>
             <div class="flex flex-col gap-4">
-                <button class="cta-primary w-full">Næste side</button>
+                <button class="cta-primary w-full" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Næste side">Næste side</button>
                 <a class="hyperlink " href="/log-ind">Eller log ind på eksisterende bruger</a>
             </div>
         </div>
