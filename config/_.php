@@ -269,7 +269,7 @@ define("user_authorities", ["0", "1", "2", "3"]);
 // ##############################
 // User account
 define("user_email_max", 50); // same as the user_email column
-define("user_avatar_default", "/static/assets/images/avatars/user-avatar-darkened-sea.png");
+define("user_avatar_default", "/static/assets/images/avatars/user-avatar-pure-sea.png");
 
 // ##############################
 // Max amount of one product in the cart
