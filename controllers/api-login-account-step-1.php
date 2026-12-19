@@ -12,7 +12,7 @@ try {
         throw new Exception("Udfyld venligst feltet: Kodeord", 400);
     }
 
-    $sql = "SELECT user_pk, user_password, user_verified_at, user_authority FROM users WHERE user_email = :user_email AND user_deleted_at = 0";
+    $sql = "SELECT user_pk, user_password, user_verified_at, user_authority, user_deleted_at FROM users WHERE user_email = :user_email";
     $stmt = $_db->prepare($sql);
     $stmt->execute([":user_email" => $user_email]);
     $user = $stmt->fetch();
@@ -20,6 +20,10 @@ try {
     // Same message for a wrong email and a wrong password, so nobody can find out which emails have an account
     if (!$user || !password_verify($user_password, $user["user_password"])) {
         throw new Exception("Forkert e-mail eller kodeord", 400);
+    }
+    // After the password check, so only the owner of the account sees it
+    if ((int) $user["user_deleted_at"] !== 0) {
+        throw new Exception("Din konto er deaktiveret. Kontakt os, hvis du mener, det er en fejl", 400);
     }
     if ((int) $user["user_verified_at"] === 0) {
         throw new Exception("Din e-mail er ikke bekræftet endnu", 400);

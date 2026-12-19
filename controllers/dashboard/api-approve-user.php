@@ -48,8 +48,6 @@ try {
     $approved_user = $stmt->fetch();
 
     $first_name = _first_name($approved_user["user_name"] ?? "");
-    $scheme = !empty($_SERVER["HTTPS"]) ? "https" : "http";
-    $login_url = $scheme . "://" . $_SERVER["HTTP_HOST"] . "/log-ind";
 
     ob_start();
     require ROOT . "/views/emails/email-account-approved.php";

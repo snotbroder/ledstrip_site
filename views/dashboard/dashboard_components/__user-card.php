@@ -118,6 +118,9 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
             <!-- opens the confirm modal -->
             <button type="button" data-modal="delete_modal_<?php _($user["user_pk"]); ?>" class="cta-danger">Slet bruger</button>
         <?php } ?>
+        <?php if (_is_admin() && $is_deleted) { ?>
+            <button type="button" class="cta-primary" mix-post="/api/reinstate-user/<?php _($user["user_pk"]); ?>">Genaktiver bruger</button>
+        <?php } ?>
         <?php if ($is_pending && $user["user_verified_at"] != 0) { ?>
             <button type="button" class="cta-primary" mix-post="/api/approve-user/<?php _($user["user_pk"]); ?>">Godkend bruger</button>
         <?php } ?>
