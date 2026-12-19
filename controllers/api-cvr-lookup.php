@@ -6,6 +6,19 @@ require_once ROOT . "/config/_.php";
 // A new CVR nr. means the old company is no longer chosen
 unset($_SESSION["cvr_company"]);
 
+// an empty search field resets the information display without error
+if (trim($_POST["company_cvr"] ?? "") === "") {
+    http_response_code(200);
+?>
+    <browser mix-update="#toast"></browser>
+    <browser mix-update="#cvr-company">
+        <p class="small text-(--pure-blackbean)">Skriv dit CVR nr., så henter vi virksomhedens navn og adresse</p>
+        <p class="small text-(--pure-blackbean) mt-2"><span class="text-(--pure-sea) font-medium">OBS!</span> Du kan ikke søge efter P-enheder</p>
+    </browser>
+<?php
+    exit;
+}
+
 try {
     $cvr = _validate_digits("company_cvr", "CVR nr.", 8, 8);
     $cvr_company = _cvr_lookup($cvr);
@@ -18,6 +31,7 @@ try {
     </browser>
     <browser mix-update="#cvr-company">
         <p class="small text-(--pure-blackbean)">Skriv dit CVR nr., så henter vi virksomhedens navn og adresse</p>
+        <p class="small text-(--pure-blackbean) mt-2"><span class="text-(--pure-sea) font-medium">OBS!</span> Du kan ikke søge efter P-enheder</p>
     </browser>
 <?php
     exit;

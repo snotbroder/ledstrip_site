@@ -39,7 +39,7 @@
                 <p>Kodeord skal som minimum indholde:</p>
                 <ul class="list-disc text-(--pure-blackbean) mx-4.5">
                     <li>
-                        <p>8 tegn</p>
+                        <p>8 bogstaver</p>
                     </li>
                     <li>
                         <p>2 tal</p>

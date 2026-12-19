@@ -28,11 +28,12 @@
                 <h5>Virksomhed</h5>
                 <div class="formgroup">
                     <label for="company_cvr">CVR nr.</label>
-                    <input required id="company_cvr" name="company_cvr" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" title="CVR nr. skal være 8 cifre" placeholder="12345678" value="" mix-post="/api/cvr-lookup" mix-change mix-validate="^[0-9]{8}$">
+                    <input required id="company_cvr" name="company_cvr" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" title="CVR nr. skal være 8 cifre" placeholder="Søg..." value="" mix-post="/api/cvr-lookup" mix-change mix-validate="^([0-9]{8})?$">
                 </div>
                 <!-- Filled with the company from the CVR register -->
                 <div id="cvr-company" class="flex flex-col gap-1 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md p-3">
                     <p class="small text-(--pure-blackbean)">Skriv dit CVR nr., så henter vi virksomhedens navn og adresse</p>
+                    <p class="small text-(--pure-blackbean) mt-2"><span class="text-(--pure-sea) font-medium">OBS!</span> Du kan ikke søge efter P-enheder</p>
                 </div>
             </div>
             <div class="formparent">

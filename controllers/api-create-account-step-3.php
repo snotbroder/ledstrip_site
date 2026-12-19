@@ -101,6 +101,18 @@ try {
 } catch (Exception $e) {
     error_log("api-create-account-step-3 (mail): " . $e->getMessage());
 }
+
+// Send email to the new user that their application is received
+try {
+    $first_name = _first_name($new_user["user_name"] ?? "");
+
+    ob_start();
+    require ROOT . "/views/emails/email-account-application-recieved.php";
+    $html_body = ob_get_clean();
+    _send_mail($new_user["user_email"], "Vi har modtaget din ansøgning", $html_body);
+} catch (Exception $e) {
+    error_log("api-create-account-step-3 (mail to user): " . $e->getMessage());
+}
 ?>
 <browser mix-update="#create-account">
     <?php require_once ROOT . "/views/components/_create-account-step-4.php" ?>
