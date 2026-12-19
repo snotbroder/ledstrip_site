@@ -84,6 +84,10 @@ http_response_code(200);
     <?php require ROOT . "/views/components/_product-cart-controls.php" ?>
 </browser>
 
+<browser mix-update="#product-stock">
+    <?php require ROOT . "/views/components/__product-stock.php" ?>
+</browser>
+
 <!-- Show the cart again, so the quantity and the totals are updated -->
 <browser mix-update="#cart">
     <?php require ROOT . "/views/components/_cart-step-1.php" ?>

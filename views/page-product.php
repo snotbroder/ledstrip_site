@@ -105,19 +105,8 @@ require_once ROOT . "/views/components/_header.php";
                             <p class="text-3xl font-medium"><?php _($price) ?> kr.</p>
                             <p class="xsmall text-(--pure-blackbean)">Pris pr. artikel &middot; eksl. moms</p>
                         </div>
-                        <div class="place-content-end">
-                            <?php
-                            if ($product["product_storage_amount"] == 0) {
-                                $stock_tag = "tag-danger";
-                            } elseif ($product["product_storage_amount"] <= 7) {
-                                $stock_tag = "tag-warning";
-                            } else {
-                                $stock_tag = "tag-success";
-                            }
-                            ?>
-                            <p class="small self-end <?php _($stock_tag) ?>">
-                                <?php _($product["product_storage_amount"]) ?> på lager
-                            </p>
+                        <div id="product-stock" class="place-content-end">
+                            <?php require ROOT . "/views/components/__product-stock.php" ?>
                         </div>
                     </div>
 
