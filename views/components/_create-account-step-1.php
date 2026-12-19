@@ -25,23 +25,22 @@
         <div id="toast"></div>
         <section class="grid md:grid-cols-2 md:gap-4">
             <div class="formparent">
-                <!-- Name: shows a suggestion under the field. CVR: fills in the other fields right away -->
-                <div class="formgroup relative">
-                    <label for="company_name">Virksomhedsnavn</label>
-                    <input required id="company_name" name="company_name" type="text" autocomplete="off" maxlength="100" placeholder="Virksomhed ApS" value="" mix-post="/api/cvr-lookup" mix-change>
-                    <!-- Filled by the API, same dropdown style as the header search -->
-                    <div id="cvr-search-results" class="absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
-                </div>
+                <h5>Virksomhed</h5>
                 <div class="formgroup">
                     <label for="company_cvr">CVR nr.</label>
                     <input required id="company_cvr" name="company_cvr" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" title="CVR nr. skal være 8 cifre" placeholder="12345678" value="" mix-post="/api/cvr-lookup" mix-change mix-validate="^[0-9]{8}$">
                 </div>
+                <!-- Filled with the company from the CVR register -->
+                <div id="cvr-company" class="flex flex-col gap-1 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md p-3">
+                    <p class="small text-(--pure-blackbean)">Skriv dit CVR nr., så henter vi virksomhedens navn og adresse</p>
+                </div>
+            </div>
+            <div class="formparent">
+                <h5>Kontaktperson</h5>
                 <div class="formgroup">
                     <label for="user_name">Dit fulde navn</label>
                     <input required id="user_name" name="user_name" type="text" maxlength="100" placeholder="fx. John Åge Hansen" value="">
                 </div>
-            </div>
-            <div class="formparent">
                 <div class="formgroup">
                     <label for="user_phone">Dit telefonnummer</label>
                     <div class="flex gap-2 items-center">
@@ -50,21 +49,9 @@
                         <input class="w-full" required id="user_phone" name="user_phone" type="tel" inputmode="numeric" pattern="[0-9]{4,15}" maxlength="15" title="Telefonnummer, kun cifre" placeholder="87654321" value="">
                     </div>
                 </div>
-                <!-- Disabled: the address is filled in from the CVR register -->
-                <div class="formgroup">
-                    <label for="company_address">Virksomhedsaddresse</label>
-                    <input disabled id="company_address" type="text" placeholder="Hentes fra CVR-registret" value="">
-                </div>
-                <div class="formgroup">
-                    <label for="company_city">By og postnummer</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <input disabled class="col-span-2" id="company_city" type="text" placeholder="" value="">
-                        <input disabled class="col-start-3" id="company_postal" type="text" placeholder="" value="">
-                    </div>
-                </div>
             </div>
         </section>
-        <div class="grid md:grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 gap-4">
             <div>
 
             </div>

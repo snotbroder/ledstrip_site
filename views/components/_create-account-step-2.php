@@ -53,7 +53,7 @@
                 </ul>
             </div>
         </div>
-        <div class="grid md:grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 gap-6">
             <div class="flex flex-col gap-4">
                 <button type="button" class="cta-secondary w-full">Tilbage</button>
                 <a class="hyperlink " href="/log-ind">Eller log ind på eksisterende bruger</a>

@@ -6,7 +6,7 @@ try {
 
     // The company comes from the CVR lookup, not from the form
     if (!isset($_SESSION["cvr_company"])) {
-        throw new Exception("Find din virksomhed via virksomhedsnavn eller CVR nr.", 400);
+        throw new Exception("Find din virksomhed via CVR nr.", 400);
     }
     $cvr_company = $_SESSION["cvr_company"];
     $signup["company_cvr"] = $cvr_company["company_cvr"];

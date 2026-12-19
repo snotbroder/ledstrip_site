@@ -30,7 +30,6 @@ post('/api/search-products-header', 'controllers/api-search-products-header.php'
 post('/api/create-product', 'controllers/dashboard/api-create-product.php');
 get('/email-test', 'controllers/email-test.php');
 post('/api/cvr-lookup', 'controllers/api-cvr-lookup.php');
-post('/api/cvr-select', 'controllers/api-cvr-select.php');
 post('/api/create-account-step-1', 'controllers/api-create-account-step-1.php');
 post('/api/create-account-step-2', 'controllers/api-create-account-step-2.php');
 post('/api/create-account-step-3', 'controllers/api-create-account-step-3.php');
