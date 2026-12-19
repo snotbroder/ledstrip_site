@@ -246,6 +246,14 @@ main {
     background-color: var(--light-eggshell);
   }
 }
+
+/* Got help from Claude, only animate buttons with caret icons */
+:is(a, button):is(.cta-primary, .cta-secondary) img[src*="caret"] {
+  transition: translate 0.2s ease;
+}
+:is(a, button):is(.cta-primary, .cta-secondary):hover img[src*="caret"] {
+  translate: 2px 0;
+}
 .cta-danger {
   font-family: "Sora", sans-serif;
   color: var(--light-eggshell);

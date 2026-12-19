@@ -22,10 +22,12 @@
                     <img class="w-20" src="/static/assets/favicon.png" alt="Ledstrip Logo">
                     Dashboard
                 </a>
-
-                <div class="flex gap-2">
-                    <a class="hyperlink" href="/">Se storefront</a>
-                    <p>Utility Menu</p>
+                <div class="flex gap-6 items-center">
+                    <p>Hej <?php _($_SESSION["user"]["user_first_name"]) ?> (<?php _(_format_user_authority($_SESSION["user"]["user_authority"])) ?>)</p>
+                    <a class="cta-secondary flex items-center gap-1" href="/">
+                        Se webshoppen
+                        <img class="w-4 h-4" src="/static/assets/icons/caret-right-darkened-blackbean.svg" alt="">
+                    </a>
                 </div>
             </section>
             <section class="py-2">
@@ -34,8 +36,6 @@
                     <li class="text-(--light-blackbean)">|</li>
                     <li class="menu-item <?= ($active ?? '') === 'katalog' ? 'active-link' : '' ?>"><a href="/dashboard/katalog">Katalog</a></li>
                     <li class="text-(--light-blackbean)">|</li>
-                    <!-- <li class="menu-item <?= ($active ?? '') === 'lagerstatus' ? 'active-link' : '' ?>"><a href="/">Lagerstatus</a></li>
-                    <li class="text-(--light-blackbean)">|</li> -->
                     <li class="menu-item <?= ($active ?? '') === 'brugere' ? 'active-link' : '' ?>"><a href="/dashboard/brugere">Brugere</a></li>
 
 

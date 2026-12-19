@@ -33,7 +33,7 @@ if ($user_pk === $_SESSION["user"]["user_pk"]) {
 
 try {
     // only delete if the user isn't already deleted
-    $sql = "UPDATE users SET user_deleted_at = :user_deleted_at
+    $sql = "UPDATE users SET user_deleted_at = :user_deleted_at, user_authority = 0
             WHERE user_pk = :user_pk AND user_deleted_at = 0";
     $stmt = $_db->prepare($sql);
     $stmt->execute([

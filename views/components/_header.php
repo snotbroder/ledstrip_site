@@ -18,7 +18,7 @@
 </head>
 
 <body class="bg-(--pure-eggshell)">
-    <header class="py-4">
+    <header class="py-6">
         <!-- One row that wraps: logo + burger on top, the menu wraps onto the next line(s) -->
         <div class="flex flex-wrap justify-between items-center gap-x-6 gap-y-4 max-w-7xl mx-auto px-4">
             <a href="/">
@@ -67,8 +67,10 @@
                             </div>
                         </div>
                     <?php else : ?>
-                        <a href="/opret-bruger">Opret bruger</a>
-                        <a href="/log-ind">Log ind</a>
+                        <div class="flex gap-8 items-center justify-between md:justify-items-start md:flex-row-reverse">
+                            <a class="cta-primary" href="/log-ind">Log ind</a>
+                            <a class="hyperlink" href="/opret-bruger">Opret bruger</a>
+                        </div>
                     <?php endif; ?>
                 </div>
 

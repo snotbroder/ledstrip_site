@@ -16,7 +16,7 @@ require_once ROOT . "/controllers/dashboard/api-get-users.php";
         <?php } ?>
     </div>
     <section class="border border-(--darkened-eggshell) rounded-lg">
-        <div class="grid grid-cols-[2fr_2fr_1fr_1.5fr_7rem] gap-8 bg-(--pure-eggshell) p-4 rounded-t-lg">
+        <div class="grid grid-cols-[2fr_2fr_1fr_1.5fr_7rem_2.75rem] gap-8 bg-(--pure-eggshell) p-4 rounded-t-lg">
             <p class="text-(--darkened-blackbean) font-medium">Fuldt navn</p>
             <p class="text-(--darkened-blackbean) font-medium">Virksomhed</p>
             <p class="text-(--darkened-blackbean) font-medium">Niveau</p>
@@ -40,7 +40,7 @@ require_once ROOT . "/controllers/dashboard/api-get-users.php";
 </section>
 
 <script>
-    // open the modal when clicking a row
+    // open the modal from the pencil button
     document.querySelectorAll("[data-modal]").forEach((row) => {
         row.addEventListener("click", () => document.getElementById(row.dataset.modal).showModal());
     });

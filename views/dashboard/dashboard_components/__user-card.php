@@ -22,8 +22,7 @@ if ($is_deleted) {
 $is_pending = $user["user_authority"] == 0 && !$is_deleted;
 ?>
 
-<!-- the row is a button that opens the modal -->
-<button type="button" data-modal="user_modal_<?php _($user["user_pk"]); ?>" class="grid grid-cols-[2fr_2fr_1fr_1.5fr_7rem] gap-8 items-center w-full text-left bg-(--light-eggshell) px-4 py-6 border-t border-t-(--darkened-eggshell) last-of-type:rounded-b-lg group hover:bg-(--pure-eggshell) cursor-pointer <?php _($is_deleted ? "opacity-50" : ""); ?>">
+<article class="grid grid-cols-[2fr_2fr_1fr_1.5fr_7rem_2.75rem] gap-8 items-center bg-(--light-eggshell) px-4 py-6 border-t border-t-(--darkened-eggshell) last-of-type:rounded-b-lg group hover:bg-(--pure-eggshell) <?php _($is_deleted ? "opacity-50" : ""); ?>">
     <div class="flex flex-col gap-1 ">
         <div class="flex gap-2 items-center">
             <img class="w-8" src="<?php _($user["user_avatar_path"]); ?>" alt="Brugeravatar">
@@ -31,7 +30,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
         </div>
     </div>
     <div class="flex flex-col gap-2 ">
-        <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea)"><?php _($user["company_name"]); ?></p>
+        <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea) small"><?php _($user["company_name"]); ?></p>
         <p class="text-(--light-blackbean) group-hover:text-(--pure-sea)">CVR: <?php _($user["company_cvr"]); ?></p>
     </div>
     <div>
@@ -43,11 +42,11 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
         </p>
     </div>
     <div class="flex flex-col gap-2">
-        <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea)">Oprettet <?php _timeago($user["user_created_at"]); ?></p>
+        <p class="text-(--pure-blackbean) group-hover:text-(--darkened-sea) ">Oprettet <?php _timeago($user["user_created_at"]); ?></p>
         <?php if ($user["user_verified_at"] == 0) { ?>
-            <p class="text-(--light-blackbean) group-hover:text-(--pure-sea)">Ikke bekræftet</p>
+            <p class="text-(--light-blackbean) group-hover:text-(--pure-sea) small">E-mail ikke bekræftet</p>
         <?php } else { ?>
-            <p class="text-(--light-blackbean) group-hover:text-(--pure-sea)">Bekræftet <?php _timeago($user["user_verified_at"]); ?></p>
+            <p class="text-(--light-blackbean) group-hover:text-(--pure-sea) small">E-mail bekræftet <?php _timeago($user["user_verified_at"]); ?></p>
         <?php } ?>
     </div>
     <?php if ($is_deleted) { ?>
@@ -57,7 +56,11 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
     <?php } else { ?>
         <p class="small justify-self-end tag-active">Aktiv</p>
     <?php } ?>
-</button>
+    <button type="button" data-modal="user_modal_<?php _($user["user_pk"]); ?>" class="cta-warning cta-icon group/edit" aria-label="Ret bruger">
+        <img class="w-5 h-5 pointer-events-none group-hover/edit:hidden" src="/static/assets/icons/pencil-pure-eggshell.svg" alt="">
+        <img class="w-5 h-5 pointer-events-none hidden group-hover/edit:block" src="/static/assets/icons/pencil-darkened-blackbean.svg" alt="">
+    </button>
+</article>
 
 <dialog id="user_modal_<?php _($user["user_pk"]); ?>" class="modal">
     <div class="flex gap-3 items-center">
@@ -94,13 +97,28 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
         <?php } ?>
     </div>
 
+    <?php if (_is_admin() && !$is_deleted && $user["user_verified_at"] != 0 && $user["user_pk"] !== $_SESSION["user"]["user_pk"]) { ?>
+        <form class="flex gap-2 items-end" mix-post="/api/update-user-authority/<?php _($user["user_pk"]); ?>">
+            <div class="formgroup grow">
+                <label for="user_authority_<?php _($user["user_pk"]); ?>">Niveau</label>
+                <select required id="user_authority_<?php _($user["user_pk"]); ?>" name="user_authority">
+                    <option value="0" <?php if ((int) $user["user_authority"] === 0) echo "selected"; ?>>Ikke godkendt</option>
+                    <option value="1" <?php if ((int) $user["user_authority"] === 1) echo "selected"; ?>>Kunde</option>
+                    <option value="2" <?php if ((int) $user["user_authority"] === 2) echo "selected"; ?>>Medarbejder</option>
+                    <option value="3" <?php if ((int) $user["user_authority"] === 3) echo "selected"; ?>>Admin</option>
+                </select>
+            </div>
+            <button class="cta-primary">Gem niveau</button>
+        </form>
+    <?php } ?>
+
     <div class="flex gap-4 justify-end">
         <button type="button" data-close-modal class="cta-secondary">Luk</button>
         <?php if (_is_admin() && !$is_deleted) { ?>
             <!-- opens the confirm modal -->
             <button type="button" data-modal="delete_modal_<?php _($user["user_pk"]); ?>" class="cta-danger">Slet bruger</button>
         <?php } ?>
-        <?php if ($is_pending) { ?>
+        <?php if ($is_pending && $user["user_verified_at"] != 0) { ?>
             <button type="button" class="cta-primary" mix-post="/api/approve-user/<?php _($user["user_pk"]); ?>">Godkend bruger</button>
         <?php } ?>
     </div>

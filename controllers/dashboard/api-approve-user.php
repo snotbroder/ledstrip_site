@@ -8,9 +8,9 @@ require_once ROOT . "/config/mail.php";
 /** @var string $user_pk (from the route) */
 
 try {
-    // only approve users that are pending and not deleted
+    // only approve users that are pending, not deleted and have confirmed their e-mail
     $sql = "UPDATE users SET user_authority = 1
-            WHERE user_pk = :user_pk AND user_authority = 0 AND user_deleted_at = 0";
+            WHERE user_pk = :user_pk AND user_authority = 0 AND user_deleted_at = 0 AND user_verified_at != 0";
     $stmt = $_db->prepare($sql);
     $stmt->execute([":user_pk" => $user_pk]);
 } catch (PDOException $e) {
@@ -25,10 +25,10 @@ try {
     exit;
 }
 
-// if no rows changed the user doesn't exist or is already approved
+// if no rows changed the user doesn't exist, is already approved or hasn't confirmed their e-mail
 if ($stmt->rowCount() === 0) {
     http_response_code(404);
-    $message = "Brugeren findes ikke eller er allerede godkendt";
+    $message = "Brugeren findes ikke, er allerede godkendt eller har ikke bekræftet sin e-mail";
 ?>
     <browser mix-update="#toast">
         <?php require_once ROOT . "/views/components/__toast_error.php" ?>

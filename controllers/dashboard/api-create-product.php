@@ -82,11 +82,7 @@ try {
 <?php
     exit;
 }
+// go to the edit page of the new product
 http_response_code(200);
-$message = "Produktet blev oprettet";
 ?>
-<browser mix-update="#toast">
-    <?php require_once ROOT . "/views/components/__toast_success.php" ?>
-</browser>
-
-<browser mix-function="reset_product_form"></browser>
+<browser mix-redirect="/dashboard/katalog/rediger-produkt/<?php _($product_pk) ?>"></browser>

@@ -15,12 +15,19 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
     </div>
     <form id="form" class="form-dashboard" mix-post="/api/create-product">
         <div class="formparent sticky top-3 z-10">
-            <div class="flex justify-between">
+            <div class="flex flex-col gap-4 md:flex-row justify-between">
                 <div>
                     <p class="font-medium mb-0.5">Produktet oprettes med det samme</p>
                     <p class="small text-(--pure-blackbean)">Det bliver synligt i webshoppen, når du opretter produktet og status er sat til Aktiv</p>
                 </div>
-                <div class="flex gap-4">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="formgroup flex-row! gap-2! items-center">
+                        <label for="product_status">Status:</label>
+                        <select class="select-status" id="product_status" name="product_status">
+                            <option value="0">Inaktiv</option>
+                            <option value="1">Aktiv</option>
+                        </select>
+                    </div>
                     <a href="/dashboard/katalog" class="cta-secondary">Annuller</a>
                     <button class="cta-primary">Opret produkt</button>
                 </div>
@@ -61,7 +68,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
 
                 <div class="formparent">
                     <h5>Tekniske specifikationer</h5>
-                    <p>Udfyld kun felterne relevante for produktet.</p>
+                    <p><span class="font-medium text-(--pure-sea)">OBS!</span> Udfyld kun felterne relevante for produktet.</p>
                     <div class="grid grid-cols-3 gap-4">
 
                         <div class="formgroup">
@@ -109,25 +116,17 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                 </div>
                 <div class="formparent">
                     <h5>Pris og lager</h5>
-                    <p>Status angiver om produktet vises i webshoppen, og kan tilføjes til kurven.</p>
+                    <!-- <p>Status angiver om produktet vises i webshoppen, og kan tilføjes til kurven.</p> -->
                     <div class="grid grid-cols-2 gap-4">
                         <div class="formgroup">
                             <label for="product_price">Pris (kr)</label>
                             <input required id="product_price" name="product_price" type="text" inputmode="decimal" pattern="([0-9]{1,3}(\.[0-9]{3})+|[0-9]+)(,[0-9]{1,2})?|[0-9]+\.[0-9]{1,2}" title="Fx 199, 199,95 eller 10.000,65" placeholder="">
                         </div>
                         <div class="formgroup">
-                            <label for="product_status">Status</label>
-                            <select required class="select-status" id="product_status" name="product_status">
-                                <option value="1">Aktiv</option>
-                                <option value="0">Inaktiv</option>
-                            </select>
+                            <label for="product_storage_amount">Lagerantal</label>
+                            <input required id="product_storage_amount" name="product_storage_amount" type="number" min="0" placeholder="">
+                            <p class="xsmall text-(--pure-blackbean)">Angiv det samlede antal enheder</p>
                         </div>
-                    </div>
-
-                    <div class="formgroup">
-                        <label for="product_storage_amount">Lagerantal</label>
-                        <input required id="product_storage_amount" name="product_storage_amount" type="number" min="0" placeholder="">
-                        <p class="xsmall text-(--pure-blackbean)">Angiv det samlede antal enheder</p>
                     </div>
                 </div>
             </div>
@@ -163,22 +162,4 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
         const response = await fetch("/api/next-sku?type=" + encodeURIComponent(e.target.value));
         sku_input.value = response.ok ? await response.text() : "";
     });
-
-    // Called by the API after a product is created: <browser mix-function="reset_product_form">
-    function reset_product_form() {
-        const form = document.querySelector("#form");
-        // Empties all inputs, the file input and the textarea, and sets the
-        // selects back to their default option ("Vælg type" and "Aktiv")
-        form.reset();
-        // The SKU preview is filled by JS, so clear it by hand
-        document.querySelector("#product_sku").value = "";
-        // Back to the top, ready for the next product
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-        document.querySelector("#product_name").focus({
-            preventScroll: true
-        });
-    }
 </script>

@@ -27,7 +27,10 @@ $can_revert = time() - $order["order_updated_at"] < order_revert_seconds;
     <p class="small">Behandlet <?php _timeago($order["order_updated_at"]) ?></p>
 
     <!-- opens this order's modal. Each modal gets the order_pk in its id, so the button opens the right one -->
-    <button type="button" class="cta-secondary w-fit" onclick="document.querySelector('#order-modal-<?php _($order["order_pk"]) ?>').showModal()">Se ordre &rarr;</button>
+    <button type="button" class="cta-secondary w-fit flex items-center gap-1" onclick="document.querySelector('#order-modal-<?php _($order["order_pk"]) ?>').showModal()">
+        Se ordre
+        <img class="w-4 h-4" src="/static/assets/icons/caret-right-darkened-blackbean.svg" alt="">
+    </button>
 
     <?php require ROOT . "/views/dashboard/dashboard_components/__order-processed-modal.php"; ?>
 </article>

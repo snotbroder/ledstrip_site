@@ -45,12 +45,19 @@ $created_at = $product["product_created_at"];
     </div>
     <form id="form" class="form-dashboard" mix-post="/api/update-product/<?php _($product["product_pk"]); ?>">
         <div class="formparent sticky top-3 z-10">
-            <div class="flex justify-between">
+            <div class="flex flex-col gap-4 md:flex-row justify-between">
                 <div>
                     <p class="font-medium mb-0.5">Ændringerne gemmes med det samme</p>
                     <p class="small text-(--pure-blackbean)">Ændringerne bliver synlige i webshoppen, når du gemmer og status er sat til Aktiv</p>
                 </div>
-                <div class="flex gap-4">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="formgroup flex-row! gap-2! items-center">
+                        <label for="product_status">Status:</label>
+                        <select class="select-status" id="product_status" name="product_status">
+                            <option value="0" <?php if ((int) $product["product_status"] === 0) echo "selected"; ?>>Inaktiv</option>
+                            <option value="1" <?php if ((int) $product["product_status"] === 1) echo "selected"; ?>>Aktiv</option>
+                        </select>
+                    </div>
                     <a href="/dashboard/katalog" class="cta-secondary">Annuller</a>
                     <button type="button" id="delete-product" class="cta-danger">Slet produkt</button>
                     <button class="cta-primary">Gem ændringer</button>
@@ -93,7 +100,7 @@ $created_at = $product["product_created_at"];
 
                 <div class="formparent">
                     <h5>Tekniske specifikationer</h5>
-                    <p>Udfyld kun felterne relevante for produktet.</p>
+                    <p><span class="font-medium text-(--pure-sea)">OBS!</span> Udfyld kun felterne relevante for produktet.</p>
                     <div class="grid grid-cols-3 gap-4">
 
                         <div class="formgroup">
@@ -141,7 +148,7 @@ $created_at = $product["product_created_at"];
                 </div>
                 <div class="formparent">
                     <h5>Pris og lager</h5>
-                    <p>Status angiver om produktet vises i webshoppen, og kan tilføjes til kurven.</p>
+                    <!-- <p>Status angiver om produktet vises i webshoppen, og kan tilføjes til kurven.</p> -->
                     <div class="grid grid-cols-2 gap-4">
                         <div class="formgroup">
                             <label for="product_price">Pris (kr)</label>
@@ -149,18 +156,10 @@ $created_at = $product["product_created_at"];
                             <input required id="product_price" name="product_price" type="text" inputmode="decimal" pattern="([0-9]{1,3}(\.[0-9]{3})+|[0-9]+)(,[0-9]{1,2})?|[0-9]+\.[0-9]{1,2}" title="Fx 199, 199,95 eller 10.000,65" placeholder="placeholder" value="<?php _(_format_number($product["product_price"])); ?>">
                         </div>
                         <div class="formgroup">
-                            <label for="product_status">Status</label>
-                            <select required class="select-status" id="product_status" name="product_status">
-                                <option value="1" <?php if ((int) $product["product_status"] === 1) echo "selected"; ?>>Aktiv</option>
-                                <option value="0" <?php if ((int) $product["product_status"] === 0) echo "selected"; ?>>Inaktiv</option>
-                            </select>
+                            <label for="product_storage_amount">Lagerantal</label>
+                            <input required id="product_storage_amount" name="product_storage_amount" type="number" min="0" placeholder="placeholder" value="<?php _($product["product_storage_amount"]); ?>">
+                            <p class="xsmall text-(--pure-blackbean)">Angiv det samlede antal enheder</p>
                         </div>
-                    </div>
-
-                    <div class="formgroup">
-                        <label for="product_storage_amount">Lagerantal</label>
-                        <input required id="product_storage_amount" name="product_storage_amount" type="number" min="0" placeholder="placeholder" value="<?php _($product["product_storage_amount"]); ?>">
-                        <p class="xsmall text-(--pure-blackbean)">Angiv det samlede antal enheder</p>
                     </div>
                 </div>
             </div>
