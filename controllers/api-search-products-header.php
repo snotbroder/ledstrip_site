@@ -10,7 +10,7 @@ try {
 } catch (Exception $e) {
     http_response_code(400);
 ?>
-    <browser mix-update="#header-search-results">
+    <browser mix-update=".header-search-results">
         <p class="small p-3 text-(--system-failure)"><?php _($e->getMessage()) ?></p>
     </browser>
 <?php
@@ -20,7 +20,7 @@ try {
 // Empty field: close the dropdown
 if ($search_text === "") {
 ?>
-    <browser mix-update="#header-search-results"></browser>
+    <browser mix-update=".header-search-results"></browser>
 <?php
     exit;
 }
@@ -33,7 +33,7 @@ $products = $search->getProducts();
 
 http_response_code(200);
 ?>
-<browser mix-update="#header-search-results">
+<browser mix-update=".header-search-results">
     <?php if (count($products) === 0): ?>
         <p class="small p-3">Ingen produkter fundet</p>
     <?php endif; ?>

@@ -29,7 +29,7 @@ try {
 http_response_code(200);
 $message = "Din kurv er tømt";
 ?>
-<browser mix-update="#header-cart-count">
+<browser mix-update=".header-cart-count">
     <?php require ROOT . "/views/components/__cart-count.php" ?>
 </browser>
 
