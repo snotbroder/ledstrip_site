@@ -58,7 +58,9 @@ $specs = array_filter($specs);
 require_once ROOT . "/views/components/_header.php";
 ?>
 <?php require_once ROOT . "/views/components/__breadcrumb.php" ?>
-<div id="toast" class="absolute right-10 z-10 -mt-2"></div>
+<div class="relative">
+    <div id="toast" class="absolute right-0 bottom-0 z-10 max-md:fixed max-md:top-0 max-md:bottom-auto max-md:right-4"></div>
+</div>
 <section class="fade-up grid grid-cols-1 gap-6 md:grid-cols-2">
     <section>
         <div class="grid grid-cols-2 grid-rows-3 gap-4 border border-(--darkened-eggshell) rounded-md">
