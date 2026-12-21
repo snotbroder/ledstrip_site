@@ -28,7 +28,7 @@ require ROOT . "/views/components/__cart-progress.php";
 
         <p>Du modtager en faktura, når ordren er klar.</p>
 
-        <a href="/" class="cta-primary w-fit mt-4">Tilbage til forsiden</a>
+        <a href="/" class="cta-primary w-fit mt-4">Tilbage til kataloget</a>
     </section>
 
     <section>
