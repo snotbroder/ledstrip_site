@@ -23,7 +23,7 @@
     <div id="toast"></div>
     <div class="max-w-lg m-auto pb-38 pt-16">
         <h5 class="font-sora text-(--darkened-blackbean) mb-2">Tak for din ansøgning</h5>
-        <p>Vi behandler hurtigt din ansøgning om at blive bruger. I mellemtiden kan du se vores produkter i vores <a class="hyperlink" href="/katalog">katalog</a></p>
+        <p>Vi behandler hurtigt din ansøgning om at blive bruger. I mellemtiden kan du se vores produkter i vores <a class="hyperlink" href="/">katalog</a></p>
 
     </div>
 </section>
