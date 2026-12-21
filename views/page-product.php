@@ -21,6 +21,7 @@ if (!$product || $product["product_status"] == 0) {
 }
 
 $title = $product["product_name"];
+$active = "index";
 
 // Format the numbers once (16.00 -> 16, 6.70 -> 6,70). Returns "" when the product doesn't have the value
 $length  = _format_number($product["product_length"] ?? null);

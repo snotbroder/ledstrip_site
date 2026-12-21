@@ -4,10 +4,10 @@
         <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
             <p class="font-bungee text-(--light-eggshell)! text-4xl!">Ledstrip</p>
             <ul class="flex gap-8 flex-wrap">
-                <li><a href="/" class="text-(--light-eggshell) font-sora font-normal text-sm">Led-strips</a></li>
-                <li><a href="/" class="text-(--light-eggshell) font-sora font-normal text-sm">Controllere</a></li>
-                <li><a href="/" class="text-(--light-eggshell) font-sora font-normal text-sm">Beslag og montage</a></li>
-                <li><a href="/" class="text-(--light-eggshell) font-sora font-normal text-sm">Kontakt os</a></li>
+                <li><a href="/?type=ledstrip" class="text-(--light-eggshell) font-sora font-normal text-sm">Led-strips</a></li>
+                <li><a href="/?type=controller" class="text-(--light-eggshell) font-sora font-normal text-sm">Controllere</a></li>
+                <li><a href="/?type=beslag-og-montering" class="text-(--light-eggshell) font-sora font-normal text-sm">Beslag og montering</a></li>
+                <li><a href="/kontakt-os" class="text-(--light-eggshell) font-sora font-normal text-sm">Kontakt os</a></li>
             </ul>
         </div>
     </section>

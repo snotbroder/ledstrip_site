@@ -47,13 +47,13 @@
     </div>
 
     <nav class="py-2">
-        <ul class="flex gap-9 items-center">
-            <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Katalog</a></li>
+        <ul class="flex gap-6 items-center">
+            <li><a class="nav-link font-sora text-darkened-blackbean font-medium <?= ($active ?? '') === 'index' ? 'active' : '' ?>" href="/">Katalog</a></li>
             <li class="text-(--light-blackbean)">|</li>
-            <li class="font-sora text-darkened-blackbean font-medium"><a href="/kontakt-os">Kontakt os</a></li>
+            <li><a class="nav-link font-sora text-darkened-blackbean font-medium <?= ($active ?? '') === 'kontakt' ? 'active' : '' ?>" href="/kontakt-os">Kontakt os</a></li>
             <?php if (isset($_SESSION["user"])) : ?>
                 <li class="text-(--light-blackbean)">|</li>
-                <li class="font-sora text-darkened-blackbean font-medium"><a href="/konto">Min konto</a></li>
+                <li><a class="nav-link font-sora text-darkened-blackbean font-medium <?= ($active ?? '') === 'konto' ? 'active' : '' ?>" href="/konto">Min konto</a></li>
             <?php endif; ?>
         </ul>
     </nav>

@@ -19,11 +19,11 @@
     <div id="mobile-menu" class="hidden">
         <div class="flex flex-col gap-6 pt-6 pb-4">
             <nav>
-                <ul class="flex flex-col gap-6">
-                    <li class="font-sora text-darkened-blackbean font-medium"><a href="/">Katalog</a></li>
-                    <li class="font-sora text-darkened-blackbean font-medium"><a href="/kontakt-os">Kontakt os</a></li>
+                <ul class="flex flex-col gap-4">
+                    <li><a class="nav-link font-sora text-darkened-blackbean font-medium <?= ($active ?? '') === 'index' ? 'active' : '' ?>" href="/">Katalog</a></li>
+                    <li><a class="nav-link font-sora text-darkened-blackbean font-medium <?= ($active ?? '') === 'kontakt' ? 'active' : '' ?>" href="/kontakt-os">Kontakt os</a></li>
                     <?php if (isset($_SESSION["user"])) : ?>
-                        <li class="font-sora text-darkened-blackbean font-medium"><a href="/konto">Min konto</a></li>
+                        <li><a class="nav-link font-sora text-darkened-blackbean font-medium <?= ($active ?? '') === 'konto' ? 'active' : '' ?>" href="/konto">Min konto</a></li>
                     <?php endif; ?>
                 </ul>
             </nav>
