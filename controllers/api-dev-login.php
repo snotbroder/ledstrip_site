@@ -48,6 +48,7 @@ $_SESSION["user"] = [
     "company_fk"       => $user["company_fk"],
     "user_authority"   => (int) $user["user_authority"],
     "user_first_name"  => _first_name($user["user_name"]),
+    "user_full_name"  => $user["user_name"],
     "company_name"     => $user["company_name"],
 ];
 
