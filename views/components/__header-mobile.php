@@ -16,7 +16,7 @@
         <div class="header-search-results absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
     </form>
 
-    <div id="mobile-menu" class="hidden">
+    <div id="mobile-menu" class="hidden overflow-hidden">
         <div class="flex flex-col gap-6 pt-6 pb-4">
             <nav>
                 <ul class="flex flex-col gap-4">
@@ -64,8 +64,10 @@
     function toggle_mobile_menu() {
         const menu = document.querySelector("#mobile-menu");
         const button = document.querySelector("#mobile-menu-button");
-        const is_hidden = menu.classList.toggle("hidden");
-        button.setAttribute("aria-expanded", !is_hidden);
-        button.setAttribute("aria-label", is_hidden ? "Åbn menu" : "Luk menu");
+        const is_open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", !is_open);
+        button.setAttribute("aria-label", is_open ? "Åbn menu" : "Luk menu");
+
+        slide_toggle(menu, !is_open);
     }
 </script>

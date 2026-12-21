@@ -59,10 +59,31 @@ $type_options = [
         const query = params.toString();
         history.replaceState(null, "", query ? "?" + query : location.pathname);
     });
+
+    // Open and close the filters on mobile
+    function toggle_filters() {
+        const filters = document.querySelector("#filter-list");
+        const button = document.querySelector("#filter-button");
+        const is_open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", !is_open);
+        button.textContent = is_open ? "Vis filtre" : "Skjul filtre";
+        slide_toggle(filters, !is_open);
+    }
 </script>
 <section class="grid gap-4 grid-cols-1 lg:grid-cols-4">
-    <section id="product-filters" class="self-start border border-b-[1.5px] border-(--darkened-eggshell) rounded-md">
-        <?php require ROOT . "/views/components/_product_filters.php" ?>
+    <section id="product-filters" class="self-start overflow-hidden border border-b-[1.5px] border-(--darkened-eggshell) rounded-md">
+        <div class="bg-(--darkened-blackbean) p-6">
+            <div class="flex justify-between items-center gap-4">
+                <h5 class="font-bungee text-(--pure-eggshell)">Filter</h5>
+                <button id="filter-button" type="button" class="cta-secondary lg:hidden" aria-expanded="false" aria-controls="filter-list" onclick="toggle_filters()">Vis filtre</button>
+            </div>
+            <div id="filter-status">
+                <?php require ROOT . "/views/components/__filter-status.php" ?>
+            </div>
+        </div>
+        <div id="filter-list" class="hidden lg:block overflow-hidden">
+            <?php require ROOT . "/views/components/_product_filters.php" ?>
+        </div>
     </section>
 
     <section class="lg:col-start-2 lg:col-end-5 flex flex-col gap-4">

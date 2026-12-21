@@ -4,26 +4,7 @@
 // The checkboxes are outside the form, so they use form="product-search"
 
 $filter_options = $search->getFilterOptions();
-$selected_count = $search->countSelectedFilters();
 ?>
-<div class="bg-(--darkened-blackbean) p-6 rounded-t-md">
-    <h5 class="font-bungee text-(--pure-eggshell)">Filter</h5>
-    <div class="flex justify-between items-center gap-4 mt-1">
-        <p class="small text-(--pure-eggshell)">
-            <?php if ($selected_count === 0): ?>
-                Ingen filtre valgt
-            <?php else: ?>
-                <?php _($selected_count) ?> <?php _($selected_count === 1 ? "filter" : "filtre") ?> valgt
-            <?php endif; ?>
-        </p>
-        <?php if ($selected_count > 0): ?>
-            <button type="button" onclick="document.querySelectorAll('#product-filters input:checked').forEach(input => input.checked = false); document.querySelector('#product-search').requestSubmit()">
-                <p class="small underline text-(--pure-eggshell) cursor-pointer font-sora"">Nulstil</p>
-            </button>
-        <?php endif; ?>
-    </div>
-</div>
-
 <div class=" flex flex-col gap-6 p-6">
                     <?php if (count(array_filter($filter_options)) === 0): ?>
                 <p class="small">Der er ingen filtre for denne produkttype</p>
