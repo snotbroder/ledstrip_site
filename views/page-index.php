@@ -31,8 +31,9 @@ $type_options = [
 
 
 <section class="full-bleed py-8 -mt-8">
+    <!-- Empty line, same height as the breadcrumb -->
+    <p class="small mb-4" aria-hidden="true">&nbsp;</p>
     <h1 class="font-bungee text-(--light-eggshell)">Vores katalog</h1>
-    <p class="text-(--light-eggshell) mt-4">Find produkter efter spænding, IP-klasse, lysfarve og længde. Se også specifikationer om vores controllere.</p>
 </section>
 <!-- Got a little help from Claude -->
 <form id="product-search" mix-post="/api/search-products" mix-delay="300" class="flex flex-wrap gap-4 lg:gap-6 my-8 lg:my-6">
@@ -85,7 +86,7 @@ $type_options = [
                 <p class="small font-semibold">Effekt</p>
                 <p class="small font-semibold">Detaljer</p>
             </div>
-            <div id="product-list">
+            <div id="product-list" class="overflow-hidden">
                 <?php require ROOT . "/views/components/_product_list.php" ?>
             </div>
         </section>
