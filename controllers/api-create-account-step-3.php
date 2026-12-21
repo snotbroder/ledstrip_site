@@ -118,6 +118,8 @@ try {
     <?php require_once ROOT . "/views/components/_create-account-step-4.php" ?>
 </browser>
 
+<browser mix-function="slide_in">#create-account</browser>
+
 <browser mix-update="#toast">
     <?php require_once ROOT . "/views/components/__toast_success.php" ?>
 </browser>

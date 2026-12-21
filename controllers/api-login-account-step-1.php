@@ -103,3 +103,5 @@ http_response_code(200);
 <browser mix-update="#login-account">
     <?php require_once ROOT . "/views/components/_login-account-step-2.php" ?>
 </browser>
+
+<browser mix-function="slide_in">#login-account</browser>

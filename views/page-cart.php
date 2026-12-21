@@ -16,8 +16,10 @@ require_once ROOT . "/views/components/_header.php";
 
 <div id="toast"></div>
 
-<div id="cart">
-    <?php require_once ROOT . "/views/components/_cart-step-1.php"; ?>
+<div class="overflow-hidden">
+    <div id="cart" class="fade-up">
+        <?php require_once ROOT . "/views/components/_cart-step-1.php"; ?>
+    </div>
 </div>
 <!-- <button type="button" class="cta-danger" mix-delete="/api/cart-delete">Tøm kurv</button> -->
 <?php require_once ROOT . "/views/components/__faq.php" ?>

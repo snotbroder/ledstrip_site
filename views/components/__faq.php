@@ -10,7 +10,7 @@ $faq = [
 ];
 ?>
 
-<section class="flex flex-col gap-2">
+<section class="fade-up flex flex-col gap-2">
     <h4 class="font-sora text-(--darkened-blackbean) mb-2">Ofte stillede spørgsmål</h4>
 
     <?php foreach ($faq as $question => $answer): ?>

@@ -33,3 +33,5 @@ http_response_code(200);
 <browser mix-update="#cart">
     <?php require ROOT . "/views/components/_cart-step-2.php" ?>
 </browser>
+
+<browser mix-function="slide_in">#cart</browser>

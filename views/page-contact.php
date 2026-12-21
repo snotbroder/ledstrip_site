@@ -10,7 +10,7 @@ require_once ROOT . "/views/components/_header.php";
     <h1 class="font-bungee text-(--light-eggshell)">Kontakt os</h1>
 </section>
 
-<div class="grid gap-6 my-6 lg:grid-cols-3 lg:items-start">
+<div class="fade-up grid gap-6 my-6 lg:grid-cols-3 lg:items-start">
     <!-- This is just for mockup purposes, nothing actually happens -->
     <form class="form-ledstrip lg:col-span-2" onsubmit="return false">
         <div class="formparent">

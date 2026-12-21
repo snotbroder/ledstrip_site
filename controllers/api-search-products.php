@@ -33,3 +33,5 @@ http_response_code(200);
 <browser mix-update="#product-list">
     <?php require ROOT . "/views/components/_product_list.php" ?>
 </browser>
+
+<browser mix-function="animate_products"></browser>

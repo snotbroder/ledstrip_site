@@ -22,6 +22,18 @@ function animate_products() {
   slide_in("#product-list > *");
 }
 
+// Got help from Claude
+// Pop the cart number when a product is added
+function animate_cart_count() {
+  if (!show_animations) return;
+
+  gsap.from(".header-cart-count > span", {
+    scale: 1.8,
+    duration: 0.5,
+    ease: "back.out(3)",
+  });
+}
+
 // Animate when the catalogue is loaded
 if (document.querySelector("#product-list")) {
   animate_products();
@@ -34,5 +46,6 @@ if (show_animations && document.querySelector(".fade-up")) {
     opacity: 0,
     duration: 0.3,
     ease: "power2.out",
+    clearProps: "transform",
   });
 }

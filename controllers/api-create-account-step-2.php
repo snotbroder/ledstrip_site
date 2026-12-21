@@ -126,3 +126,5 @@ http_response_code(200);
 <browser mix-update="#create-account">
     <?php require_once ROOT . "/views/components/_create-account-step-3.php" ?>
 </browser>
+
+<browser mix-function="slide_in">#create-account</browser>

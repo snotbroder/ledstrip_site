@@ -81,6 +81,8 @@ $message = "$quantity stk. " . $product["product_name"] . " er lagt i kurven";
     <?php require ROOT . "/views/components/__cart-count.php" ?>
 </browser>
 
+<browser mix-function="animate_cart_count"></browser>
+
 <!-- Resets the quantity to 1 and shows "Se kurv" -->
 <browser mix-update="#product-cart-controls">
     <?php require ROOT . "/views/components/_product-cart-controls.php" ?>

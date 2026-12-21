@@ -148,6 +148,8 @@ http_response_code(200);
     <?php require ROOT . "/views/components/_cart-step-3.php" ?>
 </browser>
 
+<browser mix-function="slide_in">#cart</browser>
+
 <browser mix-update=".header-cart-count">
     <?php require ROOT . "/views/components/__cart-count.php" ?>
 </browser>

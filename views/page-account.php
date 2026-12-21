@@ -61,7 +61,7 @@ $user_authority = "";
     require_once ROOT . "/views/components/__breadcrumb.php" ?>
     <h1 class="font-bungee text-(--light-eggshell)">Min konto</h1>
 </section>
-<div class="grid gap-6 my-6 lg:grid-cols-3 lg:items-start">
+<div class="fade-up grid gap-6 my-6 lg:grid-cols-3 lg:items-start">
     <section class="bg-(--light-eggshell) rounded-md border border-(--darkened-eggshell)">
         <div class="flex gap-6 bg-(--darkened-blackbean) rounded-t-sm px-8 py-6 lg:gap-4 lg:px-6">
             <img class="w-16 h-16 my-auto shrink-0" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="User avatar">
