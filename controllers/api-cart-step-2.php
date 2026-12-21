@@ -1,6 +1,7 @@
 <?php
 require_once ROOT . "/config/db.php";
 require_once ROOT . "/config/_.php";
+require_once ROOT . "/config/mail.php";
 
 // Places the order (step 2 -> step 3): saves it in orders and orders_products, and lowers the stock
 
@@ -123,6 +124,19 @@ try {
     </browser>
 <?php
     exit;
+}
+
+// Send a confirmation email to the user
+try {
+    $order_number = strtoupper(substr($order_pk, 0, 6));
+    $first_name = $_SESSION["user"]["user_first_name"];
+
+    ob_start();
+    require ROOT . "/views/emails/email-order-received.php";
+    $html_body = ob_get_clean();
+    _send_mail($_SESSION["user"]["user_email"], "Vi har modtaget din ordre #$order_number", $html_body);
+} catch (Exception $e) {
+    error_log("api-cart-step-2 (mail): " . $e->getMessage());
 }
 
 // The order is saved, so the cart is emptied

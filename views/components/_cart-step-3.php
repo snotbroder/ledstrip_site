@@ -18,7 +18,7 @@ require ROOT . "/views/components/__cart-progress.php";
     <section class="flex flex-col gap-4">
         <h2 class="font-sora text-(--darkened-blackbean)">Tak for din ordre!</h2>
         <p>Vi har modtaget din ordre og går i gang med at gøre den klar.</p>
-        <p>Ordrenummer: <span class="font-semibold"><?php _($order_number) ?></span></p>
+        <p>Ordrenummer: <span class="font-semibold">#<?php _($order_number) ?></span></p>
 
         <?php if ($delivery_method === "gls"): ?>
             <p>Din ordre bliver sendt med GLS til din virksomheds adresse.</p>
