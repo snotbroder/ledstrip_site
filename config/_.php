@@ -369,6 +369,17 @@ function _is_admin()
 }
 
 // ############################## Got help from Claude
+// Get the paths of all avatars in the avatars folder
+function _get_avatars()
+{
+    $avatars = [];
+    foreach (glob(ROOT . "/static/assets/images/avatars/*.png") as $file) {
+        $avatars[] = "/static/assets/images/avatars/" . basename($file);
+    }
+    return $avatars;
+}
+
+// ############################## Got help from Claude
 // Danish number format: 16.00 -> 16, 10.5 -> 10,50, 10000.65 -> 10.000,65
 // Returns "" for null
 function _format_number($value)
