@@ -10,7 +10,6 @@ require_once ROOT . "/views/components/_header.php";
 ?>
 <section class="full-bleed py-8 -mt-8">
     <h1 class="font-bungee text-(--light-eggshell)">Kurv</h1>
-    <!-- <p class="text-(--light-eggshell) mt-4"></p> -->
 </section>
 
 <div id="toast"></div>

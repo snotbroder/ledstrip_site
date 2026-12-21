@@ -34,7 +34,7 @@ $type_options = [
     <h1 class="font-bungee text-(--light-eggshell)">Vores katalog</h1>
     <p class="text-(--light-eggshell) mt-4">Find produkter efter spænding, IP-klasse, lysfarve og længde. Se også specifikationer om vores controllere.</p>
 </section>
-
+<!-- Got a little help from Claude -->
 <form id="product-search" mix-post="/api/search-products" mix-delay="300" class="flex flex-wrap gap-4 lg:gap-6 my-8 lg:my-6">
     <?php foreach ($type_options as $value => $label): ?>
         <div class="type-button">
@@ -69,7 +69,7 @@ $type_options = [
             <h2 class="font-bungee text-(--darkened-blackbean)">Alle produkter</h2>
             <p id="product-count" class=" text-(--pure-blackbean)"><?php _(count($products)) ?> produkter</p>
         </div>
-        <div class="my-4">
+        <div>
             <label class="hidden" for="search">Search</label>
             <input form="product-search" class="search-input" oninput="this.form.requestSubmit()" id="search" name="search" type="text" maxlength="<?php _(search_max) ?>" value="<?php _($search->getSearchText()) ?>" placeholder="Søg på produktnavn, varenummer eller specifikation">
             <p id="search-error" class="small text-(--system-failure) mt-1"><?php _($search_error) ?></p>
