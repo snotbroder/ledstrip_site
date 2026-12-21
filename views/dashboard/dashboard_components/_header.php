@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $title ?? '' ?> | Ledstrip</title>
+    <link rel="preload" href="/static/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/assets/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/static/css/output.css" rel="stylesheet">
     <link href="/static/css/styles.css" rel="stylesheet">
     <link rel="shortcut icon" href="/static/assets/favicon.png" type="image/x-icon" />
