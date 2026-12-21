@@ -1,4 +1,5 @@
 <?php
+$title = "Log ind";
 require_once ROOT . "/views/components/_header.php";
 
 ?>

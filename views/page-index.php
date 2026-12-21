@@ -1,5 +1,5 @@
 <?php
-$title = "Hjem";
+$title = "Katalog";
 $active = "index";
 require_once ROOT . "/views/components/_header.php";
 require_once ROOT . "/config/db.php";

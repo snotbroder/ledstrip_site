@@ -1,4 +1,5 @@
 <?php
+$title = "Opret bruger";
 require_once ROOT . "/views/components/_header.php";
 
 
