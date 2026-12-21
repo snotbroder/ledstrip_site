@@ -4,7 +4,7 @@
             <img class="w-60 lg:w-90" src="/static/assets/ledstrip-logo.svg" alt="Ledstrip Logo">
         </a>
 
-        <div class="flex gap-6 items-center">
+        <div class="flex gap-4 items-center">
             <form mix-post="/api/search-products-header" mix-delay="300" class="relative my-1">
                 <input class="h-10 w-full" oninput="this.form.requestSubmit()" name="search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" placeholder="Søg..." aria-label="Søg">
                 <!-- Filled by the API, search results -->
