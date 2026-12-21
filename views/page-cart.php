@@ -9,6 +9,8 @@ $title = "Kurv";
 require_once ROOT . "/views/components/_header.php";
 ?>
 <section class="full-bleed py-8 -mt-8">
+    <?php $breadcrumb_light = true;
+    require_once ROOT . "/views/components/__breadcrumb.php" ?>
     <h1 class="font-bungee text-(--light-eggshell)">Kurv</h1>
 </section>
 

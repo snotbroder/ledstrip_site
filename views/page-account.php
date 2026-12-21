@@ -48,7 +48,7 @@ foreach ($orders as $i => $order) {
     $orders[$i]["order_products"] = $stmt->fetchAll();
 }
 
-$title = "Konto";
+$title = "Min konto";
 $active = "konto";
 require_once ROOT . "/views/components/_header.php";
 
@@ -57,6 +57,8 @@ $user_authority = "";
 ?>
 
 <section class="full-bleed py-8 -mt-8">
+    <?php $breadcrumb_light = true;
+    require_once ROOT . "/views/components/__breadcrumb.php" ?>
     <h1 class="font-bungee text-(--light-eggshell)">Min konto</h1>
 </section>
 <div class="grid gap-6 my-6 lg:grid-cols-3 lg:items-start">

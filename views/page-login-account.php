@@ -4,7 +4,7 @@ require_once ROOT . "/views/components/_header.php";
 
 ?>
 
-<p class="mb-8 text-(--light-blackbean) small">Breadcrumb / <span class="text-(--darkened-sea)">Log ind</span></p>
+<?php require_once ROOT . "/views/components/__breadcrumb.php" ?>
 <section class="bg-(--light-eggshell) rounded-md border border-(--darkened-eggshell)">
     <div class="bg-(--darkened-sea) rounded-t-sm px-8 py-6">
         <p class="text-(--light-eggshell)">Log ind for at se priser og ordrer</p>
