@@ -23,7 +23,7 @@
     <?php require ROOT . "/views/dashboard/dashboard_components/__order-products-table.php"; ?>
 
     <div class="flex justify-end">
-        <!-- mix-await shows "Behandler..." and disables the button while the email is being sent -->
-        <button type="button" class="cta-primary w-fit" mix-post="/api/approve-order/<?php _($order["order_pk"]) ?>" mix-await="Behandler..." mix-done="Markér som behandlet">Markér som behandlet</button>
+        <!-- mix-await shows a loading gif and disables the button while the email is being sent -->
+        <button type="button" class="cta-primary w-fit" mix-post="/api/approve-order/<?php _($order["order_pk"]) ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Markér som behandlet">Markér som behandlet</button>
     </div>
 </dialog>

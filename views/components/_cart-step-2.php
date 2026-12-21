@@ -47,6 +47,6 @@ require ROOT . "/views/components/__cart-progress.php";
 
     <section>
         <?php require ROOT . "/views/components/__cart-summary.php"; ?>
-        <button type="button" mix-post="/api/cart-step-2" class="cta-primary w-full mt-8">Bekræft ordre</button>
+        <button type="button" mix-post="/api/cart-step-2" class="cta-primary w-full mt-8" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Bekræft ordre">Bekræft ordre</button>
     </section>
 </section>

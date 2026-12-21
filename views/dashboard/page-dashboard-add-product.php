@@ -29,7 +29,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                         </select>
                     </div>
                     <a href="/dashboard/katalog" class="cta-secondary">Annuller</a>
-                    <button class="cta-primary">Opret produkt</button>
+                    <button class="cta-primary" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Opret produkt">Opret produkt</button>
                 </div>
             </div>
 

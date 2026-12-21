@@ -108,7 +108,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
                     <option value="3" <?php if ((int) $user["user_authority"] === 3) echo "selected"; ?>>Admin</option>
                 </select>
             </div>
-            <button class="cta-primary">Gem niveau</button>
+            <button class="cta-primary" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Gem niveau">Gem niveau</button>
         </form>
     <?php } ?>
 
@@ -119,10 +119,10 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
             <button type="button" data-modal="delete_modal_<?php _($user["user_pk"]); ?>" class="cta-danger">Slet bruger</button>
         <?php } ?>
         <?php if (_is_admin() && $is_deleted) { ?>
-            <button type="button" class="cta-primary" mix-post="/api/reinstate-user/<?php _($user["user_pk"]); ?>">Genaktiver bruger</button>
+            <button type="button" class="cta-primary" mix-post="/api/reinstate-user/<?php _($user["user_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Genaktiver bruger">Genaktiver bruger</button>
         <?php } ?>
         <?php if ($is_pending && $user["user_verified_at"] != 0) { ?>
-            <button type="button" class="cta-primary" mix-post="/api/approve-user/<?php _($user["user_pk"]); ?>">Godkend bruger</button>
+            <button type="button" class="cta-primary" mix-post="/api/approve-user/<?php _($user["user_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Godkend bruger">Godkend bruger</button>
         <?php } ?>
     </div>
 </dialog>
@@ -133,7 +133,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
         <p>Er du sikker på, at du vil slette <?php _($user["user_name"]); ?>? Brugeren kan ikke længere logge ind og får besked på e-mail.</p>
         <div class="flex gap-4 justify-end">
             <button type="button" data-close-modal class="cta-secondary">Annuller</button>
-            <button type="button" class="cta-danger" mix-delete="/api/delete-user/<?php _($user["user_pk"]); ?>">Ja, slet bruger</button>
+            <button type="button" class="cta-danger" mix-delete="/api/delete-user/<?php _($user["user_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Ja, slet bruger">Ja, slet bruger</button>
         </div>
     </dialog>
 <?php } ?>

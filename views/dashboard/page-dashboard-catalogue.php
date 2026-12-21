@@ -40,7 +40,7 @@ foreach ($products as $product) {
                     </div>
                     <div class="flex gap-4">
                         <button type="button" class="cta-secondary" onclick="cancel_storage_changes()">Annuller</button>
-                        <button class="cta-primary">Gem ændringer</button>
+                        <button class="cta-primary" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Gem ændringer">Gem ændringer</button>
                     </div>
                 </div>
             </div>

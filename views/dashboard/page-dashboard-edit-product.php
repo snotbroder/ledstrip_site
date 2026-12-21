@@ -60,7 +60,7 @@ $created_at = $product["product_created_at"];
                     </div>
                     <a href="/dashboard/katalog" class="cta-secondary">Annuller</a>
                     <button type="button" id="delete-product" class="cta-danger">Slet produkt</button>
-                    <button class="cta-primary">Gem ændringer</button>
+                    <button class="cta-primary" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Gem ændringer">Gem ændringer</button>
                 </div>
             </div>
         </div>
@@ -196,7 +196,7 @@ $created_at = $product["product_created_at"];
         <div class="flex gap-4 justify-end">
             <button type="button" id="delete-modal-cancel" class="cta-secondary">Annuller</button>
             <!-- mix-delete sends the DELETE request -->
-            <button type="button" id="delete-modal-confirm" class="cta-danger" mix-delete="/api/delete-product/<?php _($product["product_pk"]); ?>">Ja, slet produkt</button>
+            <button type="button" id="delete-modal-confirm" class="cta-danger" mix-delete="/api/delete-product/<?php _($product["product_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Ja, slet produkt">Ja, slet produkt</button>
         </div>
     </dialog>
 </section>

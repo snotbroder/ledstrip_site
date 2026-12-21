@@ -20,7 +20,7 @@ $can_add = $available_amount > 0 && $cart_quantity < cart_max_quantity;
             <input type="number" name="cart_quantity" id="cart_quantity" value="1" min="1" max="<?php _($cart_quantity_max) ?>" onchange="change_cart_quantity(0)">
             <button id="btn_increase" class="btn-increase" type="button" onclick="change_cart_quantity(1)" aria-label="Flere">+</button>
         </div>
-        <button <?php if (!$can_add) echo 'disabled'; ?> class="cta-primary w-full <?php if (!$can_add) echo 'opacity-30'; ?>">Læg i kurv</button>
+        <button <?php if (!$can_add) echo 'disabled'; ?> class="cta-primary w-full <?php if (!$can_add) echo 'opacity-30'; ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Læg i kurv">Læg i kurv</button>
     </form>
 
     <?php if ($cart_quantity > 0): ?>

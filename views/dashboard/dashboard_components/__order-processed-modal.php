@@ -28,7 +28,7 @@
         <?php if ($can_revert) { ?>
             <p class="small text-(--pure-blackbean)">Kan fortrydes indtil <?php _(date("H:i", (int) $order["order_updated_at"] + order_revert_seconds)) ?></p>
             <!-- moves the order back to pending, if it was marked as processed by mistake. No email is sent -->
-            <button type="button" class="cta-danger w-fit" mix-post="/api/revert-order/<?php _($order["order_pk"]) ?>" mix-await="Fortryder..." mix-done="Fortryd">Fortryd</button>
+            <button type="button" class="cta-danger w-fit" mix-post="/api/revert-order/<?php _($order["order_pk"]) ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Fortryd">Fortryd</button>
         <?php } else { ?>
             <p class="small text-(--pure-blackbean)">Ordren kan kun fortrydes de første 2 timer</p>
             <button type="button" class="cta-danger opacity-30 w-fit" disabled>Fortryd</button>

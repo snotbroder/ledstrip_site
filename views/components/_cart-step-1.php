@@ -28,7 +28,7 @@ require ROOT . "/views/components/__cart-data.php";
             $delivery_price = null;
             require ROOT . "/views/components/__cart-summary.php";
             ?>
-            <button type="button" mix-post="/api/cart-step-1" class="cta-primary w-full mt-8">Gå til levering</button>
+            <button type="button" mix-post="/api/cart-step-1" class="cta-primary w-full mt-8" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Gå til levering">Gå til levering</button>
         </section>
     </section>
 <?php endif; ?>

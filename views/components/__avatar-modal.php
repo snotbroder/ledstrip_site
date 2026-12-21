@@ -20,7 +20,7 @@
         </div>
         <div class="flex gap-4 justify-end">
             <button type="button" class="cta-secondary" onclick="this.closest('dialog').close()">Annuller</button>
-            <button class="cta-primary">Gem</button>
+            <button class="cta-primary" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Gem">Gem</button>
         </div>
     </form>
 </dialog>
