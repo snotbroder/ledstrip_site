@@ -9,8 +9,11 @@
     <link href="/static/css/styles.css" rel="stylesheet">
     <link rel="shortcut icon" href="/static/assets/favicon.png" type="image/x-icon" />
 
-
     <script src="/static/js/mixhtml.js" defer></script>
+
+    <script src="/static/js/gsap.min.js" defer></script>
+    <script src="/static/js/animations.js" defer></script>
+
 
 
     <?php require_once ROOT . "/config/_.php"; ?>
