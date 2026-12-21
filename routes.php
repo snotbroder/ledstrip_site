@@ -15,6 +15,7 @@ get('/log-ind', 'views/page-login-account.php');
 get('/konto', 'views/page-account.php');
 get('/produkt/$type/$product_pk', 'views/page-product.php');
 get('/kurv', 'views/page-cart.php');
+get('/kontakt-os', 'views/page-contact.php');
 
 // Dashboard Views
 get('/dashboard', 'views/dashboard/page-dashboard-index.php');

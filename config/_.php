@@ -272,6 +272,13 @@ define("user_email_max", 50); // same as the user_email column
 define("user_avatar_default", "/static/assets/images/avatars/user-avatar-pure-sea.png");
 
 // ##############################
+// Emails the contact form can send to
+define("contact_emails", [
+    "kundeservice@ledstrip.dk" => "Kundeservice",
+    "invoice@ledstrip.dk" => "Faktura",
+]);
+
+// ##############################
 // Max amount of one product in the cart
 define("cart_max_quantity", 50);
 
