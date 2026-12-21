@@ -92,7 +92,7 @@ require_once ROOT . "/views/components/_header.php";
                         <p class="small text-(--pure-blackbean)">Spænding</p>
                     </div>
                     <div class="bg-(--pure-eggshell) rounded-md p-3">
-                        <p class="font-semibold text-lg"><?php _($kelvin) ?> K</p>
+                        <p class="font-semibold text-lg"><?php _($color) ?></p>
                         <p class="small text-(--pure-blackbean)">Farve</p>
                     </div>
                     <div class="bg-(--pure-eggshell) rounded-md p-3">
