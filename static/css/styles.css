@@ -360,6 +360,10 @@ form {
     &::placeholder {
       color: var(--light-blackbean);
     }
+    &:disabled {
+      background-color: var(--darkened-eggshell);
+      cursor: not-allowed;
+    }
     &[type="file"] {
       border: none;
       padding: 0;
