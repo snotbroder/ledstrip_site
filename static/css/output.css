@@ -218,6 +218,9 @@
   .sticky {
     position: sticky;
   }
+  .inset-0 {
+    inset: 0px;
+  }
   .-top-1 {
     top: calc(var(--spacing) * -1);
   }
@@ -379,6 +382,9 @@
   }
   .inline {
     display: inline;
+  }
+  .inline-block {
+    display: inline-block;
   }
   .table {
     display: table;
@@ -931,9 +937,6 @@
   .text-\(--system-failure\) {
     color: var(--system-failure);
   }
-  .capitalize {
-    text-transform: capitalize;
-  }
   .uppercase {
     text-transform: uppercase;
   }
@@ -947,6 +950,9 @@
   .accent-\(--darkened-sea\) {
     accent-color: var(--darkened-sea);
   }
+  .opacity-0 {
+    opacity: 0%;
+  }
   .opacity-30 {
     opacity: 30%;
   }
@@ -959,6 +965,16 @@
   }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
   .transition-transform {
     transition-property: transform, translate, scale, rotate;
@@ -975,6 +991,21 @@
     display: block;
   }
   @media (hover: hover) {
+    :is(:where(.group):hover .group-hover\:translate-x-1) {
+      --tw-translate-x: var(--spacing);
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+    :is(:where(.group):hover .group-hover\:bg-\(--darkened-eggshell\)\/50) {
+      background-color: var(--darkened-eggshell);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      :is(:where(.group):hover .group-hover\:bg-\(--darkened-eggshell\)\/50) {
+        background-color: color-mix(in oklab, var(--darkened-eggshell) 50%, transparent);
+      }
+    }
+    :is(:where(.group):hover .group-hover\:bg-\(--pure-eggshell\)) {
+      background-color: var(--pure-eggshell);
+    }
     :is(:where(.group):hover .group-hover\:text-\(--darkened-sea\)) {
       color: var(--darkened-sea);
     }
@@ -986,6 +1017,18 @@
     }
     :is(:where(.group\/account):hover .group-hover\/account\:block) {
       display: block;
+    }
+    :is(:where(.group\/account):hover .group-hover\/account\:hidden) {
+      display: none;
+    }
+    :is(:where(.group\/account):hover .group-hover\/account\:opacity-100) {
+      opacity: 100%;
+    }
+    :is(:where(.group\/avatar):hover .group-hover\/avatar\:block) {
+      display: block;
+    }
+    :is(:where(.group\/avatar):hover .group-hover\/avatar\:hidden) {
+      display: none;
     }
     :is(:where(.group\/cart):hover .group-hover\/cart\:block) {
       display: block;
@@ -1223,6 +1266,9 @@
     .lg\:flex {
       display: flex;
     }
+    .lg\:hidden {
+      display: none;
+    }
     .lg\:w-90 {
       width: calc(var(--spacing) * 90);
     }
@@ -1369,7 +1415,7 @@ main {
   display: block;
   padding: 0.25rem 0.75rem;
   border-radius: 6px;
-  &.active {
+  &:hover, &.active {
     background-color: var(--darkened-eggshell);
   }
 }
@@ -1506,6 +1552,31 @@ main {
 :is(a, button):is(.cta-primary, .cta-secondary):hover img[src*="caret"] {
   translate: 2px 0;
 }
+.cta-primary, .cta-secondary, .cta-danger, .cta-warning, .cta-icon-rounded {
+  transition: background-color 0.15s ease, color 0.15s ease, scale 0.1s ease;
+  &:active:not(:disabled) {
+    scale: 0.97;
+  }
+}
+.menu-item, .nav-link, .type-button label {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.cta-icon:hover img {
+  animation: icon-tilt 0.2s ease forwards;
+}
+@keyframes icon-tilt {
+  to {
+    rotate: -10deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.cta-primary, .cta-secondary, .cta-danger, .cta-warning, .cta-icon-rounded):active {
+    scale: 1 !important;
+  }
+  .cta-icon:hover img {
+    animation: none;
+  }
+}
 .cta-danger {
   font-family: "Sora", sans-serif;
   color: var(--light-eggshell);
@@ -1609,6 +1680,9 @@ main {
   &.modal-wide {
     width: min(90vw, 48rem);
   }
+}
+#avatar-modal {
+  overflow-x: hidden;
 }
 @media (prefers-reduced-motion: reduce) {
   .modal, .modal::backdrop {
@@ -1740,6 +1814,9 @@ form {
     text-wrap: nowrap;
     font: var(--font-p-small);
   }
+  &:not(:checked) + label:hover {
+    background-color: var(--darkened-eggshell);
+  }
   &:checked + label {
     background-color: var(--darkened-blackbean);
     color: var(--light-eggshell);
@@ -1770,18 +1847,33 @@ form {
     padding-inline: 0.5rem;
   }
 }
+body {
+  overflow-x: clip;
+}
 .toast {
-  animation: toast-fade 4s ease-in-out forwards;
+  animation: toast-fade 4s ease-out forwards;
 }
 @keyframes toast-fade {
   0% {
+    opacity: 0;
+    translate: 60px 0;
+  }
+  5% {
     opacity: 1;
+    translate: 0 0;
   }
   85% {
     opacity: 1;
+    translate: 0 0;
   }
   100% {
     opacity: 0;
+    translate: 60px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    translate: 0 0 !important;
   }
 }
 @property --tw-rotate-x {
@@ -1955,6 +2047,21 @@ form {
   syntax: "*";
   inherits: false;
 }
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
 @property --tw-content {
   syntax: "*";
   initial-value: "";
@@ -2008,6 +2115,9 @@ form {
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
       --tw-content: "";
       --tw-outline-style: solid;
     }

@@ -22,8 +22,9 @@
                 </a>
 
                 <div class="relative group/account">
-                    <a href="/konto" class="block size-12 rounded-full overflow-hidden" aria-label="Gå til konto">
-                        <img class="w-full h-full object-cover hover:grayscale" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
+                    <a href="/konto" class="relative block size-12 rounded-full overflow-hidden" aria-label="Gå til konto">
+                        <img class="w-full h-full object-cover" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
+                        <img class="absolute inset-0 w-full h-full object-cover bg-(--darkened-eggshell) opacity-0 transition-opacity group-hover/account:opacity-100" src="/static/assets/icons/user-avatar-darkened-blackbean.png" alt="">
                     </a>
                     <!-- Got help from Claude: pt-2 instead of mt-2, so the hover doesn't stop in the gap between the button and the menu -->
                     <div class="hidden absolute right-0 top-full z-20 pt-2 group-hover/account:block group-focus-within/account:block">

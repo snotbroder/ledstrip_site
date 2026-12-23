@@ -26,7 +26,10 @@ http_response_code(200);
 <browser mix-update="#product-count"><?php _(count($products)) ?> produkter</browser>
 
 <!-- The filter options change with the type -->
-<browser mix-update="#product-filters">
+<browser mix-update="#filter-status">
+    <?php require ROOT . "/views/components/__filter-status.php" ?>
+</browser>
+<browser mix-update="#filter-list">
     <?php require ROOT . "/views/components/_product_filters.php" ?>
 </browser>
 

@@ -60,7 +60,6 @@ $type_options = [
         history.replaceState(null, "", query ? "?" + query : location.pathname);
     });
 
-    // Open and close the filters on mobile
     function toggle_filters() {
         const filters = document.querySelector("#filter-list");
         const button = document.querySelector("#filter-button");

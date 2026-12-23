@@ -7,7 +7,6 @@ try {
         throw new Exception("Du skal være logget ind", 401);
     }
 
-    // Only allow avatars from the folder
     $user_avatar_path = $_POST["user_avatar_path"] ?? "";
     if (!in_array($user_avatar_path, _get_avatars(), true)) {
         throw new Exception("Vælg venligst en gyldig avatar", 400);
@@ -41,7 +40,6 @@ try {
     exit;
 }
 
-// Update the avatar in the session too
 $_SESSION["user"]["user_avatar_path"] = $user_avatar_path;
 
 http_response_code(200);

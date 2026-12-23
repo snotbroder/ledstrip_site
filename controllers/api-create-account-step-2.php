@@ -127,4 +127,4 @@ http_response_code(200);
     <?php require_once ROOT . "/views/components/_create-account-step-3.php" ?>
 </browser>
 
-<browser mix-function="slide_in">#create-account</browser>
+<browser mix-function="animate_step">#create-account</browser>

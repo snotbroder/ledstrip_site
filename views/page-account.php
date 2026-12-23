@@ -8,7 +8,6 @@ if (!isset($_SESSION["user"])) {
     exit;
 }
 
-// Get the user and their company
 $sql = "SELECT users.user_name, users.user_email, users.user_phone_prefix, users.user_phone,
                users.user_avatar_path, users.user_authority, users.user_created_at,
                companies.company_name, companies.company_cvr, companies.company_address,
@@ -37,7 +36,6 @@ $stmt = $_db->prepare($sql);
 $stmt->execute([":user_pk" => $_SESSION["user"]["user_pk"]]);
 $orders = $stmt->fetchAll();
 
-// Get the products for each order
 $sql = "SELECT orders_products.*, products.product_sku
         FROM orders_products
         LEFT JOIN products ON products.product_pk = orders_products.product_fk

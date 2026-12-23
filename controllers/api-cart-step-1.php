@@ -34,4 +34,4 @@ http_response_code(200);
     <?php require ROOT . "/views/components/_cart-step-2.php" ?>
 </browser>
 
-<browser mix-function="slide_in">#cart</browser>
+<browser mix-function="animate_step">#cart</browser>

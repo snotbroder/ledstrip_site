@@ -104,4 +104,4 @@ http_response_code(200);
     <?php require_once ROOT . "/views/components/_login-account-step-2.php" ?>
 </browser>
 
-<browser mix-function="slide_in">#login-account</browser>
+<browser mix-function="animate_step">#login-account</browser>

@@ -126,7 +126,6 @@ try {
     exit;
 }
 
-// Send a confirmation email to the user
 try {
     $order_number = strtoupper(substr($order_pk, 0, 6));
     $first_name = $_SESSION["user"]["user_first_name"];
@@ -148,7 +147,7 @@ http_response_code(200);
     <?php require ROOT . "/views/components/_cart-step-3.php" ?>
 </browser>
 
-<browser mix-function="slide_in">#cart</browser>
+<browser mix-function="animate_step">#cart</browser>
 
 <browser mix-update=".header-cart-count">
     <?php require ROOT . "/views/components/__cart-count.php" ?>

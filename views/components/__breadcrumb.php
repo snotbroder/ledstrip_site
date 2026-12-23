@@ -2,11 +2,9 @@
 
 /** @var string $title */
 // Got help from claude
-// Split the URL into parts
 $url = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
 $url_parts = explode("/", trim($url, "/"));
 
-// Product pages also show the type
 $type = "";
 if ($url_parts[0] === "produkt" && isset(product_types[$url_parts[1]])) {
     $type = $url_parts[1];

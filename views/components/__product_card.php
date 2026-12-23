@@ -19,8 +19,8 @@ $diode_mount = $product["product_diode_mount"] ?? null;
 $subtitle = implode(" \u{00B7} ",array_filter([$sku, $diode_mount, $bit ? "$bit bit" : null]));
 ?>
 
-<a href="/produkt/<?php _($product["product_type"]) ?>/<?php _($product["product_pk"]) ?>" class="block md:border-b md:border-(--darkened-eggshell) md:last:border-b-0">
-    <article class="flex flex-col gap-6 p-4 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:grid md:grid-cols-[4fr_1fr_1fr_2fr_1fr_1fr_2fr] md:items-center md:gap-x-4 md:border-0 md:rounded-none">
+<a href="/produkt/<?php _($product["product_type"]) ?>/<?php _($product["product_pk"]) ?>" class="group block md:border-b md:border-(--darkened-eggshell) md:last:border-b-0">
+    <article class="flex flex-col gap-6 p-4 bg-(--light-eggshell) transition-colors group-hover:bg-(--pure-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md md:grid md:grid-cols-[4fr_1fr_1fr_2fr_1fr_1fr_2fr] md:items-center md:gap-x-4 md:border-0 md:rounded-none">
 
         <div class="flex items-center gap-4 md:col-start-1 md:row-start-1">
             <img class="w-24 h-18 shrink-0 rounded-sm object-cover" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
@@ -69,6 +69,6 @@ $subtitle = implode(" \u{00B7} ",array_filter([$sku, $diode_mount, $bit ? "$bit 
         </div>
 
 
-        <span class="hyperlink self-start md:self-center md:col-start-7 md:row-start-1">Se produkt &rarr;</span>
+        <span class="hyperlink self-start md:self-center md:col-start-7 md:row-start-1">Se produkt <span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span></span>
     </article>
 </a>

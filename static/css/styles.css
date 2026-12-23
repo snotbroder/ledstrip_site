@@ -126,6 +126,7 @@ main {
   display: block;
   padding: 0.25rem 0.75rem;
   border-radius: 6px;
+  &:hover,
   &.active {
     background-color: var(--darkened-eggshell);
   }
@@ -277,6 +278,50 @@ main {
 :is(a, button):is(.cta-primary, .cta-secondary):hover img[src*="caret"] {
   translate: 2px 0;
 }
+
+/* Got help from Claude */
+.cta-primary,
+.cta-secondary,
+.cta-danger,
+.cta-warning,
+.cta-icon-rounded {
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    scale 0.1s ease;
+  &:active:not(:disabled) {
+    scale: 0.97;
+  }
+}
+
+.menu-item,
+.nav-link,
+.type-button label {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Got help from Claude */
+.cta-icon:hover img {
+  animation: icon-tilt 0.2s ease forwards;
+}
+@keyframes icon-tilt {
+  to {
+    rotate: -10deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.cta-primary, .cta-secondary, .cta-danger, .cta-warning, .cta-icon-rounded):active {
+    scale: 1 !important;
+  }
+  .cta-icon:hover img {
+    animation: none;
+  }
+}
+
 .cta-danger {
   font-family: "Sora", sans-serif;
   color: var(--light-eggshell);
@@ -363,7 +408,7 @@ main {
   font-family: "Sora", sans-serif;
   flex-direction: column;
   gap: 1rem;
-  /* Got help from Claude, fades up when opening and down when closing */
+  /* Got help from Claude */
   opacity: 0;
   translate: 0 20px;
   transition: all 0.2s ease-out allow-discrete;
@@ -393,7 +438,11 @@ main {
   }
 }
 
-/* No modal animation if the user has turned animations off */
+/* No scrollbar while the toast slides */
+#avatar-modal {
+  overflow-x: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .modal,
   .modal::backdrop {
@@ -535,6 +584,9 @@ form {
       text-wrap: nowrap;
       font: var(--font-p-small);
     }
+    &:not(:checked) + label:hover {
+      background-color: var(--darkened-eggshell);
+    }
     &:checked + label {
       background-color: var(--darkened-blackbean);
       color: var(--light-eggshell);
@@ -569,18 +621,36 @@ form {
   }
 }
 
-/* Toast fades out at the end. 4s is the same as mix-ttl="4000" in the toast components */
+/* No sideways scrolling while the toast slides */
+body {
+  overflow-x: clip;
+}
+
+/* 4s is the same as mix-ttl in the toast components */
 .toast {
-  animation: toast-fade 4s ease-in-out forwards;
+  animation: toast-fade 4s ease-out forwards;
 }
 @keyframes toast-fade {
   0% {
+    opacity: 0;
+    translate: 60px 0;
+  }
+  5% {
     opacity: 1;
+    translate: 0 0;
   }
   85% {
     opacity: 1;
+    translate: 0 0;
   }
   100% {
     opacity: 0;
+    translate: 60px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    translate: 0 0 !important;
   }
 }
