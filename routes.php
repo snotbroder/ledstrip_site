@@ -3,6 +3,22 @@
 require_once __DIR__ . '/router.php';
 define('ROOT', __DIR__);
 
+// Got help from Claude
+// Stop POST and DELETE requests sent from other websites, before the session starts
+$own_origin = (isset($_SERVER["HTTPS"]) ? "https://" : "http://") . $_SERVER["HTTP_HOST"];
+if ($_SERVER["REQUEST_METHOD"] !== "GET" && isset($_SERVER["HTTP_ORIGIN"]) && $_SERVER["HTTP_ORIGIN"] !== $own_origin) {
+    http_response_code(403);
+    exit;
+}
+
+// Got help from Claude
+// The browser only sends the login cookie from our own site, and JavaScript can't read it
+session_set_cookie_params([
+    "httponly" => true,
+    "samesite" => "Lax",
+    "secure"   => isset($_SERVER["HTTPS"]),
+]);
+
 //always set session alive
 session_start();
 date_default_timezone_set("Europe/Copenhagen");
