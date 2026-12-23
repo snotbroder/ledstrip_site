@@ -7,6 +7,10 @@ define('ROOT', __DIR__);
 session_start();
 date_default_timezone_set("Europe/Copenhagen");
 
+// COntent security policy
+// Got help from Claude, the sha256 is for the onclick="mixhtml(); return false" that mixhtml sets
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-T5DuiniHIhRD/cYHSkjyTN5FBecBTQOJ28GMvgdiPi4='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+
 // webshop views
 get('/', 'views/page-index.php');
 get('/styletile', 'views/page-styletile.php');

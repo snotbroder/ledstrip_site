@@ -194,7 +194,6 @@ function _validate_product_image()
     }
 
     // 2. The file's actual content must be an allowed image type
-    //    (stops e.g. a php file renamed to .png)
     $mime_type = (new finfo(FILEINFO_MIME_TYPE))->file($image["tmp_name"]);
     if (!array_key_exists($mime_type, product_image_types)) {
         throw new Exception("Billedet skal være webp, png, avif eller jpg", 400);
