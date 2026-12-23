@@ -21,7 +21,7 @@ $filter_options = $search->getFilterOptions();
                                 name="<?php _($key) ?>[]"
                                 value="<?php _($value) ?>"
                                 <?php if ($search->isFilterSelected($key, $value)) echo "checked"; ?>
-                                onchange="this.form.requestSubmit()">
+                                data-auto-submit>
                             <p class="small"><?php _(_format_filter_option($key, $value)) ?></p>
                         </label>
                     <?php endforeach; ?>

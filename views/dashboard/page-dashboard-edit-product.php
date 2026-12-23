@@ -59,7 +59,7 @@ $created_at = $product["product_created_at"];
                         </select>
                     </div>
                     <a href="/dashboard/katalog" class="cta-secondary">Annuller</a>
-                    <button type="button" id="delete-product" class="cta-danger">Slet produkt</button>
+                    <button type="button" id="delete-product" class="cta-danger" data-open-modal="#delete-modal">Slet produkt</button>
                     <button class="cta-primary" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Gem ændringer">Gem ændringer</button>
                 </div>
             </div>
@@ -77,7 +77,7 @@ $created_at = $product["product_created_at"];
 
                         <div class="formgroup">
                             <label for="product_type">Type</label>
-                            <select required id="product_type" name="product_type">
+                            <select required id="product_type" name="product_type" data-original-type="<?php _($product["product_type"]) ?>" data-original-sku="<?php _($product["product_sku"]) ?>">
                                 <option value="" disabled>Vælg type</option>
                                 <option value="ledstrip" <?php if ($product["product_type"] === "ledstrip") echo "selected"; ?>>Ledstrip</option>
                                 <option value="controller" <?php if ($product["product_type"] === "controller") echo "selected"; ?>>Controller</option>
@@ -194,37 +194,10 @@ $created_at = $product["product_created_at"];
         <h5>Slet produkt?</h5>
         <p>Er du sikker på, at du vil slette <?php _($product["product_name"]); ?>? Produktet fjernes fra kataloget og webshoppen.</p>
         <div class="flex gap-4 justify-end">
-            <button type="button" id="delete-modal-cancel" class="cta-secondary">Annuller</button>
+            <button type="button" id="delete-modal-cancel" class="cta-secondary" data-close-modal>Annuller</button>
             <!-- mix-delete sends the DELETE request -->
-            <button type="button" id="delete-modal-confirm" class="cta-danger" mix-delete="/api/delete-product/<?php _($product["product_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Ja, slet produkt">Ja, slet produkt</button>
+            <button type="button" id="delete-modal-confirm" class="cta-danger" data-close-modal mix-delete="/api/delete-product/<?php _($product["product_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Ja, slet produkt">Ja, slet produkt</button>
         </div>
     </dialog>
 </section>
 
-<script>
-    // SKU preview: the current SKU for the product's own type, the next free SKU for any other type
-    const original_type = "<?php _($product["product_type"]); ?>";
-    const original_sku = "<?php _($product["product_sku"]); ?>";
-    document.querySelector("#product_type").addEventListener("change", async (e) => {
-        const sku_input = document.querySelector("#product_sku");
-        if (e.target.value === original_type) {
-            sku_input.value = original_sku;
-            return;
-        }
-        const response = await fetch("/api/next-sku?type=" + encodeURIComponent(e.target.value));
-        sku_input.value = response.ok ? await response.text() : "";
-    });
-
-    // Delete modal
-    const delete_modal = document.querySelector("#delete-modal");
-    // "Slet produkt" opens the modal
-    document.querySelector("#delete-product").addEventListener("click", () => delete_modal.showModal());
-    // "Annuller" closes it (Esc also closes it)
-    document.querySelector("#delete-modal-cancel").addEventListener("click", () => delete_modal.close());
-    // "Ja, slet produkt": mixhtml sends the DELETE, we just close the modal
-    document.querySelector("#delete-modal-confirm").addEventListener("click", () => delete_modal.close());
-    // Click on the darkened background closes it too
-    delete_modal.addEventListener("click", (e) => {
-        if (e.target === delete_modal) delete_modal.close();
-    });
-</script>

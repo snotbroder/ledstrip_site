@@ -56,7 +56,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
     <?php } else { ?>
         <p class="small justify-self-end tag-active">Aktiv</p>
     <?php } ?>
-    <button type="button" data-modal="user_modal_<?php _($user["user_pk"]); ?>" class="cta-warning cta-icon group/edit" aria-label="Ret bruger">
+    <button type="button" data-open-modal="#user_modal_<?php _($user["user_pk"]); ?>" class="cta-warning cta-icon group/edit" aria-label="Ret bruger">
         <img class="w-5 h-5 pointer-events-none group-hover/edit:hidden" src="/static/assets/icons/pencil-pure-eggshell.svg" alt="">
         <img class="w-5 h-5 pointer-events-none hidden group-hover/edit:block" src="/static/assets/icons/pencil-darkened-blackbean.svg" alt="">
     </button>
@@ -116,7 +116,7 @@ $is_pending = $user["user_authority"] == 0 && !$is_deleted;
         <button type="button" data-close-modal class="cta-secondary">Luk</button>
         <?php if (_is_admin() && !$is_deleted) { ?>
             <!-- opens the confirm modal -->
-            <button type="button" data-modal="delete_modal_<?php _($user["user_pk"]); ?>" class="cta-danger">Slet bruger</button>
+            <button type="button" data-open-modal="#delete_modal_<?php _($user["user_pk"]); ?>" class="cta-danger">Slet bruger</button>
         <?php } ?>
         <?php if (_is_admin() && $is_deleted) { ?>
             <button type="button" class="cta-primary" mix-post="/api/reinstate-user/<?php _($user["user_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Genaktiver bruger">Genaktiver bruger</button>

@@ -47,7 +47,7 @@ if ($order["order_shipping_method"] === "gls") {
 
     <section class="flex gap-4 justify-between border-t border-(--darkened-eggshell) pt-4">
         <!-- opens this order's modal. Each modal gets the order_pk in its id, so the button opens the right one -->
-        <button type="button" class="cta-secondary flex items-center gap-1" onclick="document.querySelector('#order-modal-<?php _($order["order_pk"]) ?>').showModal()">
+        <button type="button" class="cta-secondary flex items-center gap-1" data-open-modal="#order-modal-<?php _($order["order_pk"]) ?>">
             Se ordre
             <img class="w-4 h-4" src="/static/assets/icons/caret-right-darkened-blackbean.svg" alt="">
         </button>

@@ -12,7 +12,7 @@ $selected_count = $search->countSelectedFilters();
         <?php endif; ?>
     </p>
     <?php if ($selected_count > 0): ?>
-        <button type="button" onclick="document.querySelectorAll('#product-filters input:checked').forEach(input => input.checked = false); document.querySelector('#product-search').requestSubmit()">
+        <button id="reset-filters" type="button">
             <p class="small underline text-(--pure-eggshell) cursor-pointer font-sora"">Nulstil</p>
         </button>
     <?php endif; ?>

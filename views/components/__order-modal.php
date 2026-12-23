@@ -12,7 +12,7 @@ if ($order["order_shipping_method"] === "gls") {
 }
 ?>
 
-<dialog id="order-modal-<?php _($order["order_pk"]) ?>" class="modal modal-wide" onclick="if (event.target === this) this.close()">
+<dialog id="order-modal-<?php _($order["order_pk"]) ?>" class="modal modal-wide">
     <div class="flex justify-between items-center">
         <h5 class="font-medium">Ordre #<?php _($order_number) ?></h5>
         <form method="dialog">

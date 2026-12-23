@@ -155,11 +155,3 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
     </form>
 </section>
 
-<script>
-    // Preview the next SKU when a type is selected (the API sets the real one on submit)
-    document.querySelector("#product_type").addEventListener("change", async (e) => {
-        const sku_input = document.querySelector("#product_sku");
-        const response = await fetch("/api/next-sku?type=" + encodeURIComponent(e.target.value));
-        sku_input.value = response.ok ? await response.text() : "";
-    });
-</script>

@@ -39,21 +39,3 @@ require_once ROOT . "/controllers/dashboard/api-get-users.php";
 
 </section>
 
-<script>
-    // open the modal from the pencil button
-    document.querySelectorAll("[data-modal]").forEach((row) => {
-        row.addEventListener("click", () => document.getElementById(row.dataset.modal).showModal());
-    });
-
-    // close button
-    document.querySelectorAll("[data-close-modal]").forEach((button) => {
-        button.addEventListener("click", () => button.closest("dialog").close());
-    });
-
-    // close when clicking outside the modal
-    document.querySelectorAll("dialog.modal").forEach((modal) => {
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) modal.close();
-        });
-    });
-</script>

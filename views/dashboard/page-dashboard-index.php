@@ -19,7 +19,7 @@ require_once ROOT . "/controllers/dashboard/api-get-orders.php";
         </div>
         <form id="order-search" class="md:w-md" mix-post="/api/search-orders" mix-delay="300">
             <label for="order_search" class="hidden">Søg på en ordre</label>
-            <input class="w-full" id="order_search" name="order_search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" oninput="this.form.requestSubmit()" placeholder="Søg på ordrenummer eller virksomhed">
+            <input class="w-full" id="order_search" name="order_search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" data-auto-submit placeholder="Søg på ordrenummer eller virksomhed">
         </form>
     </div>
 

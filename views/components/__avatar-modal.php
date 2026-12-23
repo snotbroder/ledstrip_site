@@ -3,7 +3,7 @@
 /** @var array $account */
 ?>
 
-<dialog id="avatar-modal" class="modal" onclick="if (event.target === this) this.close()">
+<dialog id="avatar-modal" class="modal">
     <h5>Vælg avatar</h5>
     <div id="avatar-toast"></div>
     <form mix-post="/api/update-avatar" class="flex flex-col gap-6">
@@ -19,7 +19,7 @@
             <?php } ?>
         </div>
         <div class="flex gap-4 justify-end">
-            <button type="button" class="cta-secondary" onclick="this.closest('dialog').close()">Annuller</button>
+            <button type="button" class="cta-secondary" data-close-modal>Annuller</button>
             <button class="cta-primary" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Gem">Gem</button>
         </div>
     </form>

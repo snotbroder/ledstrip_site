@@ -66,7 +66,7 @@ $user_authority = "";
             <div class="py-2 min-w-0">
                 <h2 class="font-bungee text-(--light-eggshell) wrap-break-word lg:text-2xl"><?php _($_SESSION["user"]["user_full_name"]) ?></h2>
                 <p class="text-(--pure-eggshell) text-xl"><?php _($_SESSION["user"]["company_name"]) ?></p>
-                <button type="button" class="hyperlink cursor-pointer" onclick="document.querySelector('#avatar-modal').showModal()">Skift avatar</button>
+                <button type="button" class="hyperlink cursor-pointer" data-open-modal="#avatar-modal">Skift avatar</button>
             </div>
         </div>
         <form id="account-form" class="form-ledstrip p-6">
@@ -132,7 +132,7 @@ $user_authority = "";
                             <?php } else { ?>
                                 <p class="xsmall tag-warning">Afventer</p>
                             <?php } ?>
-                            <button type="button" class="cta-secondary flex items-center gap-1" onclick="document.querySelector('#order-modal-<?php _($order["order_pk"]) ?>').showModal()">
+                            <button type="button" class="cta-secondary flex items-center gap-1" data-open-modal="#order-modal-<?php _($order["order_pk"]) ?>">
                                 Se ordre
                                 <img class="w-4 h-4" src="/static/assets/icons/caret-right-darkened-blackbean.svg" alt="">
                             </button>

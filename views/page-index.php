@@ -41,40 +41,17 @@ $type_options = [
         <div class="type-button">
             <input name="type" id="type-<?php _($value ?: "all") ?>" type="radio" value="<?php _($value) ?>"
                 <?php if ($value === $search->getType()) echo "checked"; ?>
-                onchange="this.form.requestSubmit()">
+                data-auto-submit>
             <label for="type-<?php _($value ?: "all") ?>"><?php _($label) ?></label>
         </div>
     <?php endforeach; ?>
 </form>
-<script>
-    // Got help from Claude
-    document.querySelector("#product-search").addEventListener("submit", (event) => {
-        const params = new URLSearchParams();
-        for (const [key, value] of new FormData(event.target)) {
-            // Clean the URL to show all products. append keeps all checked voltage[] values
-            if (value.trim() !== "") {
-                params.append(key, value.trim());
-            }
-        }
-        const query = params.toString();
-        history.replaceState(null, "", query ? "?" + query : location.pathname);
-    });
-
-    function toggle_filters() {
-        const filters = document.querySelector("#filter-list");
-        const button = document.querySelector("#filter-button");
-        const is_open = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", !is_open);
-        button.textContent = is_open ? "Vis filtre" : "Skjul filtre";
-        slide_toggle(filters, !is_open);
-    }
-</script>
 <section class="grid gap-4 grid-cols-1 lg:grid-cols-4">
     <section id="product-filters" class="self-start overflow-hidden border border-b-[1.5px] border-(--darkened-eggshell) rounded-md">
         <div class="bg-(--darkened-blackbean) p-6">
             <div class="flex justify-between items-center gap-4">
                 <h5 class="font-bungee text-(--pure-eggshell)">Filter</h5>
-                <button id="filter-button" type="button" class="cta-secondary lg:hidden" aria-expanded="false" aria-controls="filter-list" onclick="toggle_filters()">Vis filtre</button>
+                <button id="filter-button" type="button" class="cta-secondary lg:hidden" aria-expanded="false" aria-controls="filter-list">Vis filtre</button>
             </div>
             <div id="filter-status">
                 <?php require ROOT . "/views/components/__filter-status.php" ?>
@@ -92,7 +69,7 @@ $type_options = [
         </div>
         <div>
             <label class="hidden" for="search">Search</label>
-            <input form="product-search" class="search-input" oninput="this.form.requestSubmit()" id="search" name="search" type="text" maxlength="<?php _(search_max) ?>" value="<?php _($search->getSearchText()) ?>" placeholder="Søg på produktnavn, varenummer eller specifikation">
+            <input form="product-search" class="search-input" data-auto-submit id="search" name="search" type="text" maxlength="<?php _(search_max) ?>" value="<?php _($search->getSearchText()) ?>" placeholder="Søg på produktnavn, varenummer eller specifikation">
             <p id="search-error" class="small text-(--system-failure) mt-1"><?php _($search_error) ?></p>
         </div>
         <section class="flex flex-col gap-4  md:gap-0 md:border-[1.5px] md:border-(--darkened-eggshell) md:rounded-md md:overflow-hidden md:bg-(--light-eggshell) ">

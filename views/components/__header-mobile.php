@@ -5,13 +5,13 @@
         </a>
 
         <button id="mobile-menu-button" type="button" class="p-2 cursor-pointer"
-            aria-label="Åbn menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggle_mobile_menu()">
+            aria-label="Åbn menu" aria-expanded="false" aria-controls="mobile-menu">
             <img class="w-10" src="/static/assets/icons/burgermenu-icon-darkened-blackbean.svg" alt="">
         </button>
     </div>
 
     <form mix-post="/api/search-products-header" mix-delay="300" class="relative mt-4">
-        <input class="h-10 w-full" oninput="this.form.requestSubmit()" name="search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" placeholder="Søg..." aria-label="Søg">
+        <input class="h-10 w-full" data-auto-submit name="search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" placeholder="Søg..." aria-label="Søg">
         <!-- Filled by the API, search results -->
         <div class="header-search-results absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
     </form>
@@ -60,14 +60,3 @@
     </div>
 </div>
 
-<script>
-    function toggle_mobile_menu() {
-        const menu = document.querySelector("#mobile-menu");
-        const button = document.querySelector("#mobile-menu-button");
-        const is_open = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", !is_open);
-        button.setAttribute("aria-label", is_open ? "Åbn menu" : "Luk menu");
-
-        slide_toggle(menu, !is_open);
-    }
-</script>

@@ -6,7 +6,7 @@
 
         <div class="flex gap-4 items-center">
             <form mix-post="/api/search-products-header" mix-delay="300" class="relative my-1">
-                <input class="h-10 w-full" oninput="this.form.requestSubmit()" name="search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" placeholder="Søg..." aria-label="Søg">
+                <input class="h-10 w-full" data-auto-submit name="search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" placeholder="Søg..." aria-label="Søg">
                 <!-- Filled by the API, search results -->
                 <div class="header-search-results absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
             </form>

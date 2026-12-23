@@ -12,7 +12,7 @@ require_once ROOT . "/views/components/_header.php";
 
 <div class="fade-up grid gap-6 my-6 lg:grid-cols-3 lg:items-start">
     <!-- This is just for mockup purposes, nothing actually happens -->
-    <form class="form-ledstrip lg:col-span-2" onsubmit="return false">
+    <form class="form-ledstrip lg:col-span-2" data-mockup-form>
         <div class="formparent">
             <div class="formgroup">
                 <label for="contact_from">Din e-mail</label>

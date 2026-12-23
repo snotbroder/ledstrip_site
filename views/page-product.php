@@ -145,17 +145,5 @@ require_once ROOT . "/views/components/_header.php";
     </section>
 </section>
 
-<script>
-    // Got help from Claude
-    // + and - buttons for the quantity
-    function change_cart_quantity(step) {
-        const input = document.querySelector("#cart_quantity");
-        const min = Number(input.min);
-        const max = Number(input.max);
-        const value = (parseInt(input.value) || min) + step;
-
-        input.value = Math.min(max, Math.max(min, value));
-    }
-</script>
 <?php
 require_once ROOT . "/views/components/_footer.php";

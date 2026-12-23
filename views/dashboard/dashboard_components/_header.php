@@ -14,6 +14,8 @@
 
     <script src="/static/js/gsap.min.js" defer></script>
     <script src="/static/js/animations.js" defer></script>
+    <script src="/static/js/app.js" defer></script>
+    <script src="/static/js/dashboard.js" defer></script>
 
     <?php require_once ROOT . "/config/_.php"; ?>
 
