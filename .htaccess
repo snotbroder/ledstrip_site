@@ -1,7 +1,10 @@
 RewriteEngine On
 
-# Serve real files directly, route everything else
-RewriteCond %{REQUEST_FILENAME} !-f
+# Only real files in /static are served directly
 
-# Let the router take care of routes
-RewriteRule (.*) routes.php [QSA,L]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^static/ - [END]
+
+# Everything else goes to the router, so .env, .git, config etc. can't be opened
+
+RewriteRule ^ routes.php [END]
