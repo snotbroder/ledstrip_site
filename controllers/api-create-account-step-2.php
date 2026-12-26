@@ -18,6 +18,17 @@ try {
     if ($stmt->fetch()) {
         throw new Exception("Der findes allerede en bruger med denne e-mail", 400);
     }
+} catch (PDOException $e) {
+    // Show error message
+    error_log("api-create-account-step-2: " . $e->getMessage());
+    http_response_code(500);
+    $message = "Brugeren kunne ikke oprettes, prøv igen";
+?>
+    <browser mix-update="#toast">
+        <?php require_once ROOT . "/views/components/__toast_error.php" ?>
+    </browser>
+<?php
+    exit;
 } catch (Exception $e) {
     http_response_code(400);
     $message = $e->getMessage();
