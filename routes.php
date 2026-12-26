@@ -4,6 +4,11 @@ require_once __DIR__ . '/router.php';
 define('ROOT', __DIR__);
 
 // Got help from Claude
+// Errors are always saved in the server log, but only shown on the page when APP_ENV=development in .env
+ini_set("log_errors", "1");
+ini_set("display_errors", getenv("APP_ENV") === "development" ? "1" : "0");
+
+// Got help from Claude
 // Stop POST and DELETE requests sent from other websites, before the session starts
 $own_origin = (isset($_SERVER["HTTPS"]) ? "https://" : "http://") . $_SERVER["HTTP_HOST"];
 if ($_SERVER["REQUEST_METHOD"] !== "GET" && isset($_SERVER["HTTP_ORIGIN"]) && $_SERVER["HTTP_ORIGIN"] !== $own_origin) {
