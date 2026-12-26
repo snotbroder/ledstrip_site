@@ -93,7 +93,6 @@ delete('/api/delete-user/$user_pk', 'controllers/dashboard/api-delete-user.php')
 
 // Test routes
 post('/api/dev-login', 'controllers/api-dev-login.php');
-get('/email-test', 'controllers/email-test.php');
 
 //404 error page
 any('/404', 'views/page-error.php');
