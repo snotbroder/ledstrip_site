@@ -20,6 +20,12 @@ try {
     $options
   );
 } catch (PDOException $ex) {
-  echo $ex;
-  exit(); //die
+  // Shows the full error on the page, for debugging
+  // echo $ex;
+  // exit(); //die
+
+  // The details go in the server log, the user only sees a general message
+  error_log("db: " . $ex->getMessage());
+  http_response_code(500);
+  exit("Der opstod en fejl, prøv igen senere");
 }
