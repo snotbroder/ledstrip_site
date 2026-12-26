@@ -1,9 +1,10 @@
 <?php
 // PDO
 try {
-  $dbUserName = 'root';
-  $dbPassword = 'password'; // root | admin
-  $dbConnection = 'mysql:host=mariadb; dbname=ledstrip_db; charset=utf8mb4';
+  // The login is in .env
+  $dbUserName = getenv("DB_USER");
+  $dbPassword = getenv("DB_PASSWORD");
+  $dbConnection = "mysql:host=" . getenv("DB_HOST") . "; dbname=" . getenv("DB_NAME") . "; charset=utf8mb4";
   // utf8 every character in the world
   // mb4 every character and also emojies
   $options = [
