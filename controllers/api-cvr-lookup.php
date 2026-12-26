@@ -44,7 +44,7 @@ http_response_code(200);
 ?>
 <browser mix-update="#toast"></browser>
 <browser mix-update="#cvr-company">
-    <p class="font-medium"><?php _($cvr_company["company_name"]); ?></p>
-    <p class="small"><?php _($cvr_company["company_address"]); ?></p>
-    <p class="small"><?php _($cvr_company["company_postal"]); ?> <?php _($cvr_company["company_city"]); ?></p>
+    <p class="font-medium"><?php _esc($cvr_company["company_name"]); ?></p>
+    <p class="small"><?php _esc($cvr_company["company_address"]); ?></p>
+    <p class="small"><?php _esc($cvr_company["company_postal"]); ?> <?php _esc($cvr_company["company_city"]); ?></p>
 </browser>

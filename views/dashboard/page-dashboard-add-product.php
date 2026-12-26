@@ -88,7 +88,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
                             <select id="product_environment" name="product_environment">
                                 <option value="" selected>Vælg miljø</option>
                                 <?php foreach (product_environments as $environment): ?>
-                                    <option value="<?php _($environment) ?>"><?php _($environment) ?></option>
+                                    <option value="<?php _esc($environment) ?>"><?php _esc($environment) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -133,7 +133,7 @@ require_once ROOT . "/views/dashboard/dashboard_components/_header.php";
             <div class="col-start-6 col-end-9">
                 <div class="formparent">
                     <h5>Produktbillede</h5>
-                    <p class="small">Du kan uploade filtyperne: <?php _(implode(", ", product_image_extensions)) ?>. Hvis du ikke uploader et billede vil "Billede kommer snart" blive placeret.</p>
+                    <p class="small">Du kan uploade filtyperne: <?php _esc(implode(", ", product_image_extensions)) ?>. Hvis du ikke uploader et billede vil "Billede kommer snart" blive placeret.</p>
                     <div class="formgroup">
                         <label class="hidden" for="product_img_path_1"></label>
                         <input id="product_img_path_1" name="product_img_path_1" type="file" accept=".webp,.png,.jpg,.jpeg,.avif,image/webp,image/png,image/jpeg,image/avif">

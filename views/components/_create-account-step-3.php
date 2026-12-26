@@ -24,7 +24,7 @@
         <div id="toast"></div>
         <div class="formparent max-w-lg m-auto ">
             <h5>Bekræft din e-mail</h5>
-            <p>Vi har sendt en e-mail med bekræftelseskoden til <?php _($_SESSION["verify_user_email"] ?? "din e-mail"); ?></p>
+            <p>Vi har sendt en e-mail med bekræftelseskoden til <?php _esc($_SESSION["verify_user_email"] ?? "din e-mail"); ?></p>
             <div class="formgroup">
                 <label for="user_verify_code">Bekræftelseskode</label>
                 <input required id="user_verify_code" name="user_verify_code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" title="Koden er 6 cifre" placeholder="123456" value="">

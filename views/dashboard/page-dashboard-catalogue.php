@@ -24,7 +24,7 @@ foreach ($products as $product) {
     <div class="flex gap-4 justify-between items-center">
         <div class="flex flex-col gap-2">
             <h1 class="font-sora text-(--darkened-blackbean) font-medium">Katalog</h1>
-            <p><?php _(count($products) . " produkter · $sold_out_count udsolgt · $inactive_count inaktive"); ?></p>
+            <p><?php _esc(count($products) . " produkter · $sold_out_count udsolgt · $inactive_count inaktive"); ?></p>
         </div>
         <a class="cta-primary" href="/dashboard/katalog/opret-produkt">+ Opret produkt</a>
     </div>

@@ -18,7 +18,7 @@
                 require ROOT . "/views/dashboard/dashboard_components/__order-card-pending.php";
             endforeach ?>
             <?php if (!$pending_orders) { ?>
-                <p class="text-(--pure-blackbean)"><?php _($order_search_text !== "" ? "Ingen ubehandlede ordrer matcher søgningen" : "Ingen ordrer afventer behandling") ?></p>
+                <p class="text-(--pure-blackbean)"><?php _esc($order_search_text !== "" ? "Ingen ubehandlede ordrer matcher søgningen" : "Ingen ordrer afventer behandling") ?></p>
             <?php } ?>
         </div>
     </section>
@@ -29,7 +29,7 @@
                 require ROOT . "/views/dashboard/dashboard_components/__order-card-processed.php";
             endforeach ?>
             <?php if (!$processed_orders) { ?>
-                <p class="text-(--pure-blackbean)"><?php _($order_search_text !== "" ? "Ingen behandlede ordrer matcher søgningen" : "Ingen behandlede ordrer endnu") ?></p>
+                <p class="text-(--pure-blackbean)"><?php _esc($order_search_text !== "" ? "Ingen behandlede ordrer matcher søgningen" : "Ingen behandlede ordrer endnu") ?></p>
             <?php } ?>
         </div>
     </section>

@@ -64,39 +64,39 @@ require_once ROOT . "/views/components/_header.php";
 <section class="fade-up grid grid-cols-1 gap-6 md:grid-cols-2">
     <section>
         <div class="grid grid-cols-2 grid-rows-3 gap-4 border border-(--darkened-eggshell) rounded-md">
-            <img class="col-span-2 row-span-2 w-full h-76 object-cover rounded-sm" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
-            <img class="w-full h-36 object-cover rounded-sm" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
-            <img class="w-full h-36 object-cover rounded-sm" src="<?php _($product["product_img_path_1"]) ?>" alt="<?php _($product["product_name"]) ?>">
+            <img class="col-span-2 row-span-2 w-full h-76 object-cover rounded-sm" src="<?php _esc($product["product_img_path_1"]) ?>" alt="<?php _esc($product["product_name"]) ?>">
+            <img class="w-full h-36 object-cover rounded-sm" src="<?php _esc($product["product_img_path_1"]) ?>" alt="<?php _esc($product["product_name"]) ?>">
+            <img class="w-full h-36 object-cover rounded-sm" src="<?php _esc($product["product_img_path_1"]) ?>" alt="<?php _esc($product["product_name"]) ?>">
         </div>
-        <p class="small mt-2"><?php _($product["product_img_desc"] . " (\u{00A9}Ledstrip.dk)" ?? "(\u{00A9}Ledstrip.dk)") ?></p>
+        <p class="small mt-2"><?php _esc($product["product_img_desc"] . " (\u{00A9}Ledstrip.dk)" ?? "(\u{00A9}Ledstrip.dk)") ?></p>
     </section>
     <section class="self-start flex flex-col gap-2 bg-(--light-eggshell) border border-(--darkened-eggshell) rounded-md">
         <div class="bg-(--darkened-sea) rounded-t-md p-5">
-            <p class="text-(--light-eggshell) uppercase small mb-2"><?php _(_format_product_type($product["product_type"])) ?> / VARENR. <?php _($product["product_sku"]) ?></p>
-            <h1 class="font-bungee text-(--light-eggshell) "><?php _($product["product_name"]) ?></h1>
+            <p class="text-(--light-eggshell) uppercase small mb-2"><?php _esc(_format_product_type($product["product_type"])) ?> / VARENR. <?php _esc($product["product_sku"]) ?></p>
+            <h1 class="font-bungee text-(--light-eggshell) "><?php _esc($product["product_name"]) ?></h1>
         </div>
         <div class="flex flex-col gap-2 md:gap-4 lg:gap-6 px-5 pb-5 pt-5">
             <?php if (_is_employee()): ?>
-                <a class="cta-secondary flex items-center gap-2 w-full" href="/dashboard/katalog/rediger-produkt/<?php _($product['product_pk']) ?>">
+                <a class="cta-secondary flex items-center gap-2 w-full" href="/dashboard/katalog/rediger-produkt/<?php _esc($product['product_pk']) ?>">
                     <img class="w-5 h-5" src="/static/assets/icons/pencil-darkened-blackbean.svg" alt="">
                     Rediger produkt i dashboardet
                 </a>
             <?php endif ?>
-            <p class="text-(--pure-blackbean)"><?php _($product["product_description"]) ?></p>
+            <p class="text-(--pure-blackbean)"><?php _esc($product["product_description"]) ?></p>
 
             <!-- Only LED-strips have specs like voltage and kelvin -->
             <?php if ($product["product_type"] === "ledstrip"): ?>
                 <div class="flex gap-2">
                     <div class="bg-(--pure-eggshell) rounded-md p-3">
-                        <p class="font-semibold text-lg"><?php _($voltage) ?> V</p>
+                        <p class="font-semibold text-lg"><?php _esc($voltage) ?> V</p>
                         <p class="small text-(--pure-blackbean)">Spænding</p>
                     </div>
                     <div class="bg-(--pure-eggshell) rounded-md p-3">
-                        <p class="font-semibold text-lg"><?php _($color) ?></p>
+                        <p class="font-semibold text-lg"><?php _esc($color) ?></p>
                         <p class="small text-(--pure-blackbean)">Farve</p>
                     </div>
                     <div class="bg-(--pure-eggshell) rounded-md p-3">
-                        <p class="font-semibold text-lg">IP<?php _($ip) ?></p>
+                        <p class="font-semibold text-lg">IP<?php _esc($ip) ?></p>
                         <p class="small text-(--pure-blackbean)">IP-klasse</p>
                     </div>
                 </div>
@@ -106,7 +106,7 @@ require_once ROOT . "/views/components/_header.php";
                 <div class="flex flex-col gap-6">
                     <div class="flex justify-between gap-2">
                         <div>
-                            <p class="text-3xl font-medium"><?php _($price) ?> kr.</p>
+                            <p class="text-3xl font-medium"><?php _esc($price) ?> kr.</p>
                             <p class="xsmall text-(--pure-blackbean)">Pris pr. artikel &middot; eksl. moms</p>
                         </div>
                         <div id="product-stock" class="place-content-end">
@@ -133,8 +133,8 @@ require_once ROOT . "/views/components/_header.php";
         <ul class="p-5 md:grid md:grid-cols-2 md:gap-x-4">
             <?php foreach ($specs as $label => $value): ?>
                 <li class="flex justify-between gap-4 px-4 py-3 rounded-md max-md:odd:bg-(--darkened-eggshell) md:nth-[4n+1]:bg-(--darkened-eggshell) md:nth-[4n+2]:bg-(--darkened-eggshell)">
-                    <span class="text-(--pure-blackbean) font-sora"><?php _($label) ?></span>
-                    <span class="font-medium text-right font-sora"><?php _($value) ?></span>
+                    <span class="text-(--pure-blackbean) font-sora"><?php _esc($label) ?></span>
+                    <span class="font-medium text-right font-sora"><?php _esc($value) ?></span>
                 </li>
             <?php endforeach; ?>
         </ul>

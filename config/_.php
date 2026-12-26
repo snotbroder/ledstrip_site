@@ -343,7 +343,7 @@ define("product_length_ranges", [
 // ################################################################################
 
 // ##############################
-function _($text)
+function _esc($text)
 {
     echo htmlspecialchars($text);
 }

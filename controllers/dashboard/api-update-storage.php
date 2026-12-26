@@ -64,7 +64,7 @@ $message = "Lagerantal blev opdateret";
 
 foreach ($products as $product) {
 ?>
-    <browser mix-replace="#product-<?php _($product["product_pk"]) ?>">
+    <browser mix-replace="#product-<?php _esc($product["product_pk"]) ?>">
         <?php require ROOT . "/views/dashboard/dashboard_components/__product-card.php" ?>
     </browser>
 <?php

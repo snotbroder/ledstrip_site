@@ -13,16 +13,16 @@ $filter_options = $search->getFilterOptions();
             <?php foreach (ProductSearch::FILTERS as $key => $filter): ?>
                 <?php if (count($filter_options[$key]) === 0) continue; ?>
                 <fieldset class="flex flex-col gap-2">
-                    <legend class="font-sora text-(--darkened-blackbean) font-medium mb-2"><?php _($filter["label"]) ?></legend>
+                    <legend class="font-sora text-(--darkened-blackbean) font-medium mb-2"><?php _esc($filter["label"]) ?></legend>
                     <?php foreach ($filter_options[$key] as $i => $value): ?>
-                        <label for="filter-<?php _($key) ?>-<?php _($i) ?>" class="flex items-center gap-2 cursor-pointer">
+                        <label for="filter-<?php _esc($key) ?>-<?php _esc($i) ?>" class="flex items-center gap-2 cursor-pointer">
                             <input form="product-search" type="checkbox" class="accent-(--darkened-sea) w-4 h-4 cursor-pointer"
-                                id="filter-<?php _($key) ?>-<?php _($i) ?>"
-                                name="<?php _($key) ?>[]"
-                                value="<?php _($value) ?>"
+                                id="filter-<?php _esc($key) ?>-<?php _esc($i) ?>"
+                                name="<?php _esc($key) ?>[]"
+                                value="<?php _esc($value) ?>"
                                 <?php if ($search->isFilterSelected($key, $value)) echo "checked"; ?>
                                 data-auto-submit>
-                            <p class="small"><?php _(_format_filter_option($key, $value)) ?></p>
+                            <p class="small"><?php _esc(_format_filter_option($key, $value)) ?></p>
                         </label>
                     <?php endforeach; ?>
                 </fieldset>

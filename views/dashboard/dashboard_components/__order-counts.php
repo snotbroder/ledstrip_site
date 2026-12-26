@@ -6,7 +6,7 @@
 ?>
 
 <?php if ($pending_count > 0) { ?>
-    <p><?php _("$shipping_count til forsendelse · $pickup_count til afhentning"); ?></p>
+    <p><?php _esc("$shipping_count til forsendelse · $pickup_count til afhentning"); ?></p>
 <?php } else { ?>
     <p>Ingen nye ordrer</p>
 <?php } ?>

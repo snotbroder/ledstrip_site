@@ -13,8 +13,8 @@
             ?>
                 <!-- Got help from Claude -->
                 <label class="relative p-1 border-4 rounded-full cursor-pointer has-checked:border-(--pure-sea) has-focus-visible:outline-2 <?php echo $is_current ? "border-(--light-blackbean)" : "border-transparent" ?>">
-                    <input class="sr-only" type="radio" name="user_avatar_path" value="<?php _($avatar) ?>" <?php if ($is_current) echo "checked" ?>>
-                    <img class="w-12 h-12" src="<?php _($avatar) ?>" alt="Avatar <?php _($i + 1) ?>">
+                    <input class="sr-only" type="radio" name="user_avatar_path" value="<?php _esc($avatar) ?>" <?php if ($is_current) echo "checked" ?>>
+                    <img class="w-12 h-12" src="<?php _esc($avatar) ?>" alt="Avatar <?php _esc($i + 1) ?>">
                 </label>
             <?php } ?>
         </div>

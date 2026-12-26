@@ -17,8 +17,8 @@ $order_total = $cart_total + ($delivery_price ?? 0);
 </div>
 <div class="flex flex-col gap-3 p-4">
     <div class="flex justify-between items-center">
-        <p><?php _($cart_quantity) ?> <?php _($cart_quantity === 1 ? "vare" : "varer") ?></p>
-        <p><?php _(_format_number($cart_total)) ?> kr.</p>
+        <p><?php _esc($cart_quantity) ?> <?php _esc($cart_quantity === 1 ? "vare" : "varer") ?></p>
+        <p><?php _esc(_format_number($cart_total)) ?> kr.</p>
     </div>
     <div class="flex justify-between items-center">
         <p>Rabat</p>
@@ -29,14 +29,14 @@ $order_total = $cart_total + ($delivery_price ?? 0);
         <?php if ($delivery_price === null): ?>
             <p class="text-(--pure-blackbean)">Se næste side</p>
         <?php else: ?>
-            <p><?php _(_format_number($delivery_price)) ?> kr.</p>
+            <p><?php _esc(_format_number($delivery_price)) ?> kr.</p>
         <?php endif; ?>
     </div>
 </div>
 <div class="flex justify-between items-center p-4 border-t-2 border-(--darkened-eggshell)">
     <p class="font-sora font-semibold">Total</p>
     <div class="text-right">
-        <p class="text-2xl font-medium"><?php _(_format_number($order_total)) ?> kr.</p>
+        <p class="text-2xl font-medium"><?php _esc(_format_number($order_total)) ?> kr.</p>
         <p class="xsmall text-(--pure-blackbean)">eksl. moms</p>
     </div>
 </div>

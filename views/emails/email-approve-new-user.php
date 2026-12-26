@@ -24,7 +24,7 @@
         </tr>
         <tr>
             <td style="padding-right: 12px; color: #777;">Oprettet</td>
-            <td><?php echo _(date("d/m/Y, H:i")); ?></td>
+            <td><?php echo _esc(date("d/m/Y, H:i")); ?></td>
         </tr>
     </table>
     <p style="font-size: 12px; color: #777;">Denne mail er automatisk oprettet af systemet.</p>

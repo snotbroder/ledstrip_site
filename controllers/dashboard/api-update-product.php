@@ -115,5 +115,5 @@ $message = "Produktet blev opdateret";
 </browser>
 
 <browser mix-replace="#product-image">
-    <img id="product-image" src="<?php _($product_img_path_1); ?>" alt="<?php _($input["product_img_desc"] ?? $input["product_name"]); ?>">
+    <img id="product-image" src="<?php _esc($product_img_path_1); ?>" alt="<?php _esc($input["product_img_desc"] ?? $input["product_name"]); ?>">
 </browser>

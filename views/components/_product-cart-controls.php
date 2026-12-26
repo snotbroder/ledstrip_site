@@ -13,11 +13,11 @@ $can_add = $available_amount > 0 && $cart_quantity < cart_max_quantity;
 ?>
 
 <div class="flex flex-col gap-4">
-    <form id="add-to-cart" class="flex gap-4" mix-post="/api/cart-add-item/<?php _($product["product_pk"]) ?>">
+    <form id="add-to-cart" class="flex gap-4" mix-post="/api/cart-add-item/<?php _esc($product["product_pk"]) ?>">
         <div class="btn-group-incremental">
             <button id="btn_decrease" class="btn-decrease" type="button" data-quantity-step="-1" aria-label="Færre">-</button>
             <label for="cart_quantity" class="hidden">Antal</label>
-            <input type="number" name="cart_quantity" id="cart_quantity" value="1" min="1" max="<?php _($cart_quantity_max) ?>">
+            <input type="number" name="cart_quantity" id="cart_quantity" value="1" min="1" max="<?php _esc($cart_quantity_max) ?>">
             <button id="btn_increase" class="btn-increase" type="button" data-quantity-step="1" aria-label="Flere">+</button>
         </div>
         <button <?php if (!$can_add) echo 'disabled'; ?> class="cta-primary w-full <?php if (!$can_add) echo 'opacity-30'; ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Læg i kurv">Læg i kurv</button>
@@ -26,7 +26,7 @@ $can_add = $available_amount > 0 && $cart_quantity < cart_max_quantity;
     <?php if ($cart_quantity > 0): ?>
         <div class="flex flex-col gap-4">
             <a href="/kurv" class="cta-secondary w-full text-center">Se kurv</a>
-            <p class="xsmall text-(--pure-blackbean)">Du har <?php _($cart_quantity) ?> stk. af dette produkt i kurven</p>
+            <p class="xsmall text-(--pure-blackbean)">Du har <?php _esc($cart_quantity) ?> stk. af dette produkt i kurven</p>
         </div>
     <?php endif; ?>
 </div>

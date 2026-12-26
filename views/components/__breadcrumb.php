@@ -22,12 +22,12 @@ if (isset($breadcrumb_light)) {
 }
 ?>
 
-<nav class="<?php _($margin) ?>" aria-label="Breadcrumb">
-    <p class="<?php _($link_color) ?> small">
+<nav class="<?php _esc($margin) ?>" aria-label="Breadcrumb">
+    <p class="<?php _esc($link_color) ?> small">
         <a class="hover:underline" href="/">Katalog</a> /
         <?php if ($type !== "") : ?>
-            <a class="hover:underline" href="/?type=<?php _($type) ?>"><?php _(_format_product_type($type)) ?></a> /
+            <a class="hover:underline" href="/?type=<?php _esc($type) ?>"><?php _esc(_format_product_type($type)) ?></a> /
         <?php endif ?>
-        <span class="<?php _($page_color) ?>" aria-current="page"><?php _($title) ?></span>
+        <span class="<?php _esc($page_color) ?>" aria-current="page"><?php _esc($title) ?></span>
     </p>
 </nav>

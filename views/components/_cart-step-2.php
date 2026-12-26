@@ -25,7 +25,7 @@ require ROOT . "/views/components/__cart-progress.php";
             <input type="radio" name="delivery_method" value="pickup" mix-post="/api/cart-delivery-method" mix-change <?php if ($delivery_method === "pickup") echo "checked"; ?>>
             <div class="flex-1">
                 <p class="font-sora font-semibold">Afhent selv på produktionen</p>
-                <p class="small text-(--pure-blackbean)"><?php _(delivery_pickup_address) ?></p>
+                <p class="small text-(--pure-blackbean)"><?php _esc(delivery_pickup_address) ?></p>
             </div>
             <p class="font-semibold">0 kr.</p>
         </label>
@@ -36,7 +36,7 @@ require ROOT . "/views/components/__cart-progress.php";
                 <p class="font-sora font-semibold">Levering med GLS</p>
                 <p class="small text-(--pure-blackbean)">Leveres til din virksomheds adresse</p>
             </div>
-            <p class="font-semibold"><?php _(_format_number(delivery_gls_price)) ?> kr.</p>
+            <p class="font-semibold"><?php _esc(_format_number(delivery_gls_price)) ?> kr.</p>
         </label>
 
         <!-- Reloading the page shows step 1 again -->

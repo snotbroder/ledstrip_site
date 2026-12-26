@@ -17,7 +17,7 @@ require_once ROOT . "/views/components/_header.php";
             <div class="formgroup">
                 <label for="contact_from">Din e-mail</label>
                 <?php if (isset($_SESSION["user"])) : ?>
-                    <input disabled id="contact_from" type="email" value="<?php _($_SESSION["user"]["user_email"]) ?>">
+                    <input disabled id="contact_from" type="email" value="<?php _esc($_SESSION["user"]["user_email"]) ?>">
                 <?php else : ?>
                     <input required id="contact_from" name="contact_from" type="email" maxlength="50" placeholder="john@email.com">
                 <?php endif ?>
@@ -27,7 +27,7 @@ require_once ROOT . "/views/components/_header.php";
                 <select required id="contact_to" name="contact_to">
                     <!-- For safety measures I still have the contact_emails come from the backend lol -->
                     <?php foreach (contact_emails as $email => $label) { ?>
-                        <option value="<?php _($email) ?>"><?php _($label) ?> (<?php _($email) ?>)</option>
+                        <option value="<?php _esc($email) ?>"><?php _esc($label) ?> (<?php _esc($email) ?>)</option>
                     <?php } ?>
                 </select>
             </div>
@@ -63,7 +63,7 @@ require_once ROOT . "/views/components/_header.php";
         </div>
         <div>
             <p class="font-medium text-xl">Adresse</p>
-            <p><?php _(delivery_pickup_address) ?></p>
+            <p><?php _esc(delivery_pickup_address) ?></p>
         </div>
         <div>
             <p class="font-medium text-xl">CVR nr.</p>

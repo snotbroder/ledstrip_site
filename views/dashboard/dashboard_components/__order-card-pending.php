@@ -22,32 +22,32 @@ if ($order["order_shipping_method"] === "gls") {
 }
 ?>
 <!-- id: unique per order, handy for targeting one card with mixhtml -->
-<article id="order-<?php _($order["order_pk"]) ?>" class="flex flex-col gap-4 bg-(--light-eggshell) border border-(--system-warning) rounded-md p-4">
+<article id="order-<?php _esc($order["order_pk"]) ?>" class="flex flex-col gap-4 bg-(--light-eggshell) border border-(--system-warning) rounded-md p-4">
     <div class="flex justify-between">
-        <p class="font-medium text-xl text-(--pure-blackbean)">#<span><?php _($order_number) ?></span></p>
+        <p class="font-medium text-xl text-(--pure-blackbean)">#<span><?php _esc($order_number) ?></span></p>
         <p class="xsmall tag-warning">Ubehandlet</p>
     </div>
     <div class="grid grid-cols-2 gap-2 items-center">
         <div>
-            <p class="text-lg font-medium"><?php _($order["company_name"]) ?></p>
-            <p class="small "><?php _timeago($order["order_created_at"]) ?> (<?php _(date("d/m/Y, H:i", (int) $order["order_created_at"])) ?>)</p>
+            <p class="text-lg font-medium"><?php _esc($order["company_name"]) ?></p>
+            <p class="small "><?php _timeago($order["order_created_at"]) ?> (<?php _esc(date("d/m/Y, H:i", (int) $order["order_created_at"])) ?>)</p>
         </div>
         <div class="grid grid-cols-2 gap-1">
             <div>
                 <p class="font-medium xsmall mb-2">Ordrestørrelse</p>
-                <p class=""><?php _($product_count == 1 ? "1 artikel" : "$product_count artikler") ?> &middot; <?php _("$item_count stk.") ?></p>
+                <p class=""><?php _esc($product_count == 1 ? "1 artikel" : "$product_count artikler") ?> &middot; <?php _esc("$item_count stk.") ?></p>
             </div>
             <div>
                 <p class="font-medium xsmall mb-2">Total eksl. moms</p>
-                <p class=""><?php _($formatted_price) ?> kr.</p>
+                <p class=""><?php _esc($formatted_price) ?> kr.</p>
             </div>
         </div>
     </div>
-    <p>Leveringsmetode: <span class="font-medium"><?php _($delivery_text) ?></span></p>
+    <p>Leveringsmetode: <span class="font-medium"><?php _esc($delivery_text) ?></span></p>
 
     <section class="flex gap-4 justify-between border-t border-(--darkened-eggshell) pt-4">
         <!-- opens this order's modal. Each modal gets the order_pk in its id, so the button opens the right one -->
-        <button type="button" class="cta-secondary flex items-center gap-1" data-open-modal="#order-modal-<?php _($order["order_pk"]) ?>">
+        <button type="button" class="cta-secondary flex items-center gap-1" data-open-modal="#order-modal-<?php _esc($order["order_pk"]) ?>">
             Se ordre
             <img class="w-4 h-4" src="/static/assets/icons/caret-right-darkened-blackbean.svg" alt="">
         </button>

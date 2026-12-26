@@ -7,7 +7,7 @@ try {
 } catch (Exception $e) {
     http_response_code(400);
 ?>
-    <browser mix-update="#search-error"><?php _($e->getMessage()) ?></browser>
+    <browser mix-update="#search-error"><?php _esc($e->getMessage()) ?></browser>
 <?php
     exit;
 }
@@ -23,7 +23,7 @@ http_response_code(200);
 ?>
 <browser mix-update="#search-error"></browser>
 
-<browser mix-update="#product-count"><?php _(count($products)) ?> produkter</browser>
+<browser mix-update="#product-count"><?php _esc(count($products)) ?> produkter</browser>
 
 <!-- The filter options change with the type -->
 <browser mix-update="#filter-status">

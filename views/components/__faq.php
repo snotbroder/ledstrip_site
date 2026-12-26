@@ -16,10 +16,10 @@ $faq = [
     <?php foreach ($faq as $question => $answer): ?>
         <details class="group bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md">
             <summary class="flex justify-between items-center gap-4 p-4 cursor-pointer list-none font-sora font-semibold text-(--darkened-blackbean) [&::-webkit-details-marker]:hidden">
-                <?php _($question) ?>
+                <?php _esc($question) ?>
                 <span class="text-xl -rotate-45 leading-none transition-transform group-open:rotate-0" aria-hidden="true"><img class="w-4 h-4" src="/static/assets/icons/xmark-darkened-blackbean.svg" alt=""></span>
             </summary>
-            <p class="px-4 pb-4 text-(--pure-blackbean)"><?php _($answer) ?></p>
+            <p class="px-4 pb-4 text-(--pure-blackbean)"><?php _esc($answer) ?></p>
         </details>
     <?php endforeach; ?>
 </section>

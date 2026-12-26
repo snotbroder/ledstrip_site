@@ -18,12 +18,12 @@ require ROOT . "/views/components/__cart-progress.php";
     <section class="flex flex-col gap-4">
         <h2 class="font-sora text-(--darkened-blackbean)">Tak for din ordre!</h2>
         <p>Vi har modtaget din ordre og går i gang med at gøre den klar.</p>
-        <p>Ordrenummer: <span class="font-semibold">#<?php _($order_number) ?></span></p>
+        <p>Ordrenummer: <span class="font-semibold">#<?php _esc($order_number) ?></span></p>
 
         <?php if ($delivery_method === "gls"): ?>
             <p>Din ordre bliver sendt med GLS til din virksomheds adresse.</p>
         <?php else: ?>
-            <p>Du kan hente din ordre på <?php _(delivery_pickup_address) ?>.</p>
+            <p>Du kan hente din ordre på <?php _esc(delivery_pickup_address) ?>.</p>
         <?php endif; ?>
 
         <p>Du modtager en faktura, når ordren er klar.</p>
@@ -36,19 +36,19 @@ require ROOT . "/views/components/__cart-progress.php";
         <div class="flex flex-col gap-3 p-4 border-t-2 border-(--darkened-eggshell)">
             <?php foreach ($products as $product): ?>
                 <div class="flex justify-between items-center gap-4">
-                    <p><?php _($product["cart_quantity"]) ?> &times; <?php _($product["product_name"]) ?></p>
-                    <p><?php _(_format_number($product["cart_line_total"])) ?> kr.</p>
+                    <p><?php _esc($product["cart_quantity"]) ?> &times; <?php _esc($product["product_name"]) ?></p>
+                    <p><?php _esc(_format_number($product["cart_line_total"])) ?> kr.</p>
                 </div>
             <?php endforeach; ?>
             <div class="flex justify-between items-center">
                 <p>Levering</p>
-                <p><?php _(_format_number($delivery_price)) ?> kr.</p>
+                <p><?php _esc(_format_number($delivery_price)) ?> kr.</p>
             </div>
         </div>
         <div class="flex justify-between items-center p-4 border-t-2 border-(--darkened-eggshell)">
             <p class="font-sora font-semibold">Total</p>
             <div class="text-right">
-                <p class="text-2xl font-medium"><?php _(_format_number($order_total)) ?> kr.</p>
+                <p class="text-2xl font-medium"><?php _esc(_format_number($order_total)) ?> kr.</p>
                 <p class="xsmall text-(--pure-blackbean)">eksl. moms</p>
             </div>
         </div>

@@ -30,7 +30,7 @@
                     Dashboard
                 </a>
                 <div class="flex gap-6 items-center">
-                    <p>Hej <?php _($_SESSION["user"]["user_first_name"]) ?> (<?php _(_format_user_authority($_SESSION["user"]["user_authority"])) ?>)</p>
+                    <p>Hej <?php _esc($_SESSION["user"]["user_first_name"]) ?> (<?php _esc(_format_user_authority($_SESSION["user"]["user_authority"])) ?>)</p>
                     <a class="cta-secondary flex items-center gap-1" href="/">
                         Se webshoppen
                         <img class="w-4 h-4" src="/static/assets/icons/caret-right-darkened-blackbean.svg" alt="">

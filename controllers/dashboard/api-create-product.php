@@ -85,4 +85,4 @@ try {
 // go to the edit page of the new product
 http_response_code(200);
 ?>
-<browser mix-redirect="/dashboard/katalog/rediger-produkt/<?php _($product_pk) ?>"></browser>
+<browser mix-redirect="/dashboard/katalog/rediger-produkt/<?php _esc($product_pk) ?>"></browser>

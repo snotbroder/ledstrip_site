@@ -6,7 +6,7 @@
 
         <div class="flex gap-4 items-center">
             <form mix-post="/api/search-products-header" mix-delay="300" class="relative my-1">
-                <input class="h-10 w-full" data-auto-submit name="search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" placeholder="Søg..." aria-label="Søg">
+                <input class="h-10 w-full" data-auto-submit name="search" type="text" autocomplete="off" maxlength="<?php _esc(search_max) ?>" placeholder="Søg..." aria-label="Søg">
                 <!-- Filled by the API, search results -->
                 <div class="header-search-results absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
             </form>
@@ -23,13 +23,13 @@
 
                 <div class="relative group/account">
                     <a href="/konto" class="relative block size-12 rounded-full overflow-hidden" aria-label="Gå til konto">
-                        <img class="w-full h-full object-cover" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
+                        <img class="w-full h-full object-cover" src="<?php _esc($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
                         <img class="absolute inset-0 w-full h-full object-cover bg-(--darkened-eggshell) opacity-0 transition-opacity group-hover/account:opacity-100" src="/static/assets/icons/user-avatar-darkened-blackbean.png" alt="">
                     </a>
                     <!-- Got help from Claude: pt-2 instead of mt-2, so the hover doesn't stop in the gap between the button and the menu -->
                     <div class="hidden absolute right-0 top-full z-20 pt-2 group-hover/account:block group-focus-within/account:block">
                         <div class="flex flex-col gap-4 p-4 min-w-48 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md">
-                            <p class="small text-(--pure-blackbean) truncate max-w-[30ch]">Hej <?php _($_SESSION["user"]["user_first_name"]) ?> (<?php _($_SESSION["user"]["company_name"]) ?>)</p>
+                            <p class="small text-(--pure-blackbean) truncate max-w-[30ch]">Hej <?php _esc($_SESSION["user"]["user_first_name"]) ?> (<?php _esc($_SESSION["user"]["company_name"]) ?>)</p>
                             <a class="hyperlink" href="/konto">Min konto</a>
                             <?php if (_is_employee()) : ?>
                                 <a class="cta-primary w-full text-center" href="/dashboard">Til dashboard</a>

@@ -12,7 +12,7 @@ require_once ROOT . "/controllers/dashboard/api-get-users.php";
     <div class="flex flex-col gap-2">
         <h1 class="font-sora text-(--darkened-blackbean) font-medium">Brugere</h1>
         <?php if ($pending_count > 0) { ?>
-            <p class="small tag-warning"><?php _($pending_count == 1 ? "1 bruger afventer godkendelse" : "$pending_count brugere afventer godkendelse"); ?></p>
+            <p class="small tag-warning"><?php _esc($pending_count == 1 ? "1 bruger afventer godkendelse" : "$pending_count brugere afventer godkendelse"); ?></p>
         <?php } ?>
     </div>
     <section class="border border-(--darkened-eggshell) rounded-lg">

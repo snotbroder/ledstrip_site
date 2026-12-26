@@ -38,12 +38,12 @@ $created_at = $product["product_created_at"];
 <section class="flex flex-col gap-6">
     <div class="flex gap-4 justify-between items-center">
         <div class="flex flex-col gap-2">
-            <h1 class="font-sora text-(--darkened-blackbean) font-medium">Rediger <?php _($product["product_name"]); ?></h1>
-            <p>Varenummer <?php _($product["product_sku"]); ?> &middot; <a class="hyperlink" href="/produkt/<?php _($product['product_type']) ?>/<?php _($product['product_pk']) ?>">Se <?php _($product['product_name']) ?> i webshoppen</a></p>
+            <h1 class="font-sora text-(--darkened-blackbean) font-medium">Rediger <?php _esc($product["product_name"]); ?></h1>
+            <p>Varenummer <?php _esc($product["product_sku"]); ?> &middot; <a class="hyperlink" href="/produkt/<?php _esc($product['product_type']) ?>/<?php _esc($product['product_pk']) ?>">Se <?php _esc($product['product_name']) ?> i webshoppen</a></p>
         </div>
 
     </div>
-    <form id="form" class="form-dashboard" mix-post="/api/update-product/<?php _($product["product_pk"]); ?>">
+    <form id="form" class="form-dashboard" mix-post="/api/update-product/<?php _esc($product["product_pk"]); ?>">
         <div class="formparent sticky top-3 z-10">
             <div class="flex flex-col gap-4 md:flex-row justify-between">
                 <div>
@@ -71,13 +71,13 @@ $created_at = $product["product_created_at"];
                     <p>Varenummeret dannes automatisk baseret på produktets type.</p>
                     <div class="formgroup">
                         <label for="product_name">Produktnavn</label>
-                        <input required id="product_name" name="product_name" type="text" maxlength="100" placeholder="placeholder" value="<?php _($product["product_name"]); ?>">
+                        <input required id="product_name" name="product_name" type="text" maxlength="100" placeholder="placeholder" value="<?php _esc($product["product_name"]); ?>">
                     </div>
                     <div class="grid grid-cols-2 gap-4">
 
                         <div class="formgroup">
                             <label for="product_type">Type</label>
-                            <select required id="product_type" name="product_type" data-original-type="<?php _($product["product_type"]) ?>" data-original-sku="<?php _($product["product_sku"]) ?>">
+                            <select required id="product_type" name="product_type" data-original-type="<?php _esc($product["product_type"]) ?>" data-original-sku="<?php _esc($product["product_sku"]) ?>">
                                 <option value="" disabled>Vælg type</option>
                                 <option value="ledstrip" <?php if ($product["product_type"] === "ledstrip") echo "selected"; ?>>Ledstrip</option>
                                 <option value="controller" <?php if ($product["product_type"] === "controller") echo "selected"; ?>>Controller</option>
@@ -88,14 +88,14 @@ $created_at = $product["product_created_at"];
                         <div class="formgroup">
                             <label for="product_sku">SKU (Varenummer)</label>
                             <!-- disabled: not sent with the form. Changes only if the type is changed -->
-                            <input disabled id="product_sku" type="text" value="<?php _($product["product_sku"]); ?>">
+                            <input disabled id="product_sku" type="text" value="<?php _esc($product["product_sku"]); ?>">
                         </div>
                     </div>
                     <div class="formgroup">
                         <label for="product_description">Beskrivelse</label>
-                        <textarea id="product_description" name="product_description" maxlength="500" placeholder="placeholder"><?php _($product["product_description"] ?? ""); ?></textarea>
+                        <textarea id="product_description" name="product_description" maxlength="500" placeholder="placeholder"><?php _esc($product["product_description"] ?? ""); ?></textarea>
                     </div>
-                    <p class="small text-(--darkened-blackbean)">Produkt tilføjet den <?php _(date("d/m/Y, H:i", (int) $created_at)); ?></p>
+                    <p class="small text-(--darkened-blackbean)">Produkt tilføjet den <?php _esc(date("d/m/Y, H:i", (int) $created_at)); ?></p>
                 </div>
 
                 <div class="formparent">
@@ -105,44 +105,44 @@ $created_at = $product["product_created_at"];
 
                         <div class="formgroup">
                             <label for="product_length">Længde (m)</label>
-                            <input id="product_length" name="product_length" type="number" step="0.01" min="0" max="99" placeholder="placeholder" value="<?php _($product["product_length"] ?? ""); ?>">
+                            <input id="product_length" name="product_length" type="number" step="0.01" min="0" max="99" placeholder="placeholder" value="<?php _esc($product["product_length"] ?? ""); ?>">
                         </div>
                         <div class="formgroup">
                             <label for="product_voltage">Spænding (V)</label>
-                            <input id="product_voltage" name="product_voltage" type="number" step="0.01" min="0" max="999" placeholder="placeholder" value="<?php _($product["product_voltage"] ?? ""); ?>">
+                            <input id="product_voltage" name="product_voltage" type="number" step="0.01" min="0" max="999" placeholder="placeholder" value="<?php _esc($product["product_voltage"] ?? ""); ?>">
                         </div>
                         <div class="formgroup">
                             <label for="product_effect">Effekt (W)</label>
-                            <input id="product_effect" name="product_effect" type="number" step="0.01" min="0" max="999" placeholder="placeholder" value="<?php _($product["product_effect"] ?? ""); ?>">
+                            <input id="product_effect" name="product_effect" type="number" step="0.01" min="0" max="999" placeholder="placeholder" value="<?php _esc($product["product_effect"] ?? ""); ?>">
                         </div>
                         <div class="formgroup">
                             <label for="product_environment">Miljø</label>
                             <select id="product_environment" name="product_environment">
                                 <option value="">Vælg miljø</option>
                                 <?php foreach (product_environments as $environment): ?>
-                                    <option value="<?php _($environment) ?>" <?php if ($product["product_environment"] === $environment) echo "selected"; ?>><?php _($environment) ?></option>
+                                    <option value="<?php _esc($environment) ?>" <?php if ($product["product_environment"] === $environment) echo "selected"; ?>><?php _esc($environment) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="formgroup">
                             <label for="product_diode_mount">Diodemontering</label>
-                            <input id="product_diode_mount" name="product_diode_mount" type="text" maxlength="20" placeholder="placeholder" value="<?php _($product["product_diode_mount"] ?? ""); ?>">
+                            <input id="product_diode_mount" name="product_diode_mount" type="text" maxlength="20" placeholder="placeholder" value="<?php _esc($product["product_diode_mount"] ?? ""); ?>">
                         </div>
                         <div class="formgroup">
                             <label for="product_bit">Bit</label>
-                            <input id="product_bit" name="product_bit" type="number" step="0.01" min="0" max="999" placeholder="placeholder" value="<?php _($product["product_bit"] ?? ""); ?>">
+                            <input id="product_bit" name="product_bit" type="number" step="0.01" min="0" max="999" placeholder="placeholder" value="<?php _esc($product["product_bit"] ?? ""); ?>">
                         </div>
                         <div class="formgroup">
                             <label for="product_kelvin">Kelvin</label>
-                            <input id="product_kelvin" name="product_kelvin" type="number" step="0.01" min="0" placeholder="placeholder" value="<?php _($product["product_kelvin"] ?? ""); ?>">
+                            <input id="product_kelvin" name="product_kelvin" type="number" step="0.01" min="0" placeholder="placeholder" value="<?php _esc($product["product_kelvin"] ?? ""); ?>">
                         </div>
                         <div class="formgroup">
                             <label for="product_color">Farve</label>
-                            <input id="product_color" name="product_color" type="text" maxlength="100" placeholder="placeholder" value="<?php _($product["product_color"] ?? ""); ?>">
+                            <input id="product_color" name="product_color" type="text" maxlength="100" placeholder="placeholder" value="<?php _esc($product["product_color"] ?? ""); ?>">
                         </div>
                         <div class="formgroup">
                             <label for="product_ip_class">IP-klasse</label>
-                            <input id="product_ip_class" name="product_ip_class" type="number" step="0.01" min="0" max="99" placeholder="placeholder" value="<?php _($product["product_ip_class"] ?? ""); ?>">
+                            <input id="product_ip_class" name="product_ip_class" type="number" step="0.01" min="0" max="99" placeholder="placeholder" value="<?php _esc($product["product_ip_class"] ?? ""); ?>">
                         </div>
                     </div>
                 </div>
@@ -153,11 +153,11 @@ $created_at = $product["product_created_at"];
                         <div class="formgroup">
                             <label for="product_price">Pris (kr)</label>
                             <!-- Shown in Danish format, e.g. 10.000,65 -->
-                            <input required id="product_price" name="product_price" type="text" inputmode="decimal" pattern="([0-9]{1,3}(\.[0-9]{3})+|[0-9]+)(,[0-9]{1,2})?|[0-9]+\.[0-9]{1,2}" title="Fx 199, 199,95 eller 10.000,65" placeholder="placeholder" value="<?php _(_format_number($product["product_price"])); ?>">
+                            <input required id="product_price" name="product_price" type="text" inputmode="decimal" pattern="([0-9]{1,3}(\.[0-9]{3})+|[0-9]+)(,[0-9]{1,2})?|[0-9]+\.[0-9]{1,2}" title="Fx 199, 199,95 eller 10.000,65" placeholder="placeholder" value="<?php _esc(_format_number($product["product_price"])); ?>">
                         </div>
                         <div class="formgroup">
                             <label for="product_storage_amount">Lagerantal</label>
-                            <input required id="product_storage_amount" name="product_storage_amount" type="number" min="0" placeholder="placeholder" value="<?php _($product["product_storage_amount"]); ?>">
+                            <input required id="product_storage_amount" name="product_storage_amount" type="number" min="0" placeholder="placeholder" value="<?php _esc($product["product_storage_amount"]); ?>">
                             <p class="xsmall text-(--pure-blackbean)">Angiv det samlede antal enheder</p>
                         </div>
                     </div>
@@ -166,15 +166,15 @@ $created_at = $product["product_created_at"];
             <div class="col-start-6 col-end-9">
                 <div class="formparent">
                     <h5>Produktbillede</h5>
-                    <p class="small">Upload kun et nyt billede, hvis det nuværende skal udskiftes. Du kan uploade filtyperne: <?php _(implode(", ", product_image_extensions)) ?>.</p>
-                    <img id="product-image" src="<?php _($product["product_img_path_1"]); ?>" alt="<?php _($product["product_img_desc"] ?? $product["product_name"]); ?>">
+                    <p class="small">Upload kun et nyt billede, hvis det nuværende skal udskiftes. Du kan uploade filtyperne: <?php _esc(implode(", ", product_image_extensions)) ?>.</p>
+                    <img id="product-image" src="<?php _esc($product["product_img_path_1"]); ?>" alt="<?php _esc($product["product_img_desc"] ?? $product["product_name"]); ?>">
                     <div class="formgroup">
                         <label class="hidden" for="product_img_path_1"></label>
                         <input id="product_img_path_1" name="product_img_path_1" type="file" accept=".webp,.png,.jpg,.jpeg,.avif,image/webp,image/png,image/jpeg,image/avif">
                     </div>
                     <div class="formgroup">
                         <label for="product_img_desc">Billedbeskrivelse </label>
-                        <input id="product_img_desc" name="product_img_desc" type="text" maxlength="100" placeholder="placeholder" value="<?php _($product["product_img_desc"] ?? ""); ?>">
+                        <input id="product_img_desc" name="product_img_desc" type="text" maxlength="100" placeholder="placeholder" value="<?php _esc($product["product_img_desc"] ?? ""); ?>">
                         <p class="small text-(--pure-blackbean)">Billedebeskrivelsen placeres under billedet og som meta tekst i billedet</p>
                     </div>
                 </div>
@@ -192,11 +192,11 @@ $created_at = $product["product_created_at"];
          showModal() centers it and darkens the page behind it (::backdrop) -->
     <dialog id="delete-modal" class="modal">
         <h5>Slet produkt?</h5>
-        <p>Er du sikker på, at du vil slette <?php _($product["product_name"]); ?>? Produktet fjernes fra kataloget og webshoppen.</p>
+        <p>Er du sikker på, at du vil slette <?php _esc($product["product_name"]); ?>? Produktet fjernes fra kataloget og webshoppen.</p>
         <div class="flex gap-4 justify-end">
             <button type="button" id="delete-modal-cancel" class="cta-secondary" data-close-modal>Annuller</button>
             <!-- mix-delete sends the DELETE request -->
-            <button type="button" id="delete-modal-confirm" class="cta-danger" data-close-modal mix-delete="/api/delete-product/<?php _($product["product_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Ja, slet produkt">Ja, slet produkt</button>
+            <button type="button" id="delete-modal-confirm" class="cta-danger" data-close-modal mix-delete="/api/delete-product/<?php _esc($product["product_pk"]); ?>" mix-await='<img class="h-6 mx-auto" src="/static/assets/icons/loading-light.gif" alt="Indlæser">' mix-done="Ja, slet produkt">Ja, slet produkt</button>
         </div>
     </dialog>
 </section>

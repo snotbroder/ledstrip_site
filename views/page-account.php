@@ -62,10 +62,10 @@ $user_authority = "";
 <div class="fade-up grid gap-6 my-6 lg:grid-cols-3 lg:items-start">
     <section class="bg-(--light-eggshell) rounded-md border border-(--darkened-eggshell)">
         <div class="flex gap-6 bg-(--darkened-blackbean) rounded-t-sm px-8 py-6 lg:gap-4 lg:px-6">
-            <img class="w-16 h-16 my-auto shrink-0" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="User avatar">
+            <img class="w-16 h-16 my-auto shrink-0" src="<?php _esc($_SESSION["user"]["user_avatar_path"]) ?>" alt="User avatar">
             <div class="py-2 min-w-0">
-                <h2 class="font-bungee text-(--light-eggshell) wrap-break-word lg:text-2xl"><?php _($_SESSION["user"]["user_full_name"]) ?></h2>
-                <p class="text-(--pure-eggshell) text-xl"><?php _($_SESSION["user"]["company_name"]) ?></p>
+                <h2 class="font-bungee text-(--light-eggshell) wrap-break-word lg:text-2xl"><?php _esc($_SESSION["user"]["user_full_name"]) ?></h2>
+                <p class="text-(--pure-eggshell) text-xl"><?php _esc($_SESSION["user"]["company_name"]) ?></p>
                 <button type="button" class="hyperlink cursor-pointer" data-open-modal="#avatar-modal">Skift avatar</button>
             </div>
         </div>
@@ -80,18 +80,18 @@ $user_authority = "";
             <fieldset id="account-fields" class="formparent">
                 <div class="formgroup">
                     <label for="user_name">Fulde navn</label>
-                    <input disabled id="user_name" name="user_name" type="text" maxlength="100" value="<?php _($_SESSION["user"]["user_full_name"]) ?>">
+                    <input disabled id="user_name" name="user_name" type="text" maxlength="100" value="<?php _esc($_SESSION["user"]["user_full_name"]) ?>">
                 </div>
                 <div class="formgroup">
                     <label for="user_email">E-mail</label>
-                    <input disabled id="user_email" name="user_email" type="email" maxlength="100" value="<?php _($_SESSION["user"]["user_email"]) ?>">
+                    <input disabled id="user_email" name="user_email" type="email" maxlength="100" value="<?php _esc($_SESSION["user"]["user_email"]) ?>">
                 </div>
                 <div class="formgroup">
                     <label for="user_phone">Telefonnummer</label>
                     <div class="flex gap-2 items-center">
                         <p class="font-medium">+</p>
-                        <input disabled class="w-16" id="user_phone_prefix" name="user_phone_prefix" type="tel" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" title="Landekode, fx. 45" aria-label="Landekode" value="<?php _($account["user_phone_prefix"]) ?>">
-                        <input disabled class="w-full" id="user_phone" name="user_phone" type="tel" inputmode="numeric" pattern="[0-9]{4,15}" maxlength="15" title="Telefonnummer, kun cifre" value="<?php _($account["user_phone"]) ?>">
+                        <input disabled class="w-16" id="user_phone_prefix" name="user_phone_prefix" type="tel" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" title="Landekode, fx. 45" aria-label="Landekode" value="<?php _esc($account["user_phone_prefix"]) ?>">
+                        <input disabled class="w-full" id="user_phone" name="user_phone" type="tel" inputmode="numeric" pattern="[0-9]{4,15}" maxlength="15" title="Telefonnummer, kun cifre" value="<?php _esc($account["user_phone"]) ?>">
                     </div>
                 </div>
             </fieldset>
@@ -99,18 +99,18 @@ $user_authority = "";
         <div class="pb-6 px-6 flex flex-col gap-1">
             <p class="font-medium text-xl">Andre oplysninger</p>
             <?php if (_is_employee()) : ?>
-                <p>Kontotype: <?php _(_format_user_authority($_SESSION["user"]["user_authority"])) ?></p>
+                <p>Kontotype: <?php _esc(_format_user_authority($_SESSION["user"]["user_authority"])) ?></p>
             <?php endif ?>
-            <p>Bruger siden <?php _(date("d/m/Y", (int) $account["user_created_at"])) ?></p>
+            <p>Bruger siden <?php _esc(date("d/m/Y", (int) $account["user_created_at"])) ?></p>
         </div>
     </section>
     <section class="flex flex-col gap-6 lg:col-span-2">
         <div class="bg-(--light-eggshell) rounded-md border border-(--darkened-eggshell)">
             <div class="p-6">
                 <p class="font-medium text-xl">Virksomhed</p>
-                <p>Navn: <?php _($account["company_name"]) ?></p>
-                <p>CVR nr.: <?php _($account["company_cvr"]) ?></p>
-                <p>Adresse: <?php _($account["company_address"]) ?>, <?php _($account["company_postal"]) ?> <?php _($account["company_city"]) ?></p>
+                <p>Navn: <?php _esc($account["company_name"]) ?></p>
+                <p>CVR nr.: <?php _esc($account["company_cvr"]) ?></p>
+                <p>Adresse: <?php _esc($account["company_address"]) ?>, <?php _esc($account["company_postal"]) ?> <?php _esc($account["company_city"]) ?></p>
             </div>
         </div>
         <div class="bg-(--light-eggshell) rounded-md border border-(--darkened-eggshell)">
@@ -122,17 +122,17 @@ $user_authority = "";
                 <?php foreach ($orders as $order) { ?>
                     <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-b border-(--darkened-eggshell) last:border-b-0">
                         <div>
-                            <p class="font-medium">#<?php _(strtoupper(substr($order["order_pk"], 0, 6))) ?></p>
-                            <p class="small"><?php _(date("d/m/Y", (int) $order["order_created_at"])) ?></p>
+                            <p class="font-medium">#<?php _esc(strtoupper(substr($order["order_pk"], 0, 6))) ?></p>
+                            <p class="small"><?php _esc(date("d/m/Y", (int) $order["order_created_at"])) ?></p>
                         </div>
                         <div class="flex items-center gap-4">
-                            <p><?php _(_format_number($order["order_total"])) ?> kr. <span class="xsmall">ekskl. moms</span></p>
+                            <p><?php _esc(_format_number($order["order_total"])) ?> kr. <span class="xsmall">ekskl. moms</span></p>
                             <?php if ($order["order_status"] === "processed") { ?>
                                 <p class="xsmall tag-active">Behandlet</p>
                             <?php } else { ?>
                                 <p class="xsmall tag-warning">Afventer</p>
                             <?php } ?>
-                            <button type="button" class="cta-secondary flex items-center gap-1" data-open-modal="#order-modal-<?php _($order["order_pk"]) ?>">
+                            <button type="button" class="cta-secondary flex items-center gap-1" data-open-modal="#order-modal-<?php _esc($order["order_pk"]) ?>">
                                 Se ordre
                                 <img class="w-4 h-4" src="/static/assets/icons/caret-right-darkened-blackbean.svg" alt="">
                             </button>

@@ -20,14 +20,14 @@ $can_revert = time() - $order["order_updated_at"] < order_revert_seconds;
 ?>
 <article class="flex flex-col gap-2 bg-(--light-eggshell) border border-(--darkened-eggshell) rounded-md p-4">
     <div class="flex justify-between items-center">
-        <p class="font-medium text-(--pure-blackbean)">#<?php _($order_number) ?></p>
+        <p class="font-medium text-(--pure-blackbean)">#<?php _esc($order_number) ?></p>
         <p class="xsmall tag-active">Behandlet</p>
     </div>
-    <p class="font-medium"><?php _($order["company_name"]) ?></p>
+    <p class="font-medium"><?php _esc($order["company_name"]) ?></p>
     <p class="small">Behandlet <?php _timeago($order["order_updated_at"]) ?></p>
 
     <!-- opens this order's modal. Each modal gets the order_pk in its id, so the button opens the right one -->
-    <button type="button" class="cta-secondary w-fit flex items-center gap-1" data-open-modal="#order-modal-<?php _($order["order_pk"]) ?>">
+    <button type="button" class="cta-secondary w-fit flex items-center gap-1" data-open-modal="#order-modal-<?php _esc($order["order_pk"]) ?>">
         Se ordre
         <img class="w-4 h-4" src="/static/assets/icons/caret-right-darkened-blackbean.svg" alt="">
     </button>

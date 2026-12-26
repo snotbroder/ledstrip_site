@@ -11,7 +11,7 @@
     </div>
 
     <form mix-post="/api/search-products-header" mix-delay="300" class="relative mt-4">
-        <input class="h-10 w-full" data-auto-submit name="search" type="text" autocomplete="off" maxlength="<?php _(search_max) ?>" placeholder="Søg..." aria-label="Søg">
+        <input class="h-10 w-full" data-auto-submit name="search" type="text" autocomplete="off" maxlength="<?php _esc(search_max) ?>" placeholder="Søg..." aria-label="Søg">
         <!-- Filled by the API, search results -->
         <div class="header-search-results absolute z-10 top-full left-0 right-0 mt-1 flex flex-col bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md shadow-md overflow-hidden empty:hidden"></div>
     </form>
@@ -38,12 +38,12 @@
                         </span>
                     </a>
                     <a href="/konto" class="block size-12 rounded-full overflow-hidden" aria-label="Gå til konto">
-                        <img class="w-full h-full object-cover" src="<?php _($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
+                        <img class="w-full h-full object-cover" src="<?php _esc($_SESSION["user"]["user_avatar_path"]) ?>" alt="">
                     </a>
                 </div>
 
                 <div class="flex flex-col gap-4 p-4 bg-(--light-eggshell) border-[1.5px] border-(--darkened-eggshell) rounded-md">
-                    <p class="small text-(--pure-blackbean) truncate max-w-[30ch]">Hej <?php _($_SESSION["user"]["user_first_name"]) ?> (<?php _($_SESSION["user"]["company_name"]) ?>)</p>
+                    <p class="small text-(--pure-blackbean) truncate max-w-[30ch]">Hej <?php _esc($_SESSION["user"]["user_first_name"]) ?> (<?php _esc($_SESSION["user"]["company_name"]) ?>)</p>
                     <a class="hyperlink" href="/konto">Min konto</a>
                     <?php if (_is_employee()) : ?>
                         <a class="cta-primary w-full text-center" href="/dashboard">Til dashboard</a>

@@ -12,21 +12,21 @@ if ($order["order_shipping_method"] === "gls") {
 }
 ?>
 
-<dialog id="order-modal-<?php _($order["order_pk"]) ?>" class="modal modal-wide">
+<dialog id="order-modal-<?php _esc($order["order_pk"]) ?>" class="modal modal-wide">
     <div class="flex justify-between items-center">
-        <h5 class="font-medium">Ordre #<?php _($order_number) ?></h5>
+        <h5 class="font-medium">Ordre #<?php _esc($order_number) ?></h5>
         <form method="dialog">
             <button class="cta-secondary">Luk</button>
         </form>
     </div>
-    <p class="small">Bestilt <?php _(date("d/m/Y, H:i", (int) $order["order_created_at"])) ?></p>
+    <p class="small">Bestilt <?php _esc(date("d/m/Y, H:i", (int) $order["order_created_at"])) ?></p>
     <div class="flex gap-2 items-center">
         <?php if ($order["order_status"] === "processed") { ?>
             <p class="tag-active small">Behandlet</p>
         <?php } else { ?>
             <p class="tag-warning small">Afventer</p>
         <?php } ?>
-        <p class="tag-inactive small"><?php _($delivery_text) ?></p>
+        <p class="tag-inactive small"><?php _esc($delivery_text) ?></p>
     </div>
 
     <div class="overflow-x-auto">

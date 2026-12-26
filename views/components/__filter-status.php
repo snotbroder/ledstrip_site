@@ -8,7 +8,7 @@ $selected_count = $search->countSelectedFilters();
         <?php if ($selected_count === 0): ?>
             Ingen filtre valgt
         <?php else: ?>
-            <?php _($selected_count) ?> <?php _($selected_count === 1 ? "filter" : "filtre") ?> valgt
+            <?php _esc($selected_count) ?> <?php _esc($selected_count === 1 ? "filter" : "filtre") ?> valgt
         <?php endif; ?>
     </p>
     <?php if ($selected_count > 0): ?>

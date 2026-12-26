@@ -14,6 +14,6 @@ if ($available_amount == 0) {
     $stock_tag = "tag-success";
 }
 ?>
-<p class="small self-end <?php _($stock_tag) ?>">
-    <?php _($available_amount) ?> på lager
+<p class="small self-end <?php _esc($stock_tag) ?>">
+    <?php _esc($available_amount) ?> på lager
 </p>

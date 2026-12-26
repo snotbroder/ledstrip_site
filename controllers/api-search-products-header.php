@@ -11,7 +11,7 @@ try {
     http_response_code(400);
 ?>
     <browser mix-update=".header-search-results">
-        <p class="small p-3 text-(--system-failure)"><?php _($e->getMessage()) ?></p>
+        <p class="small p-3 text-(--system-failure)"><?php _esc($e->getMessage()) ?></p>
     </browser>
 <?php
     exit;
@@ -41,5 +41,5 @@ http_response_code(200);
         require ROOT . "/views/components/__product_card_small.php";
     endforeach; ?>
     <!-- The full results on the index page, using the query string from before -->
-    <a class="hyperlink block small p-3 border-t border-(--darkened-eggshell)" href="/?search=<?php _(urlencode($search_text)) ?>">Se alle resultater &rarr;</a>
+    <a class="hyperlink block small p-3 border-t border-(--darkened-eggshell)" href="/?search=<?php _esc(urlencode($search_text)) ?>">Se alle resultater &rarr;</a>
 </browser>
